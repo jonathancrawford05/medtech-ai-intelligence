@@ -2,7 +2,7 @@
 #
 #   docker compose run --rm registry smoke        # Phase 0 acceptance check
 #   docker compose run --rm registry config       # show resolved settings
-#   docker compose run --rm test                  # full test suite
+#   docker compose run --rm test                  # the suite CI runs
 #   docker compose up notebook                    # Jupyter Lab on :8888
 
 x-common: &common
@@ -30,7 +30,7 @@ services:
 
   test:
     <<: *common
-    command: ["pytest", "-q"]
+    command: ["pytest", "-q", "-m", "not live_network and not live_ollama"]
 
   notebook:
     <<: *common

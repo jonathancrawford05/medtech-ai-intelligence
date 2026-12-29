@@ -67,6 +67,8 @@ three are also new `curation-candidates`. None is curated yet; the mart stays at
 ## Still open
 
 - `settings.fda_ai_list_url` still names the old page path and relies on the redirect.
+  **Closed 2026-12-29:** it now names the new address, and a `live_network` test fails if
+  the page moves again.
 
 ## How to re-check
 

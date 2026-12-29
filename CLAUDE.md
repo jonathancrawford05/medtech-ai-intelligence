@@ -51,9 +51,9 @@ third-party tracker's counts.
 make lint                         # ruff check + format --check
 make test                         # the suite CI runs, no live tests (needs JDK 17 → use Docker if local JDK < 17)
 make test-live                    # live FDA + Ollama tests; REWRITES tests/fixtures/, review the diff
-uv run pytest -q -m "not spark"   # fast, no JVM
+uv run pytest -q -m "not spark and not live_network and not live_ollama"   # fast, no JVM (= make test-fast)
 make docker-build                 # build the dev image
-docker compose run --rm test      # full suite inside the JDK-17 image
+docker compose run --rm test      # the suite CI runs, inside the JDK-17 image
 uv run pytest -m live_network     # ONLY where fda.gov is reachable
 ```
 

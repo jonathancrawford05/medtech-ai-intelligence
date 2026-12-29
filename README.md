@@ -51,7 +51,7 @@ configured storage mode ([ADR 0004](docs/adr/0004-config-driven-table-resolution
 ```bash
 docker compose run --rm registry smoke     # Phase 0 acceptance: Spark + Delta round-trip
 docker compose run --rm registry config    # show resolved settings
-docker compose run --rm test               # full test suite
+docker compose run --rm test               # the suite CI runs
 docker compose up notebook                 # Jupyter Lab on http://localhost:8888
 ```
 
@@ -186,9 +186,9 @@ Tests are written first; `tests/fixtures/` holds recorded payloads and **CI neve
 touches the network**.
 
 ```bash
-uv run pytest -q                     # everything
-uv run pytest -q -m "not spark"      # skip JVM tests (fast)
-uv run pytest -q -m live_network     # hits the real FDA site; never in CI
+make test        # the suite CI runs
+uv run pytest -q -m "not spark and not live_network and not live_ollama"   # skip JVM tests (fast)
+make test-live   # live FDA + Ollama tests, never in CI; rewrites tests/fixtures/
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint plus the suite on JDK 17, and
