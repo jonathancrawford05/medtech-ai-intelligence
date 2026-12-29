@@ -7,6 +7,7 @@ config:
   MD041: false   # first line need not be a top-level heading
   MD029: false   # ordered-list numbering style
   MD036: false   # bold used as pseudo-heading in handoff notes
+  MD060: false   # table pipe spacing (rule added in newer markdownlint; never enforced here)
 globs:
   - "*.md"
   - "docs/**/*.md"

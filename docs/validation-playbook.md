@@ -29,7 +29,7 @@ it; this is where "passed locally" quietly means "the important part never ran".
 
 | Environment | JDK | Network | Docker | Runs |
 |-------------|-----|---------|--------|------|
-| **Dev VM** (behind the desktop app) | 11 | `fda.gov`/`api.fda.gov` **blocked** (egress 403); PyPI OK | none | `ruff`, non-Spark tests (`-m "not spark"`) |
+| **Dev VM** (behind the desktop app) | 11 | `fda.gov`/`api.fda.gov` **blocked** (egress 403); PyPI OK | none | `ruff`, non-Spark tests (`make test-fast`) |
 | **Cloud workspace** (agent) | — | same block | daemon absent | scratch, PyPI-only work |
 | **Docker image** (`--target dev`) | **17** | build-time PyPI/Maven | n/a (is the image) | Spark tests, `registry smoke` — the Phase 0 acceptance |
 | **CI** (GitHub Actions) | 17 | full | buildx | full suite `-m "not live_network"`, image build + in-image smoke |
@@ -138,11 +138,11 @@ What "validated" specifically means for each planned component. ✅ = done.
 ```bash
 # Local (dev VM / any non-JVM machine): lint + fast tests
 make lint
-uv run pytest -q -m "not spark"          # venv outside the mount; TMPDIR off the mount
+uv run pytest -q -m "not spark and not live_network and not live_ollama"   # venv outside the mount; TMPDIR off the mount
 
 # Full substrate (needs JDK 17 → image or CI)
 make docker-build                                  # build the JDK-17 dev image
-docker compose run --rm test                       # full suite (Spark incl.) in the image
+docker compose run --rm test                       # the suite CI runs (Spark incl.) in the image
 docker compose run --rm registry registry smoke    # Phase 0 acceptance only
 
 # Live source (only where fda.gov is reachable)

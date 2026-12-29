@@ -15,8 +15,8 @@ test: ## Run the suite CI runs (no live FDA or Ollama tests)
 test-live: ## Live FDA + Ollama tests; REWRITES tests/fixtures/ (needs fda.gov and Ollama)
 	uv run pytest -v -m "live_network or live_ollama"
 
-test-fast: ## Skip the tests that need a JVM
-	uv run pytest -q -m "not spark"
+test-fast: ## Like test, minus the tests that need a JVM
+	uv run pytest -q -m "not spark and not live_network and not live_ollama"
 
 lint: ## Lint and check formatting
 	uv run ruff check .

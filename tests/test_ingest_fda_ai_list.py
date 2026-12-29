@@ -231,6 +231,19 @@ class TestLiveEndpoint:
         assert len(rows) > 1000  # public reporting puts the list at ~1,600
         assert all(r.submission_number for r in rows)
 
+    def test_the_page_url_is_current_and_advertises_the_csv(self):
+        # No redirects: a moved page should fail here, not be followed silently.
+        settings = Settings()
+        page = httpx.get(
+            settings.fda_ai_list_url,
+            headers={"User-Agent": settings.http_user_agent},
+            timeout=settings.http_timeout_seconds,
+            follow_redirects=False,
+        )
+        assert page.status_code == 200
+        discovered = mod._discover_csv_url(page.content, str(page.url))
+        assert discovered == settings.fda_ai_list_csv_url
+
 
 @pytest.mark.spark
 class TestBronzeIngestion:

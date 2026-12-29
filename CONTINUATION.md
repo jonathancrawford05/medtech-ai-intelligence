@@ -4,7 +4,7 @@ Handoff state for the next session (human or agent). **Read this first, then
 `docs/adr/README.md`.** Update this file at the end of every working session —
 it is the only thing that survives a context window.
 
-**Last updated:** 2026-12-29 · **Branch:** `fix/weekly-run-order` (from `main` after PR #26 merged) — **weekly run order** ([finding 0026](findings/0026-december-list-update-and-run-order.md)). `scripts/local_weekly_run.sh` now builds silver before `enrich-openfda` (which reads its device list from silver), runs the document steps, rebuilds silver, and only then runs `monitor`. The live run on 2026-12-29 picked up the FDA's December list (1,614 → **1,709** rows) and recorded the first real leads: **95**, all added devices. `tests/test_local_weekly_run.py` guards the order. **Next:** curate the new `mortality_language` leads (finding 0026). Earlier: PR #26 (merged) shipped sensitivity / specificity ([ADR 0023](docs/adr/0023-shipping-llm-performance-figures.md)); the selection rule is now `perf.3` and its Mac run is recorded in [finding 0025](findings/0025-performance-figures-shipped.md).
+**Last updated:** 2026-12-29 · **Branch:** `fix/live-test-selection-and-fda-url` (from `main` after PR #27 merged) — **maintenance**: the routine test commands no longer select live tests, `settings.fda_ai_list_url` names the FDA page's new address (checked live 2026-12-29), and the GitHub Actions are off the deprecated Node 20 versions. Before it: PR #27 (merged), **weekly run order** ([finding 0026](findings/0026-december-list-update-and-run-order.md)). `scripts/local_weekly_run.sh` now builds silver before `enrich-openfda` (which reads its device list from silver), runs the document steps, rebuilds silver, and only then runs `monitor`. The live run on 2026-12-29 picked up the FDA's December list (1,614 → **1,709** rows) and recorded the first real leads: **95**, all added devices. `tests/test_local_weekly_run.py` guards the order. **Next:** curate the new `mortality_language` leads (finding 0026). Earlier: PR #26 (merged) shipped sensitivity / specificity ([ADR 0023](docs/adr/0023-shipping-llm-performance-figures.md)); the selection rule is now `perf.3` and its Mac run is recorded in [finding 0025](findings/0025-performance-figures-shipped.md).
 **Suite:** see the PR B description for the current count (host JDK 21 locally; CI's JDK-17 image is authoritative), ruff clean; `live_network`
 tests are deselected outside a network-permitted host — see §5.
 **PRs #1, #2, #5, #6 merged to `main`.** Note #3 and #4 were stacked onto
@@ -189,7 +189,7 @@ findings/                        what was actually verified, and what was not
   `bronze_` table.
 - **TDD.** Tests were written before each module here and should continue to be.
   Fixtures live in `tests/fixtures/`; CI never hits the network.
-- **Markers.** `-m "not spark"` skips JVM tests; `live_network` and `live_ollama`
+- **Markers.** `make test-fast` skips JVM tests; `live_network` and `live_ollama`
   (a real local model, the Mac only) tests are never run in CI.
 
 ---
@@ -377,10 +377,11 @@ findings/                        what was actually verified, and what was not
   `tables.set_table_properties` does ([finding 0016](findings/0016-silver-snapshot-stamp-and-gate.md)).
   In tests, Spark resolves relative paths against the JVM's `user.dir`, not Python's cwd:
   `monkeypatch.chdir` does not isolate a relative root.
-- **`make test` deselects the live tests, as CI does; `make test-live` runs them.** Some
+- **`make test`, `make test-fast` and the compose `test` service deselect the live tests;
+  `make test-live` runs them** (`tests/test_live_test_selection.py`). Some
   `live_network` tests are recorders that re-download FDA documents and rewrite
-  `tests/fixtures/`, so review the diff after `make test-live`. A bare `pytest`, or
-  `make test-fast`, still selects live tests.
+  `tests/fixtures/`, so review the diff after `make test-live`. A bare `pytest`
+  still selects live tests.
 
 - **Docker image built + Phase 0 verified (2026-09-06).** Built on Apple Silicon
   and `registry smoke` inside the image printed `Spark 4.0.1 up.` +

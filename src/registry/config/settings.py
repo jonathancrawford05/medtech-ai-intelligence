@@ -64,11 +64,11 @@ class Settings(BaseSettings):
     spark_ui_enabled: bool = False
 
     # ---- Sources ---------------------------------------------------------
-    # NOTE: verify this URL before the first live run -- the FDA has moved this
-    # page before (see docs/adr/0005-fda-ai-list-acquisition.md).
+    # The FDA moves this page: this address was verified live 2026-12-29, when the
+    # previous one had become a redirect (finding 0026). A live_network test checks it.
     fda_ai_list_url: str = (
-        "https://www.fda.gov/medical-devices/software-medical-device-samd/"
-        "artificial-intelligence-enabled-medical-devices"
+        "https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/"
+        "list-super-intelligence-enabled-medical-devices"
     )
     # The page's "Download a CSV File" link. Verified live 2026-09-06 (ADR 0009);
     # the ingester scrapes the page for this link if the known URL stops working,
