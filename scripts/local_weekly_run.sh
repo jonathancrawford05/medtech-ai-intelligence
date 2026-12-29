@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
-# Weekly local run: ingest -> enrich -> silver -> mart -> monitor -> inspect.
+# Weekly local run:
+#   ingest -> silver -> enrich -> documents -> silver -> mart -> monitor -> inspect.
+# Silver is built twice on purpose: `enrich-openfda` reads its device list from silver,
+# so new devices must land there first; the second build joins what was enriched.
+# The document steps must finish before `monitor`: it records each snapshot pair only
+# once (ADR 0017), so a lead recorded before its Summary is read never gains the
+# PCCP or intended-use signal.
 # See docs/runbook-local-monitoring.md for what each step should print.
 # Stops at the first failing step; a monitor history barrier exits 1 on purpose.
 set -euo pipefail
@@ -14,7 +20,12 @@ run() {
 }
 
 run uv run registry ingest-fda-list -v
+run uv run registry build-silver -v
 run uv run registry enrich-openfda -v
+run uv run registry fetch-summaries -v
+run uv run registry extract-documents -v
+run uv run registry extract-intended-use -v
+run uv run registry enrich-predicates -v
 run uv run registry build-silver -v
 run uv run registry build-mart -v
 # `monitor` arrives with Issue 3 PR B (#14); skip it cleanly on an older checkout.
