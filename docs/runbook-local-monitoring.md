@@ -9,23 +9,41 @@ ADR 0017 (`docs/adr/0017-leads-output-surface.md`, arriving with PR #14)). Today
 machine. Back it up; it is not reconstructible.
 
 Run from the repo root on `main`, on a JDK-17 host (CLAUDE.md). `registry monitor` and
-the leads table arrive with Issue 3 PR B (#14); until then the script skips step 5. One
+the leads table arrive with Issue 3 PR B (#14); until then the script skips step 10. One
 command does the whole sequence:
 
 ```bash
 scripts/local_weekly_run.sh            # logs to logs/weekly-<timestamp>.log
 ```
 
+`-v` writes about 63,000 log lines per run, nearly all of it HTTP and Spark debug output.
+To see only each step, its results and the lead counts per category:
+
+```bash
+grep -E '^==>| (INFO|WARNING|ERROR) +registry|^(Fetched|Wrote|Appended|Enriched|Recorded|Warning|Not diffing|Stopped|Traceback)|^  (new_submission|cardiometabolic|mortality_language|life_sustaining|pccp) +[0-9]+$' logs/weekly-<timestamp>.log
+```
+
+If a step failed, also read the end of the log: the filter hides most of a traceback.
+
 ## The sequence, and what to look for at each step
 
 | # | Command | Healthy output | Investigate when |
 |---|---|---|---|
-| 1 | `uv run registry ingest-fda-list -v` | `Appended ~1614 rows to bronze_fda_ai_list (snapshot <hash>)` | Rows well under ~1,500 (a truncated pull; see step 5), or a fetch error. The snapshot hash is the content hash: **the same hash as last week means the FDA list has not changed**, which is normal and frequent. |
-| 2 | `uv run registry enrich-openfda -v` | Mostly cache hits; new submissions fetched | Many misses or 429s. Only new devices need network; re-runs are near-free. |
-| 3 | `uv run registry build-silver -v` | `Wrote N rows …` when the list or enrichment changed, otherwise `… is already current (same bronze snapshot, identical rows); nothing written` | It writes on a week where nothing changed: something upstream moved (a config edit, enrichment) — fine if you did that. |
-| 4 | `uv run registry build-mart -v` | Row count of `gold_mortality_relevant` (11 today) | The count drops without a seed change. |
-| 5 | `uv run registry monitor -v` | One of the four statuses below | Exit code 1 (history barrier). |
-| 6 | `uv run registry inspect` | Exit 0; GOLD section shows the confirmed devices | Exit non-zero: read the flagged section. |
+| 1 | `uv run registry ingest-fda-list -v` | `Appended ~1709 rows to bronze_fda_ai_list (snapshot <hash>)` | Rows well under ~1,500 (a truncated pull; see step 10), or a fetch error. The snapshot hash is the content hash: **the same hash as last week means the FDA list has not changed**, which is normal and frequent. |
+| 2 | `uv run registry build-silver -v` | `Wrote N rows …` when the list changed, otherwise `… is already current …; nothing written` | It must run before step 3: `enrich-openfda` reads its device list from silver, so skipping this leaves new devices unenriched and their Summaries unfetched. |
+| 3 | `uv run registry enrich-openfda -v` | `Enriched N devices`, with N equal to step 1's row count | N below step 1's count, or 429s. The cache persists only when `REGISTRY_OPENFDA_CACHE_DIR` is set; without it every run refetches. |
+| 4 | `uv run registry fetch-summaries -v` | `Fetched N document(s)`, about one per new `K…` device that filed a Summary | It stops early on a 429 or 403. Wait, then re-run the script; it resumes. |
+| 5 | `uv run registry extract-documents -v` | Row count grows by step 4's `found` | |
+| 6 | `uv run registry extract-intended-use -v` | Same row count as step 5 | |
+| 7 | `uv run registry enrich-predicates -v` | `Fetched N predicate decision date(s)` | 429s. |
+| 8 | `uv run registry build-silver -v` | `Wrote N rows …` when steps 3 to 7 added anything, otherwise `… is already current …; nothing written` | It writes on a week where nothing changed: something upstream moved (a config edit, enrichment) — fine if you did that. |
+| 9 | `uv run registry build-mart -v` | Row count of `gold_mortality_relevant` (11 today) | The count drops without a seed change. |
+| 10 | `uv run registry monitor -v` | One of the four statuses below | Exit code 1 (history barrier). |
+| 11 | `uv run registry inspect` | Exit 0; GOLD section shows the confirmed devices | Exit non-zero: read the flagged section. |
+
+**Do not run `monitor` before steps 3 to 8 have finished.** It records each snapshot pair
+once (ADR 0017), so a lead recorded early never gains its PCCP or intended-use signal, and
+a re-run appends nothing.
 
 ### Reading `registry monitor`
 
@@ -33,7 +51,7 @@ scripts/local_weekly_run.sh            # logs to logs/weekly-<timestamp>.log
   the FDA list changes at least once after the snapshot stamp landed (PR #13). Not an
   error. The leads table is still created, empty.
 - **`Recorded N lead(s) for <prev> -> <curr>`** followed by a count per category
-  (`new_submission`, `cardiometabolic`, `mortality_language`, `life_sustaining`).
+  (`new_submission`, `cardiometabolic`, `mortality_language`, `life_sustaining`, `pccp`).
   This is the payoff. `new_submission` is every added device and is noisy by design;
   triage on the other categories (ADR 0016).
 - **`Leads for <prev> -> <curr> are already in …; nothing appended.`** A re-run of a
@@ -43,7 +61,7 @@ scripts/local_weekly_run.sh            # logs to logs/weekly-<timestamp>.log
 - **`Warning: N removal lead(s) not recorded; the newest pull looks truncated.`**
   The newest pull carried < 95% of the previous one. Re-run step 1 before trusting
   removals; additions and changes were still recorded.
-- The `deferred:` lines (PCCP, foundation-model) print every run by design.
+- The `deferred:` line (foundation-model) prints every run by design.
 
 ### Recovering from a history barrier
 
@@ -62,7 +80,8 @@ barrier and that week's movement is never diffed.
 
 ### Looking at the leads directly
 
-`inspect` does not report `gold_device_leads` yet. Until it does:
+`inspect` has a LEADS section: totals, counts per category and the newest 15 leads. To
+list more of them:
 
 ```bash
 uv run python - <<'PY'
@@ -82,6 +101,8 @@ PY
 ## Cadence
 
 The FDA updates its AI-device list irregularly; weeks with an unchanged snapshot are
-normal. Running weekly costs a minute when nothing moved. To schedule it, a
+normal. The 2026-12-29 run took about 12 minutes, at least 8 of them openFDA
+lookups. Those repeat every week, even when nothing moved, unless
+`REGISTRY_OPENFDA_CACHE_DIR` is set. To schedule it, a
 `launchd` agent or `cron` entry pointing at `scripts/local_weekly_run.sh` is enough;
 the laptop must be awake and on a network that reaches `fda.gov`.

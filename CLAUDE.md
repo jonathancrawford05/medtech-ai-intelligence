@@ -49,7 +49,8 @@ third-party tracker's counts.
 
 ```bash
 make lint                         # ruff check + format --check
-make test                         # full suite  (needs JDK 17 → use Docker if local JDK < 17)
+make test                         # the suite CI runs, no live tests (needs JDK 17 → use Docker if local JDK < 17)
+make test-live                    # live FDA + Ollama tests; REWRITES tests/fixtures/, review the diff
 uv run pytest -q -m "not spark"   # fast, no JVM
 make docker-build                 # build the dev image
 docker compose run --rm test      # full suite inside the JDK-17 image
