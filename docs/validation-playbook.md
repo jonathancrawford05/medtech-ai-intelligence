@@ -72,8 +72,9 @@ Consequences to remember:
 ## 4. Per-PR validation gate (definition of done)
 
 1. [ ] `make lint` clean (ruff check + format).
-2. [ ] `make test` green locally for non-Spark (`-m "not spark"`); Spark tests green in
-       the Docker image or CI.
+2. [ ] `make test` green (the suite CI runs, no live tests; needs JDK 17+). Without a JDK,
+       run `-m "not spark and not live_network and not live_ollama"` locally and rely on the
+       Docker image or CI for the Spark tests.
 3. [ ] New behaviour has a test written *before* it (TDD), and it fails without the change.
 4. [ ] Any acquisition/parsing change validated against a **real** payload, not only
        hand-written fixtures.

@@ -2,9 +2,9 @@
 
 **Verified 2026-12-29** by a full run of `scripts/local_weekly_run.sh` on the maintainer's
 Mac (`logs/weekly-20261229-170353.log`, not committed). The live counts below were checked
-against that log and the Delta tables. No log of the two
-rehearsals is in the repo, so the "Enrich before silver" column is **as reported, not
-re-checked**.
+against that log and the Delta tables. The "Enrich
+before silver" figures came from a cloud rehearsal on a copy of the lakehouse; no log of it
+is kept in the repo.
 
 ## The update
 
@@ -45,6 +45,8 @@ but still enriched before silver; the second is the order now in the script.
 
 The live run reproduced the second column exactly. Silver is now built twice on purpose:
 once so enrichment sees new devices, once to join what was enriched.
+`tests/test_local_weekly_run.py` guards the order, and that a failed step stops the run
+before `monitor`.
 
 ## Leads for curation
 
@@ -65,7 +67,6 @@ three are also new `curation-candidates`. None is curated yet; the mart stays at
 ## Still open
 
 - `settings.fda_ai_list_url` still names the old page path and relies on the redirect.
-- The script has no test guarding its step order.
 
 ## How to re-check
 

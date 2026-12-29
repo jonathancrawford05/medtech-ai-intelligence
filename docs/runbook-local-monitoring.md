@@ -17,10 +17,10 @@ scripts/local_weekly_run.sh            # logs to logs/weekly-<timestamp>.log
 ```
 
 `-v` writes about 63,000 log lines per run, nearly all of it HTTP and Spark debug output.
-To see only each step and its results:
+To see only each step, its results and the lead counts per category:
 
 ```bash
-grep -E '^==>| (INFO|WARNING|ERROR) +registry|^(Fetched|Wrote|Appended|Enriched|Recorded|Warning|Not diffing|Stopped|Traceback)' logs/weekly-<timestamp>.log
+grep -E '^==>| (INFO|WARNING|ERROR) +registry|^(Fetched|Wrote|Appended|Enriched|Recorded|Warning|Not diffing|Stopped|Traceback)|^  (new_submission|cardiometabolic|mortality_language|life_sustaining|pccp) +[0-9]+$' logs/weekly-<timestamp>.log
 ```
 
 If a step failed, also read the end of the log: the filter hides most of a traceback.
@@ -51,7 +51,7 @@ a re-run appends nothing.
   the FDA list changes at least once after the snapshot stamp landed (PR #13). Not an
   error. The leads table is still created, empty.
 - **`Recorded N lead(s) for <prev> -> <curr>`** followed by a count per category
-  (`new_submission`, `cardiometabolic`, `mortality_language`, `life_sustaining`).
+  (`new_submission`, `cardiometabolic`, `mortality_language`, `life_sustaining`, `pccp`).
   This is the payoff. `new_submission` is every added device and is noisy by design;
   triage on the other categories (ADR 0016).
 - **`Leads for <prev> -> <curr> are already in …; nothing appended.`** A re-run of a
@@ -61,7 +61,7 @@ a re-run appends nothing.
 - **`Warning: N removal lead(s) not recorded; the newest pull looks truncated.`**
   The newest pull carried < 95% of the previous one. Re-run step 1 before trusting
   removals; additions and changes were still recorded.
-- The `deferred:` lines (PCCP, foundation-model) print every run by design.
+- The `deferred:` line (foundation-model) prints every run by design.
 
 ### Recovering from a history barrier
 
@@ -80,7 +80,8 @@ barrier and that week's movement is never diffed.
 
 ### Looking at the leads directly
 
-`inspect` does not report `gold_device_leads` yet. Until it does:
+`inspect` has a LEADS section: totals, counts per category and the newest 15 leads. To
+list more of them:
 
 ```bash
 uv run python - <<'PY'
@@ -100,6 +101,8 @@ PY
 ## Cadence
 
 The FDA updates its AI-device list irregularly; weeks with an unchanged snapshot are
-normal. Running weekly costs a minute when nothing moved. To schedule it, a
+normal. The 2026-12-29 run took about 12 minutes, at least 8 of them openFDA
+lookups. Those repeat every week, even when nothing moved, unless
+`REGISTRY_OPENFDA_CACHE_DIR` is set. To schedule it, a
 `launchd` agent or `cron` entry pointing at `scripts/local_weekly_run.sh` is enough;
 the laptop must be awake and on a network that reaches `fda.gov`.

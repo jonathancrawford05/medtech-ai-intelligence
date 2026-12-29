@@ -59,7 +59,7 @@ docker compose up notebook                 # Jupyter Lab on http://localhost:888
 
 ```bash
 make install    # uv sync + stage the Delta JARs
-make test       # 61 tests
+make test       # the suite CI runs (no live tests)
 make smoke      # Spark + Delta round-trip
 ```
 
@@ -70,6 +70,7 @@ sessions start without reaching out to Maven.
 ```bash
 make help       # all targets
 make test-fast  # skip the JVM tests
+make test-live  # live FDA + Ollama tests; rewrites tests/fixtures/
 make lint       # ruff check + format check
 ```
 

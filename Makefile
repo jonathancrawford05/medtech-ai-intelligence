@@ -1,6 +1,6 @@
 # Convenience targets. Everything works with plain `uv` too -- see README.
 .DEFAULT_GOAL := help
-.PHONY: help install test test-fast lint fmt smoke ingest docker-build docker-test clean
+.PHONY: help install test test-live test-fast lint fmt smoke ingest docker-build docker-test clean
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -9,8 +9,11 @@ install: ## Sync the virtualenv and stage the Delta JARs
 	uv sync --all-groups
 	uv run python scripts/warm_delta_jars.py
 
-test: ## Run the full test suite
-	uv run pytest -q
+test: ## Run the suite CI runs (no live FDA or Ollama tests)
+	uv run pytest -q -m "not live_network and not live_ollama"
+
+test-live: ## Live FDA + Ollama tests; REWRITES tests/fixtures/ (needs fda.gov and Ollama)
+	uv run pytest -v -m "live_network or live_ollama"
 
 test-fast: ## Skip the tests that need a JVM
 	uv run pytest -q -m "not spark"
