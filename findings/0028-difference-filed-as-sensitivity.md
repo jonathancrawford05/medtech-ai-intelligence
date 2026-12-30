@@ -1,8 +1,8 @@
 # 0028 — A difference from the predicate was shipped as a sensitivity
 
 **Verified 2026-12-30** in a Claude Code session on the maintainer's Mac, over every
-stored LLM answer and on a copy of the lakehouse. **The live tables still hold the old
-figure** until the steps under "To do" are run. Rule: [ADR 0025](../docs/adr/0025-a-difference-is-not-a-measure.md).
+stored LLM answer and on a copy of the lakehouse. **Updated
+2026-12-30:** the live tables were rebuilt after merge, with the counts expected below. Rule: [ADR 0025](../docs/adr/0025-a-difference-is-not-a-measure.md).
 
 ## Every shipped figure that changes
 
@@ -57,7 +57,7 @@ This sweep fed sentences to the rule directly. It measures the rule, not the mod
 
 ## To do
 
-- [ ] After merge, on the Mac:
+- [x] After merge, on the Mac (done 2026-12-30: 14 of 56, 14 rows, no sensitivity for `K250902`):
 
   ```bash
   uv run registry build-evidence

@@ -1,6 +1,6 @@
 # 0022 — LLM-assisted study-evidence extraction: a local model proposes, deterministic checks decide
 
-**Status:** Accepted; **Decision 4 amended by [0025](0025-a-difference-is-not-a-measure.md)** (one more rejecting rule) · **Date:** 2026-10-18
+**Status:** Accepted; **Decision 4 amended by [0025](0025-a-difference-is-not-a-measure.md) and [0026](0026-a-quote-must-not-name-the-other-measure.md)** (two more rejecting rules) · **Date:** 2026-10-18
 **Relates to:** [ADR 0007](0007-two-stage-mortality-flag.md), [ADR 0008](0008-generated-spark-schemas.md), [ADR 0012](0012-silver-schema-and-supplement-handling.md), [ADR 0014](0014-gold-mortality-mart.md), [ADR 0018](0018-summary-document-acquisition.md), [ADR 0019](0019-deterministic-summary-extraction.md), [ADR 0021](0021-device-intended-use.md) · [finding 0023](../../findings/0023-local-llm-extraction-spike.md), [finding 0024](../../findings/0024-llm-extraction-framework.md) · roadmap Issue 4, PR 4D ([handoff §3](../handoffs/issue-4-document-pass.md))
 
 ## Context

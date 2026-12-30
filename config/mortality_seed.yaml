@@ -23,7 +23,7 @@ version: 1
 # intended_use_text is a verbatim excerpt of the Indications-for-Use statement, extracted
 # from the 510(k) summary PDF text layer (pdf.js), whitespace-normalised and truncated to
 # the leading sentence(s); intended_use_source is the authoritative PDF. The finding 0027
-# entries quote whole sentences from silver_intended_use (ADR 0021), the relevant ones
+# and 0029 entries quote whole sentences from silver_intended_use (ADR 0021), the relevant ones
 # where the statement covers several functions. See
 # findings/0011-pdf-spike.md for extraction fidelity notes (the text layer occasionally
 # splits glyphs).
@@ -1688,3 +1688,18 @@ reviewed:
       CardIQ Suite: a cardiac CT suite; coronary calcium scoring is one of its functions and the one
       that qualifies. It says the score "may aid" prognosis but outputs no risk, so risk marker, not
       event prediction.
+  # Added 2026-12-30 (finding 0029). Omitted by finding 0012 for want of a clean statement.
+  - submission_number: K231038
+    mortality_confirmed: true
+    relevance_type: event_prediction
+    review_method: llm_assisted
+    intended_use_text: >-
+      The Global Hypoperfusion Index (GHI) algorithm provides the clinician with physiological
+      insight into a patient's likelihood of future hemodynamic instability. The GHI algorithm
+      provides the risk of a global hypoperfusion event (defined as SvO2 ≤ 60% for at least 1
+      minute) occurring in the next 10-15 minutes.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231038.pdf
+    notes: >-
+      Global Hypoperfusion Index (Edwards Lifesciences): gives the risk of an acute event within
+      minutes, like Acumen HPI (K183646) and CLEWICU (K200717). For patients monitored with a
+      Swan-Ganz catheter. Page 5 and the scanned Form 3881 (page 3) read the same.

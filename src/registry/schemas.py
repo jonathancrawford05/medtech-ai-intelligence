@@ -98,6 +98,7 @@ CheckStatus = t.Literal[
     "zero_triple",  # reject
     "measure_not_named",  # reject
     "is_difference",  # reject
+    "other_measure_quoted",  # reject
     "duplicate",  # dropped
 ]
 

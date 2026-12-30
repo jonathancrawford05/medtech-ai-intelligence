@@ -603,6 +603,36 @@ class TestADifferenceIsNotAMeasure:
     def test_a_change_that_is_not_the_figure_does_not_reject_it(self, quote):
         assert self._status(quote, 92.0) == "ok"
 
+    @pytest.mark.parametrize(
+        ("value", "quote"),
+        [  # The first two are the PR #30 review's; the rest are their near neighbours.
+            (1.9, "change in sensitivity was 1.9%"),
+            (5.0, "Sensitivity improved 5% compared with unaided reading"),
+            (1.9, "The mean change in reader sensitivity was +1.9% (95% CI 0.2, 3.6)"),
+            (1.9, "a 1.9% change in sensitivity"),
+            (2.0, "change from baseline in sensitivity was 2%"),
+            (3.0, "sensitivity showed a change of 3%"),
+            (5.0, "Average sensitivity across readers decreased an average of 5%"),
+            (5.0, "Reader sensitivity was significantly increased approximately 5%"),
+        ],
+    )
+    def test_a_change_stated_without_by_is_rejected(self, value, quote):
+        assert self._status(quote, value) == "is_difference"
+
+    @pytest.mark.parametrize(
+        "quote",
+        [  # Written for the test: a change nearby, but the figure is the sensitivity.
+            "After the software changes sensitivity was 92%",
+            "There was no change in sensitivity (92% in both versions)",
+            "sensitivity for detecting ST segment changes was 92%",
+            "Sensitivity improved 88% to 92%",
+            "Sensitivity improved 92% to 95%",
+            "Sensitivity 92% Changes in the user interface are described below",
+        ],
+    )
+    def test_a_measured_figure_near_a_change_is_kept(self, quote):
+        assert self._status(quote, 92.0) == "ok"
+
     def test_a_label_naming_a_difference_is_enough(self):
         status = self._status("Sensitivity 5.0%", 5.0, label="difference in sensitivity")
         assert status == "is_difference"
@@ -625,3 +655,64 @@ class TestADifferenceIsNotAMeasure:
             if m.status == "is_difference"
         }
         assert hits == {("K250902", 0.151)}
+
+
+class TestAQuoteNamingOnlyTheOtherMeasure:
+    """Checks 4d.4: a label cannot vouch for a quote that is the other measure's row
+    (PR #30 review; ADR 0026). The page text is K252284's results table (Summary p7).
+    """
+
+    PAGE = (
+        "eMurmur Heart AI (2.2) eMurmur Heart AI (1.0) (predicate) "
+        "Sensitivity 90.0% (78.8%-95.9%) 86.7% (74.9%-93.7%) "
+        "Specificity 90.0% (78.8%-95.9%) 88.3% (76.8%-94.8%) "
+        "Accuracy 90.0% (82.8%-94.5%) 87.5% (79.9%-92.6%)"
+    )
+    SENSITIVITY_ROW = "Sensitivity 90.0% (78.8%-95.9%) 86.7% (74.9%-93.7%)"
+    SPECIFICITY_ROW = "Specificity 90.0% (78.8%-95.9%) 88.3% (76.8%-94.8%)"
+
+    def _status(self, metric: str, quote: str, page: str | None = None, **kw) -> str:
+        cand = C.Candidate(
+            "metric",
+            quote,
+            metric=metric,
+            label=metric.title(),
+            value_number=kw.pop("value", 90.0),
+            is_result=True,
+            **kw,
+        )
+        (checked,) = C.check([cand], C.DocumentText([Page(7, page or self.PAGE)]))
+        return checked.status
+
+    def test_k252284_the_sensitivity_row_is_no_evidence_for_the_specificity(self):
+        """The value happens to be right; the quote shown for it is not."""
+        ci = {"ci_low": 78.8, "ci_high": 95.9, "ci_sided": "two"}
+        assert self._status("specificity", self.SENSITIVITY_ROW, **ci) == "other_measure_quoted"
+
+    def test_and_the_other_way_round(self):
+        assert self._status("sensitivity", self.SPECIFICITY_ROW) == "other_measure_quoted"
+
+    def test_each_row_is_evidence_for_its_own_measure(self):
+        assert self._status("sensitivity", self.SENSITIVITY_ROW) == "ok"
+        assert self._status("specificity", self.SPECIFICITY_ROW) == "ok"
+
+    @pytest.mark.parametrize(
+        "quote",
+        [
+            "Sensitivity and specificity were both 90.0%",  # names both
+            "90.0% (78.8%-95.9%)",  # names neither: the label is enough, as before
+            "Sensitivity 92.0%, Sp 90.0%",  # the right one, abbreviated
+            "Sensitivity 92.0%, true negative rate 90.0%",
+        ],
+    )
+    def test_a_quote_that_does_not_contradict_the_label_is_kept(self, quote):
+        assert self._status("specificity", quote, page=quote) == "ok"
+
+    def test_other_measures_are_left_alone(self):
+        """A PPV beside a sensitivity is `measure_not_named`'s business."""
+        quote = "Sensitivity 90.0% at this threshold"
+        assert self._status("ppv", quote, page=quote) == "ok"
+
+    def test_no_recorded_answer_is_affected(self):
+        numbers = [p.stem for p in sorted((LLM / "responses").glob("*.json"))]
+        assert not [n for n in numbers for m in _metrics(n) if m.status == "other_measure_quoted"]

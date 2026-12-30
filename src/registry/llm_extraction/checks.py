@@ -34,6 +34,8 @@ they appear on the other scale (0.95 vs 95%): ``ok_rescaled`` (flagged).
 - ``zero_triple`` -- ``0 (0-0)``, a figure built from a ``-`` cell (reject; gold set).
 - ``measure_not_named`` -- neither the quote nor the label names the measure the
   metric claims (reject; 0 / 6 such rows were right in the gold set).
+- ``other_measure_quoted`` -- a sensitivity whose quote names only specificity, or the
+  reverse; the label cannot make up for it (reject; K252284, ADR 0026).
 - ``is_difference`` -- the quote gives the figure as a difference, an improvement or a
   superiority / non-inferiority margin, not as the sensitivity or specificity it is
   filed under (reject; K250902, ADR 0025). See `is_difference`.
@@ -56,7 +58,7 @@ from registry.llm_extraction.pages import Page
 from registry.llm_extraction.schema import ExtractionOutput, parse_output
 
 # Bump on any rule change: silver rows record the version that judged them.
-CHECKS_VERSION = "4d.3"
+CHECKS_VERSION = "4d.4"
 
 # The spike's prompt version: its responses have no applies_to / is_result / ci_sided.
 SPIKE_PROMPT_VERSION = "4d-spike-4"
@@ -73,6 +75,7 @@ REJECT = frozenset(
         "zero_triple",
         "measure_not_named",
         "is_difference",
+        "other_measure_quoted",
     }
 )
 DROP = frozenset({"duplicate"})
@@ -514,6 +517,30 @@ def _names(text: str, name: str) -> bool:
     return name in text
 
 
+_OTHER_MEASURE = {"sensitivity": "specificity", "specificity": "sensitivity"}
+# Abbreviations too short for `MEASURE_NAMES`; here they only save a quote.
+_ABBREVIATED = {
+    "sensitivity": re.compile(r"\b(?:se|sens)\b"),
+    "specificity": re.compile(r"\b(?:sp|spec)\b"),
+}
+
+
+def quotes_other_measure(cand: Candidate) -> bool:
+    """Is a sensitivity evidenced by a quote that names only specificity, or the reverse?
+
+    `names_measure` lets the label name the measure, for bare table rows. That cannot
+    hold when the quote itself says it is the other measure's row (K252284).
+    """
+    metric = cand.metric or ""
+    other = _OTHER_MEASURE.get(metric)
+    if other is None:
+        return False
+    quote = f" {strict(cand.quote or '')} "
+    if any(_names(quote, n) for n in MEASURE_NAMES[metric]) or _ABBREVIATED[metric].search(quote):
+        return False
+    return any(_names(quote, n) for n in MEASURE_NAMES[other])
+
+
 # ---------------------------------------------------------------------------
 # A difference is not a measure
 # ---------------------------------------------------------------------------
@@ -524,8 +551,12 @@ _LEVEL_MEASURES = frozenset({"sensitivity", "specificity"})
 _MEASURE = r"(?:sensitivit|specificit)\w*"
 _CHANGE = r"(?:difference|improvement|increase|decrease|reduction|gain)s?"
 _MARGIN = r"(?:superiority|inferiority|equivalence)(?: margin)?"
+# "change" counts only when it is a measure's: "after the software changes" is not one.
+_MEASURE_CHANGE = (
+    rf"(?:changes? (?:from baseline )?in (?:[\w-]+ ){{0,4}}{_MEASURE}|{_MEASURE} changes?)"
+)
 _DIFFERENCE = (
-    rf"(?:{_CHANGE}|{_MEASURE} (?:non ?- ?)?{_MARGIN}|{_MARGIN} (?:of|in|for) (?:\w+ )?{_MEASURE}"
+    rf"(?:{_CHANGE}|{_MEASURE_CHANGE}|{_MEASURE} (?:non ?- ?)?{_MARGIN}|{_MARGIN} (?:of|in|for) (?:\w+ )?{_MEASURE}"
     rf"|(?:superiority|inferiority|equivalence) margin|delta)"
 )
 _ABOUT = r"(?:(?:about|approximately|up to|at least|an?|absolute|average|mean) )*"
@@ -540,6 +571,14 @@ _DIFFERENCE_BEFORE = re.compile(
     # "increase (24%)", "increase in sensitivity (0.6%)", "difference -3.2%"
     rf"\b{_CHANGE} (?:in (?:\w+ ){{0,3}}{_MEASURE} )?[(\[][+-]?$|\b{_CHANGE} [+-]$)"
 )
+# "a change of 3%"
+_CHANGE_OF = re.compile(rf"(?<!\bno )\bchange of {_ABOUT}[+-]?$")
+# "Sensitivity improved 5%". "Sensitivity improved 88% to 92%" gives two levels.
+_MEASURE_MOVED = re.compile(
+    rf"\b{_MEASURE} (?:[^\s,:;]+ ){{0,5}}?(?:improv|increas|decreas|declin|chang|dropp|rose|fell)\w* "
+    rf"(?:(?:significantly|slightly|marginally|by|of) )*{_ABOUT}(?:of )?[+-]?$"
+)
+_TO_ANOTHER = re.compile(r"^ ?(?:%|percent)? ?(?:[(\[][^)\]]*[)\]] ?)?(?:to|vs|versus|->|→) ?\d")
 # "superiority to the predicate with a sensitivity of 92%", "an improvement over the
 # reader's specificity of 77.3%": the figure is that measure, not the difference. "over
 # the predicate in sensitivity of 5%" still is one. An article does the same: "an
@@ -561,11 +600,11 @@ _DIFFERENCE_AFTER = re.compile(
     r"^ ?(?:%|percent)? ?(?:percentage[ -]points?\b|points\b|"
     rf"(?:(?:absolute|relative|significant|mean|average) )?{_CHANGE} "
     r"(?:in|over|for|from|compared|versus|vs)\b|"
-    rf"{_MEASURE} {_CHANGE}\b|"
+    rf"{_MEASURE} {_CHANGE}\b|{_MEASURE_CHANGE}\b|"
     r"(?:higher|lower|greater|better) (?:than|compared|versus|vs)\b)"
 )
 _LABEL_DIFFERENCE = re.compile(
-    rf"\b{_MEASURE} (?:non ?- ?)?(?:{_CHANGE}|{_MARGIN})\b|"
+    rf"\b{_MEASURE} (?:non ?- ?)?(?:{_CHANGE}|{_MARGIN})\b|\b{_MEASURE_CHANGE}\b|"
     rf"\b(?:{_CHANGE}|{_MARGIN}) (?:of|in|for|between) (?:[\w-]+ ){{0,4}}{_MEASURE}"
 )
 _CLAUSE_END = re.compile(r"(?<!vs)\. |[;•]")
@@ -580,7 +619,9 @@ def _reads_as_difference(before: str, after: str) -> bool:
     # before it: "a difference of 5%, sensitivity 92%" says nothing about the 92.
     clause = _BARE_NUMBER.split(_CLOSED_BRACKET.sub("", clause))[-1]
     clause = re.sub(r"\s+", " ", clause)
-    if _PLUS_SIGN.search(clause) or _CHANGED_BY.search(clause):
+    if _PLUS_SIGN.search(clause) or _CHANGED_BY.search(clause) or _CHANGE_OF.search(clause):
+        return True
+    if _MEASURE_MOVED.search(clause) and not _TO_ANOTHER.search(after):
         return True
     found = _DIFFERENCE_BEFORE.search(clause)
     if (
@@ -675,6 +716,8 @@ def _metric_rule(cand: Candidate) -> str | None:
         return "zero_triple"
     if not names_measure(cand):
         return "measure_not_named"
+    if quotes_other_measure(cand):
+        return "other_measure_quoted"
     if is_difference(cand):
         return "is_difference"
     return None

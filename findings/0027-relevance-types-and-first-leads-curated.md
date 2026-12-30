@@ -52,7 +52,8 @@ judgements: 14 confirmed, 122 negatives.
 
 ## Not curated yet
 
-**Next `event_prediction` candidate: `K231038`**, Global Hypoperfusion Index (GHI) Algorithm,
+**Next `event_prediction` candidate: `K231038`** (curated by
+[finding 0029](0029-other-measure-quoted-and-ghi.md)), Global Hypoperfusion Index (GHI) Algorithm,
 Edwards Lifesciences. Its statement (Summary p5) says it "provides the risk of a global
 hypoperfusion event (defined as SvO2 ≤ 60% for at least 1 minute) occurring in the next 10-15
 minutes". Finding 0012 left it out for want of a clean statement;
