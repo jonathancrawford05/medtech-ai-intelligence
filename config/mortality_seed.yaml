@@ -100,7 +100,9 @@ reviewed:
       older who are receiving continuous physiological monitoring with electrocardiography (ECG) in
       hospitals. AHI provides a frequently updated binary output over time based on pattern analysis
       of a lead-II ECG waveform intended to describe a patient's hemodynamic status and indicate if a
-      patient is showing signs of hemodynamic instability.
+      patient is showing signs of hemodynamic stability or instability. Signs of hemodynamic
+      instability (HI) are defined as hypotension (systolic blood pressure <90 mmHg or mean arterial
+      pressure (MAP) <70 mmHg) combined with tachycardia (heart rate ≥ 100 bpm).
     intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212219.pdf
     notes: >-
       AHI System: flags hemodynamic instability from the ECG waveform — acute deterioration risk.

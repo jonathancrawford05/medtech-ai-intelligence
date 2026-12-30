@@ -37,16 +37,26 @@ judgements: 14 confirmed, 122 negatives.
 
 ## What the checks showed
 
-- **13 of the 14 excerpts are verbatim** in the device's statement (apostrophe style aside).
-  The exception is **K212219**: the seed says "signs of hemodynamic instability", the Summary's
-  text layer (p5) "signs of hemodynamic stability or instability". Page 3 of that PDF has
-  no text layer, so the excerpt may come from there. It was left as it is; the meaning is close.
+- **All 14 excerpts are verbatim** in the device's statement (apostrophe style aside), after
+  one correction. **K212219** used to say "signs of hemodynamic instability". The Summary says
+  "signs of hemodynamic stability or instability" in both places: the text layer of page 5, and
+  page 3 (Form FDA 3881), which has no text layer and was read by eye on 2026-12-30. The seed
+  now matches. The corrected phrase no longer contains the stage-1 term "hemodynamic
+  instability", so the excerpt also quotes the next sentence, which defines it; otherwise
+  the mart would show a keyword disagreement. The judgement and the type do not change.
 - **No existing negative conflicts with the plaque and calcium rule.** Only `K231335` (Cleerly
   ISCHEMIA) mentions plaque, in a note about a different product.
 - **Rehearsal on a copy:** `build-mart` over the old tables wrote 14 rows, each with a type,
   and `keyword_disagrees` 0 / 14.
 
 ## Not curated yet
+
+**Next `event_prediction` candidate: `K231038`**, Global Hypoperfusion Index (GHI) Algorithm,
+Edwards Lifesciences. Its statement (Summary p5) says it "provides the risk of a global
+hypoperfusion event (defined as SvO2 ≤ 60% for at least 1 minute) occurring in the next 10-15
+minutes". Finding 0012 left it out for want of a clean statement;
+[finding 0022](0022-device-intended-use.md) has since supplied one. Trim the excerpt when
+curating: the stored text runs on into the predicate comparison.
 
 **22 coronary plaque and calcium candidates** from `registry curation-candidates`: `K260497`,
 `K251027`, `K250288`, `K251656`, `K251837`, `K243672`, `K243038`, `K242338`, `K242240`,
