@@ -31,6 +31,7 @@ clause around the figure itself:
 | "difference … was **+9.0%**" | "improvement over the average reader's specificity of **77.3%**" |
 | "increase (**24%**) in specificity" | "**94.74%** …, which is higher than the performance goal" |
 | "non-inferiority margin delta = **0.05**" | "no difference in sensitivity (**92%** in both groups)" |
+| | "sensitivity for detecting a reduction in ejection fraction was **92%**" |
 
 The rule names no device. A label that names a difference is enough on its own.
 
@@ -44,7 +45,9 @@ measure (`mean_difference`). Extend the rule when another measure ships.
 - On every stored answer it changes one shipped figure: `K250902` loses its sensitivity.
   Its fields become None ("not established"), never False.
 - When the wording is ambiguous the rule leans towards rejecting: a missing figure is
-  visible and recoverable in silver, a wrong one is read as fact.
+  visible and recoverable in silver, a wrong one is read as fact. Two loose wordings are
+  therefore rejected even when the figure is real: "92% higher than the 80% goal" (no comma)
+  and "improvement in sensitivity and specificity was 92%".
 - It reads English phrasing. An unsigned number in a "Difference" column of a table is
   not caught, nor is a difference the quote never calls one.
 - After a change to the checks, run `build-evidence` → `build-performance` →

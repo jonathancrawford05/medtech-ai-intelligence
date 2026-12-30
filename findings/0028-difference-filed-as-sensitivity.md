@@ -41,6 +41,9 @@ Summaries: 16,158 numbers.
   axis, a phone number, a limit of agreement).
 - **The first draft wrongly rejected five real figures**, for example "improvement over
   the average reader's specificity of 77.3%" (`K253796`). Each is now a test.
+- **Review of PR #30 found another kind:** a change that is what the device *detects*
+  ("sensitivity for detecting a reduction in ejection fraction was 92%"). Fixed and tested;
+  the 158 stayed the same.
 - **Kept, though a difference:** unsigned numbers in a "Difference" table column
   (`K241232`), and "decreased marginally (-0.02" (`K243234`). Neither device has an LLM
   answer yet.

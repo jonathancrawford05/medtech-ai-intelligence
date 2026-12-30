@@ -590,6 +590,19 @@ class TestADifferenceIsNotAMeasure:
     def test_a_superiority_claim_beside_a_figure_does_not_reject_it(self, quote):
         assert self._status(quote, 92.0) == "ok"
 
+    @pytest.mark.parametrize(
+        "quote",
+        [  # Written for the test: the change is what the device detects, or another figure.
+            "sensitivity for detecting a reduction in ejection fraction was 92%",
+            "The sensitivity for LVEF decrease was 92%",
+            "For lesions with reduction in flow the sensitivity was 92%",
+            "an increase in specificity and a sensitivity of 92%",
+            "demonstrated superiority in specificity and achieved a sensitivity of 92%",
+        ],
+    )
+    def test_a_change_that_is_not_the_figure_does_not_reject_it(self, quote):
+        assert self._status(quote, 92.0) == "ok"
+
     def test_a_label_naming_a_difference_is_enough(self):
         status = self._status("Sensitivity 5.0%", 5.0, label="difference in sensitivity")
         assert status == "is_difference"

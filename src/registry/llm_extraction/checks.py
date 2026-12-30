@@ -534,17 +534,23 @@ _ABOUT = r"(?:(?:about|approximately|up to|at least|an?|absolute|average|mean) )
 # increase to 0.980 from 0.974" gives two specificities.
 _DIFFERENCE_BEFORE = re.compile(
     r"(?P<no>\bno (?:\w+ ){0,2})?(?:"  # "no significant difference" is not one
-    rf"\b{_DIFFERENCE}\b(?P<between>[^,:;]*?)(?:\b(?:of|by|was|were|is)|=) ?{_ABOUT}[+-]?$|"
+    rf"\b{_DIFFERENCE}\b(?P<between>[^,:;]*?)(?:\b(?:of|by|(?P<verb>was|were|is))|=) ?"
+    rf"{_ABOUT}[+-]?$|"
     rf"\b{_DIFFERENCE} ?: ?[+-]?$|"
     # "increase (24%)", "increase in sensitivity (0.6%)", "difference -3.2%"
     rf"\b{_CHANGE} (?:in (?:\w+ ){{0,3}}{_MEASURE} )?[(\[][+-]?$|\b{_CHANGE} [+-]$)"
 )
 # "superiority to the predicate with a sensitivity of 92%", "an improvement over the
 # reader's specificity of 77.3%": the figure is that measure, not the difference. "over
-# the predicate in sensitivity of 5%" still is one.
+# the predicate in sensitivity of 5%" still is one. An article does the same: "an
+# increase in specificity and a sensitivity of 92%".
 _FRESH_MEASURE = re.compile(
-    rf"\b(?:with|that|over|from|than) (?:(?!(?:in|of|between) )\S+ ){{0,12}}?{_MEASURE}"
+    rf"\b(?:with|that|over|from|than) (?:(?!(?:in|of|between) )\S+ ){{0,12}}?{_MEASURE}|"
+    rf"(?<!\bin )(?<!\bof )(?<!\bbetween )\b(?:an?|the) {_MEASURE} ?$"
 )
+# "sensitivity for detecting a reduction in ejection fraction was": the change is what
+# the device looks for, and the verb belongs to the sensitivity.
+_DETECTED_CHANGE = re.compile(rf"\b{_MEASURE} (?:for|in|to|of) [^,:;]*$")
 _CHANGED_BY = re.compile(
     r"\b(?:increas|decreas|improv|reduc|boost|rais|lower|higher|greater|superior|exceed|"
     rf"differ|dropp|rose|fell)\w*(?: [^\s,:;]+){{0,8}}? by {_ABOUT}[+-]?$"
@@ -577,7 +583,12 @@ def _reads_as_difference(before: str, after: str) -> bool:
     if _PLUS_SIGN.search(clause) or _CHANGED_BY.search(clause):
         return True
     found = _DIFFERENCE_BEFORE.search(clause)
-    if found and not found["no"] and not _FRESH_MEASURE.search(found["between"] or ""):
+    if (
+        found
+        and not found["no"]
+        and not _FRESH_MEASURE.search(found["between"] or "")
+        and not (found["verb"] and _DETECTED_CHANGE.search(clause[: found.start()]))
+    ):
         return True
     return _DIFFERENCE_AFTER.search(after) is not None
 
