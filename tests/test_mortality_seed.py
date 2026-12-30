@@ -171,8 +171,8 @@ class TestCommittedSeed:
         records = mortality_seed.load(Settings())
 
         # It loads at all: the loader raises on malformed data (ADR 0014 Decision 5).
-        assert len(records) == 136
-        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 14
+        assert len(records) == 137
+        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 15
 
         # ADR 0007: every judgement carries auditable provenance.
         for r in records:
@@ -185,7 +185,7 @@ class TestCommittedSeed:
         assert len(subs) == len(set(subs))
 
     def test_every_confirmed_device_has_its_relevance_type(self):
-        """Finding 0027 gives the reason for each. Change one deliberately."""
+        """Findings 0027 and 0029 give the reason for each. Change one deliberately."""
         types = {
             r.submission_number: r.mortality_relevance_type
             for r in mortality_seed.load(Settings())
@@ -197,6 +197,7 @@ class TestCommittedSeed:
             "K183646": "event_prediction",  # Acumen HPI
             "K200717": "event_prediction",  # CLEWICU
             "K212219": "event_prediction",  # AHI System: detects now, and predicts
+            "K231038": "event_prediction",  # Global Hypoperfusion Index
             "K233216": "event_prediction",  # CLEWICU, updated
             "K233249": "event_prediction",  # APPRAISE-HRI
             "K233253": "event_prediction",  # eCART

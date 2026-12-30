@@ -112,6 +112,7 @@ class TestWhatCounts:
         [
             {"status": "value_not_in_quote"},  # rejected by the checks
             {"status": "is_difference"},  # an improvement over the predicate (K250902)
+            {"status": "other_measure_quoted"},  # the sensitivity row as a specificity
             {"applies_to": "predicate"},  # K252284's error in gold v2
             {"applies_to": "original_device"},
             {"applies_to": None},  # not asked: the spike prompt
