@@ -424,3 +424,191 @@ class TestFirstLiveRunFixes:
         assert cand.quote is None
         (checked,) = C.check([cand], C.DocumentText([Page(1, "text")]))
         assert checked.status == "absent"
+
+
+class TestADifferenceIsNotAMeasure:
+    """Checks 4d.3: how far one sensitivity is from another is not a sensitivity
+    (finding 0028). Every quote is a real sentence from the Summary named beside it.
+    """
+
+    def _status(self, quote: str, value: float, metric: str = "sensitivity", **kw) -> str:
+        cand = C.Candidate(
+            "metric",
+            quote,
+            metric=metric,
+            label=kw.pop("label", metric),
+            value_number=value,
+            is_result=True,
+            **kw,
+        )
+        (checked,) = C.check([cand], C.DocumentText([Page(1, quote)]))
+        return checked.status
+
+    def test_k250902_a_superiority_over_the_predicate_is_rejected(self):
+        """The recorded answer and page: "plaque localization sensitivity superiority
+        compared to ... (predicate) ... was 0.151". It shipped as K250902's sensitivity
+        (finding 0027)."""
+        (found,) = [m for m in _metrics("K250902") if m.candidate.metric == "sensitivity"]
+        assert found.candidate.value_number == 0.151
+        assert "superiority compared to" in found.candidate.quote
+        assert found.status == "is_difference"
+        assert not found.accepted
+
+    @pytest.mark.parametrize(
+        ("metric", "value", "quote"),
+        [
+            # K223133
+            ("sensitivity", 0.076, "Average sensitivity across all readers increased by 0.076."),
+            # K223133
+            (
+                "sensitivity",
+                0.097,
+                "Site I demonstrated an average sensitivity improvement of 0.097",
+            ),
+            # K232496
+            (
+                "sensitivity",
+                21.28,
+                "The difference between the device and non - expert sensitivity was 21.28%",
+            ),
+            # K201019
+            ("sensitivity", 9.0, "The difference in observed sensitivity was +9.0%"),
+            # K242130
+            ("sensitivity", 0.511, "Sensitivity shows a non-significant increase of 0.511%"),
+            # K253884
+            ("specificity", -0.001, "Specificity: Difference = -0.001 [-0.024, 0.022]"),
+            # K212616: the measure is named after the figure
+            ("specificity", 24.0, "a significant increase (24%) in specificity"),
+            # K242130
+            ("sensitivity", 0.6, "a significant increase in sensitivity (0.6%), and"),
+            # K221564
+            ("sensitivity", 0.04, "(0.02 increase, with 0.04 sensitivity improvement and 0.01"),
+            # K241232
+            ("specificity", -3.2, "SOC 91.1% (1027/1127) (89.3%; 93.2%) Difference -3.2%"),
+            # K251769
+            ("sensitivity", 14.0, "Use of RevealAI-Lung increased sensitivity by 14 points"),
+            # K261378
+            ("sensitivity", 0.0663, "boosting reader sensitivity by up to +0.0663 (consolidation)"),
+            # K182373
+            ("sensitivity", 0.05, "Sensitivity, for non-inferiority margin delta = 0.05"),
+        ],
+    )
+    def test_real_differences_are_rejected(self, metric, value, quote):
+        assert self._status(quote, value, metric) == "is_difference"
+
+    @pytest.mark.parametrize(
+        ("metric", "value", "quote"),
+        [
+            # K212519: both ends of an improvement are sensitivities
+            (
+                "sensitivity",
+                63.0,
+                "reader sensitivity improved from 49.8% (39.5%, 60.6%) to 63.0% (52.0%, 74.8%).",
+            ),
+            # K241725
+            (
+                "specificity",
+                0.980,
+                "the overall specificity under aided conditions shows an increase to 0.980 from "
+                "0.974 in unaided",
+            ),
+            # K241725: the difference is 0.055, not this
+            (
+                "sensitivity",
+                0.746,
+                "aided conditions show a higher overall sensitivity (0.746) than unaided "
+                "conditions (0.691), with a significant mean inc rease of 0.055.",
+            ),
+            # K221183
+            (
+                "sensitivity",
+                94.74,
+                "The sensitivity is 94.74% with a lower one-sided 97.5% confidence bound of "
+                "85.63%, which is higher than the performance goal of 82%",
+            ),
+            # K230899
+            (
+                "sensitivity",
+                94.53,
+                "exceeded the success criteria with (AUC 98.94 95% CI (98.28 - 99.82)), "
+                "Sensitivity 94.53 (90.42-97.24)",
+            ),
+            # K253796: what the improvement is measured against
+            (
+                "specificity",
+                77.3,
+                "demonstrating a statistically significant improvement over the average "
+                "reader's specificity of 77.3% (p < 0.001)",
+            ),
+            # K241725
+            (
+                "sensitivity",
+                0.444,
+                "the aided sensitivity is quantified at 0.509, an increase from the unaided "
+                "sensitivity of 0.444",
+            ),
+            # K251221
+            (
+                "sensitivity",
+                99.2,
+                "false positive reduction were met with the AI Pause algorithm independently "
+                "achieving an episode-based relative sensitivity of 99.2%",
+            ),
+            # K232237
+            (
+                "sensitivity",
+                85.0,
+                "the difference in AUC was in Sensitivity: 85.0% (72.9%- 92.5%)",
+            ),
+            # K213357: a table cell, then the next one
+            (
+                "specificity",
+                98.1,
+                "Specificity: 98.1% The differences in technological characteristics",
+            ),
+            # K221592: a table row, read under "Difference in point estimate"
+            (
+                "sensitivity",
+                0.91,
+                "Difference in point estimate AUC 0.73 (0.66 - 0.79) 0.92 (0.89 - 0.95) 0.19 "
+                "Sensitivity 0.68 (0.62 - 0.73) 0.91 (0.89 - 0.94) 0.23",
+            ),
+        ],
+    )
+    def test_a_measured_figure_near_a_comparison_is_kept(self, metric, value, quote):
+        assert self._status(quote, value, metric) == "ok"
+
+    @pytest.mark.parametrize(
+        "quote",
+        [  # Written for the test: superiority as a finding, then the figure itself.
+            "demonstrated superiority to the predicate with a sensitivity of 92%",
+            "The device was superior to the predicate; sensitivity was 92%.",
+            "Sensitivity superiority was demonstrated with 92%",
+            "There was no difference in sensitivity (92% in both groups)",
+        ],
+    )
+    def test_a_superiority_claim_beside_a_figure_does_not_reject_it(self, quote):
+        assert self._status(quote, 92.0) == "ok"
+
+    def test_a_label_naming_a_difference_is_enough(self):
+        status = self._status("Sensitivity 5.0%", 5.0, label="difference in sensitivity")
+        assert status == "is_difference"
+
+    def test_a_value_quoted_on_the_other_scale_is_still_seen(self):
+        assert self._status("sensitivity increased by 5%", 0.05) == "is_difference"
+
+    def test_other_measures_are_left_alone(self):
+        """Only sensitivity and specificity ship; a mean difference *is* a difference."""
+        quote = "The mean difference was 1.5 mmHg"
+        assert self._status(quote, 1.5, "mean_difference") == "ok"
+
+    def test_it_is_the_only_recorded_figure_the_rule_rejects(self):
+        """Over all 43 recorded answers."""
+        numbers = [p.stem for p in sorted((LLM / "responses").glob("*.json"))]
+        hits = {
+            (n, m.candidate.value_number)
+            for n in numbers
+            for m in _metrics(n)
+            if m.status == "is_difference"
+        }
+        assert hits == {("K250902", 0.151)}
