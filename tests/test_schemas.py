@@ -300,8 +300,34 @@ class TestEvidenceRecord:
             self._valid(mortality_confirmed_flag=True)
 
     def test_confirmation_with_review_method_is_valid(self):
-        rec = self._valid(mortality_confirmed_flag=True, mortality_review_method="human")
+        rec = self._valid(
+            mortality_confirmed_flag=True,
+            mortality_review_method="human",
+            mortality_relevance_type="event_prediction",
+        )
         assert rec.mortality_confirmed_flag is True
+
+    def test_a_confirmed_device_needs_a_relevance_type(self):
+        """ADR 0024: "relevant" alone does not say how."""
+        with pytest.raises(ValueError, match="mortality_relevance_type"):
+            self._valid(mortality_confirmed_flag=True, mortality_review_method="human")
+
+    @pytest.mark.parametrize("confirmed", [False, None])
+    def test_only_a_confirmed_device_may_carry_a_relevance_type(self, confirmed):
+        with pytest.raises(ValueError, match="mortality_relevance_type"):
+            self._valid(
+                mortality_confirmed_flag=confirmed,
+                mortality_review_method="human",
+                mortality_relevance_type="risk_marker",
+            )
+
+    def test_the_relevance_type_is_a_closed_set(self):
+        with pytest.raises(ValueError, match="mortality_relevance_type"):
+            self._valid(
+                mortality_confirmed_flag=True,
+                mortality_review_method="human",
+                mortality_relevance_type="diagnosis",
+            )
 
 
 class TestLeadRecord:

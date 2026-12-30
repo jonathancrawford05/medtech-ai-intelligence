@@ -717,6 +717,7 @@ class TestGoldSection:
             mortality_keyword_flag=keyword,
             mortality_confirmed_flag=confirmed,
             mortality_review_method="llm_assisted" if confirmed is not None else None,
+            mortality_relevance_type="event_prediction" if confirmed else None,
         ).model_dump()
 
     def test_says_what_to_run_when_the_mart_is_missing(self, spark, bronze_two_pulls):

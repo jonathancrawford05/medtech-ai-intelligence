@@ -182,14 +182,17 @@ gold mart ([ADR 0007](docs/adr/0007-two-stage-mortality-flag.md)).
 
 ## Development
 
-Tests are written first; `tests/fixtures/` holds recorded payloads and **CI never
-touches the network**.
+Tests are written first; `tests/fixtures/` holds recorded payloads and **CI on a pull
+request never touches the FDA's sites**.
 
 ```bash
 make test        # the suite CI runs
 uv run pytest -q -m "not spark and not live_network and not live_ollama"   # skip JVM tests (fast)
-make test-live   # live FDA + Ollama tests, never in CI; rewrites tests/fixtures/
+make test-live   # live FDA + Ollama tests; rewrites tests/fixtures/
 ```
+
+The live tests never run on a pull request. `ci.yml` runs the `live_network` ones weekly;
+the `live_ollama` one runs only on a machine with the model.
 
 CI (`.github/workflows/ci.yml`) runs lint plus the suite on JDK 17, and
 separately builds the Docker image and runs the Phase 0 acceptance check inside

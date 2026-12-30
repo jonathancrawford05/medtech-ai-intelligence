@@ -357,6 +357,7 @@ class TestJoinOntoTheCuratedRows:
             mortality_keyword_flag=True,
             mortality_confirmed_flag=True,
             mortality_review_method="human",
+            mortality_relevance_type="event_prediction",
         )
 
     def test_a_curated_device_with_figures_gets_them_and_the_run(self):
@@ -425,6 +426,7 @@ version: 1
 reviewed:
   - submission_number: K250001
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: human
     intended_use_text: Predicts risk of cardiac mortality.
     intended_use_source: https://example.test/src

@@ -17,18 +17,19 @@ from __future__ import annotations
 import logging
 import re
 from collections.abc import Mapping
-from typing import Any
+from typing import Any, get_args
 
 import yaml
 
 from registry.config.settings import Settings, get_settings
-from registry.schemas import EvidenceRecord
+from registry.schemas import EvidenceRecord, RelevanceType
 
 logger = logging.getLogger(__name__)
 
 EVIDENCE_TABLE = "silver_evidence"
 
 _REVIEW_METHODS = {"human", "llm_assisted"}
+_RELEVANCE_TYPES = get_args(RelevanceType)
 
 # Stage 1 of ADR 0007: a deterministic, reproducible pass over the intended-use
 # text. It is never the answer -- only `mortality_confirmed_flag` may gate the
@@ -86,6 +87,23 @@ def _require(entry: dict[str, Any], field: str, submission: str) -> str:
     return text
 
 
+def _relevance_type(entry: dict[str, Any], confirmed: bool | None, submission: str) -> str | None:
+    """Required on a confirmed device, refused on any other (ADR 0024)."""
+    value = str(entry.get("relevance_type") or "").strip().lower() or None
+    if confirmed and value not in _RELEVANCE_TYPES:
+        raise ValueError(
+            f"mortality seed entry {submission!r}: a confirmed device needs a "
+            f"relevance_type, one of {list(_RELEVANCE_TYPES)}, got "
+            f"{entry.get('relevance_type')!r} (ADR 0024)."
+        )
+    if not confirmed and value is not None:
+        raise ValueError(
+            f"mortality seed entry {submission!r}: relevance_type {value!r} is only for "
+            f"a confirmed device, and mortality_confirmed is {confirmed} (ADR 0024)."
+        )
+    return value
+
+
 def _build(entry: dict[str, Any]) -> EvidenceRecord:
     submission = str(entry.get("submission_number") or "").strip().upper()
     if not submission:
@@ -108,6 +126,7 @@ def _build(entry: dict[str, Any]) -> EvidenceRecord:
 
     intended_use = _require(entry, "intended_use_text", submission)
     source = _require(entry, "intended_use_source", submission)
+    relevance = _relevance_type(entry, confirmed, submission)
 
     return EvidenceRecord(
         submission_number=submission,
@@ -116,6 +135,7 @@ def _build(entry: dict[str, Any]) -> EvidenceRecord:
         mortality_keyword_flag=keyword_flag(intended_use),
         mortality_confirmed_flag=confirmed,
         mortality_review_method=method,
+        mortality_relevance_type=relevance,
         mortality_review_notes=(str(entry["notes"]).strip() if entry.get("notes") else None),
         # The performance fields are joined in by `with_performance` (ADR 0023);
         # discloses_demographics stays None: no LLM field but metrics has shipped.

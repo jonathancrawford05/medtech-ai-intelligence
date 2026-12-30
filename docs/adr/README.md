@@ -29,6 +29,7 @@ the way it is instead of re-litigating it or, worse, silently undoing it.
 | [0021](0021-device-intended-use.md) | Device-level intended use read verbatim from the Summary (reusing 4B's page roles); first in `mortality_language`'s precedence; a tag, never a movement; curation candidates | Accepted |
 | [0022](0022-llm-assisted-evidence-extraction.md) | LLM-assisted study evidence: a local model proposes values with quotes, deterministic checks decide; raw answers in append-only bronze, checked evidence in silver; scoped, paced runs; a gold-set harness; evidence, never a flag | Accepted |
 | [0023](0023-shipping-llm-performance-figures.md) | Shipping LLM sensitivity / specificity: a per-device table (`silver_device_performance`), one figure per measure by a fixed rule, joined onto the curated rows; never False | Accepted |
+| [0024](0024-mortality-relevance-type.md) | A confirmed device carries a relevance type: `event_prediction`, `acute_event_detection` or `risk_marker`; coronary plaque and calcium count as markers without an outcome claim | Accepted |
 
 ## Writing a new one
 

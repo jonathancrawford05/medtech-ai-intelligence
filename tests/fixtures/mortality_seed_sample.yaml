@@ -2,6 +2,7 @@ version: 1
 reviewed:
   - submission_number: K243456
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       CaRi-Heart is intended to analyse coronary CT angiography images to
@@ -18,6 +19,7 @@ reviewed:
     notes: Image quality only, despite being a cardiac device.
   - submission_number: P130020/S005
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: human
     intended_use_text: >-
       Intended for use in assessing risk of major adverse cardiac events.

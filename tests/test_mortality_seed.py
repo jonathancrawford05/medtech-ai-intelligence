@@ -35,6 +35,11 @@ class TestLoad:
         assert by_id["K243456"].mortality_review_method == "llm_assisted"
         assert "perivascular" in by_id["K243456"].intended_use_text
 
+    def test_carries_the_relevance_type_of_a_confirmed_device_only(self, settings):
+        by_id = {r.submission_number: r for r in mortality_seed.load(settings)}
+        assert by_id["K243456"].mortality_relevance_type == "event_prediction"
+        assert by_id["K111111"].mortality_relevance_type is None
+
     def test_a_negative_judgement_is_recorded_not_dropped(self, settings):
         """ "Reviewed and judged not relevant" is a different, more useful claim
         than silence, and the mart must be able to tell them apart."""
@@ -120,12 +125,37 @@ class TestRefusesUnprovenancedJudgements:
         entry = (
             "  - submission_number: K1\n"
             "    mortality_confirmed: true\n"
+            "    relevance_type: event_prediction\n"
             "    review_method: human\n"
             "    intended_use_text: Predicts cardiac mortality.\n"
             "    intended_use_source: https://example.test/K1\n"
         )
-        with pytest.raises(ValueError, match="K1"):
+        with pytest.raises(ValueError, match="reviewed twice"):
             mortality_seed.load(self._write(tmp_path, entry + entry))
+
+    @pytest.mark.parametrize(
+        ("confirmed", "type_line"),
+        [
+            ("true", ""),  # confirmed, but not how
+            ("true", "    relevance_type: diagnosis\n"),  # not one of the three
+            ("false", "    relevance_type: risk_marker\n"),  # a type on a negative
+        ],
+    )
+    def test_a_relevance_type_that_does_not_fit_the_judgement_is_rejected(
+        self, tmp_path, confirmed, type_line
+    ):
+        """ADR 0024. The message names the device, so a hand edit is easy to fix."""
+        settings = self._write(
+            tmp_path,
+            "  - submission_number: K1\n"
+            f"    mortality_confirmed: {confirmed}\n"
+            f"{type_line}"
+            "    review_method: human\n"
+            "    intended_use_text: Predicts cardiac mortality.\n"
+            "    intended_use_source: https://example.test/K1\n",
+        )
+        with pytest.raises(ValueError, match=r"'K1'.*relevance_type"):
+            mortality_seed.load(settings)
 
 
 class TestCommittedSeed:
@@ -141,8 +171,8 @@ class TestCommittedSeed:
         records = mortality_seed.load(Settings())
 
         # It loads at all: the loader raises on malformed data (ADR 0014 Decision 5).
-        assert len(records) == 133
-        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 11
+        assert len(records) == 136
+        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 14
 
         # ADR 0007: every judgement carries auditable provenance.
         for r in records:
@@ -153,6 +183,30 @@ class TestCommittedSeed:
         # One judgement per device (the loader enforces this; pin it here too).
         subs = [r.submission_number for r in records]
         assert len(subs) == len(set(subs))
+
+    def test_every_confirmed_device_has_its_relevance_type(self):
+        """Finding 0027 gives the reason for each. Change one deliberately."""
+        types = {
+            r.submission_number: r.mortality_relevance_type
+            for r in mortality_seed.load(Settings())
+            if r.mortality_confirmed_flag
+        }
+        assert types == {
+            "K172959": "event_prediction",  # Rothman Index
+            "K183370": "event_prediction",  # Rothman Index, mobile
+            "K183646": "event_prediction",  # Acumen HPI
+            "K200717": "event_prediction",  # CLEWICU
+            "K212219": "event_prediction",  # AHI System: detects now, and predicts
+            "K233216": "event_prediction",  # CLEWICU, updated
+            "K233249": "event_prediction",  # APPRAISE-HRI
+            "K233253": "event_prediction",  # eCART
+            "K260008": "event_prediction",  # Epic Deterioration Index Version 2
+            "K242967": "acute_event_detection",  # Loss of Pulse Detection
+            "K213857": "risk_marker",  # HeartFlow Analysis
+            "K250902": "risk_marker",  # HeartFlow Analysis
+            "K253770": "risk_marker",  # CardIQ Suite
+            "K261210": "risk_marker",  # Cleerly Plaque
+        }
 
 
 class TestStage1KeywordCoverage:
