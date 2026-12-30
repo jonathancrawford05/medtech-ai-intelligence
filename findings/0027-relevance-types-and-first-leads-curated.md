@@ -2,7 +2,8 @@
 
 **Verified 2026-12-29** in a Claude Code session on the maintainer's Mac: each confirmed
 excerpt was compared with the device's own statement in `silver_intended_use`, and
-`build-mart` was rehearsed on a copy of the lakehouse. **The live mart has not been rebuilt.**
+`build-mart` was rehearsed on a copy of the lakehouse. **Updated 2026-12-30:** the live mart was
+rebuilt after merge (14 rows, all typed).
 Every judgement here is `llm_assisted`; none has had a human review.
 
 ## The types ([ADR 0024](../docs/adr/0024-mortality-relevance-type.md))
@@ -28,7 +29,7 @@ The three in bold are new, from the leads in
 [finding 0026](0026-december-list-update-and-run-order.md). The seed now holds 136
 judgements: 14 confirmed, 122 negatives.
 
-**Closest calls, for a human reviewer:**
+**Closest calls** (all three accepted by the maintainer, 2026-12-30):
 
 - **K233249:** it assesses hemorrhage risk after an injury, so it could be read as detecting a
   bleed already under way. Its statement speaks only of risk.
@@ -78,11 +79,11 @@ be more than markers.
 
 ## Still open
 
-- Rebuild the live mart: `uv run registry build-mart` (11 rows become 14).
+- ~~Rebuild the live mart~~ — done 2026-12-30.
 - Decide whether stage 1 should learn calcium terms. That changes which leads are tagged
   `mortality_language`, so it needs its own measurement (as finding 0014 did).
 - `registry inspect` does not show the counts by type yet.
-- **A wrong shipped figure, found on the way and not fixed here:** the mart gives `K250902` a
+- **A wrong shipped figure, found on the way** (fixed by [finding 0028](0028-difference-filed-as-sensitivity.md)): the mart gives `K250902` a
   sensitivity of 0.151. Its quote reads "plaque localization sensitivity superiority compared
   to Heartflow Analysis (predicate) … was 0.151", which is a difference from the predicate and
   not a sensitivity. It belongs with the checks of ADR 0022 and ADR 0023.

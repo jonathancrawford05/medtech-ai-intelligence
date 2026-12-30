@@ -97,6 +97,7 @@ CheckStatus = t.Literal[
     "ci_inconsistent",  # reject
     "zero_triple",  # reject
     "measure_not_named",  # reject
+    "is_difference",  # reject
     "duplicate",  # dropped
 ]
 

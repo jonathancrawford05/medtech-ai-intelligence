@@ -34,6 +34,9 @@ they appear on the other scale (0.95 vs 95%): ``ok_rescaled`` (flagged).
 - ``zero_triple`` -- ``0 (0-0)``, a figure built from a ``-`` cell (reject; gold set).
 - ``measure_not_named`` -- neither the quote nor the label names the measure the
   metric claims (reject; 0 / 6 such rows were right in the gold set).
+- ``is_difference`` -- the quote gives the figure as a difference, an improvement or a
+  superiority / non-inferiority margin, not as the sensitivity or specificity it is
+  filed under (reject; K250902, ADR 0025). See `is_difference`.
 - ``no_quote`` -- a non-null scalar with no quote (reject); ``absent`` -- the one
   allowed exception, ``performance_reported=false`` with no metrics (accept).
 
@@ -53,7 +56,7 @@ from registry.llm_extraction.pages import Page
 from registry.llm_extraction.schema import ExtractionOutput, parse_output
 
 # Bump on any rule change: silver rows record the version that judged them.
-CHECKS_VERSION = "4d.2"
+CHECKS_VERSION = "4d.3"
 
 # The spike's prompt version: its responses have no applies_to / is_result / ci_sided.
 SPIKE_PROMPT_VERSION = "4d-spike-4"
@@ -69,6 +72,7 @@ REJECT = frozenset(
         "ci_inconsistent",
         "zero_triple",
         "measure_not_named",
+        "is_difference",
     }
 )
 DROP = frozenset({"duplicate"})
@@ -510,6 +514,113 @@ def _names(text: str, name: str) -> bool:
     return name in text
 
 
+# ---------------------------------------------------------------------------
+# A difference is not a measure
+# ---------------------------------------------------------------------------
+
+# The measures a difference is refused for: the two that ship (ADR 0023). For others
+# a difference can be the measure itself (`mean_difference`).
+_LEVEL_MEASURES = frozenset({"sensitivity", "specificity"})
+_MEASURE = r"(?:sensitivit|specificit)\w*"
+_CHANGE = r"(?:difference|improvement|increase|decrease|reduction|gain)s?"
+_MARGIN = r"(?:superiority|inferiority|equivalence)(?: margin)?"
+_DIFFERENCE = (
+    rf"(?:{_CHANGE}|{_MEASURE} (?:non ?- ?)?{_MARGIN}|{_MARGIN} (?:of|in|for) (?:\w+ )?{_MEASURE}"
+    rf"|(?:superiority|inferiority|equivalence) margin|delta)"
+)
+_ABOUT = r"(?:(?:about|approximately|up to|at least|an?|absolute|average|mean) )*"
+
+# Read against the words before the figure. "to" and "from" are not links: "an
+# increase to 0.980 from 0.974" gives two specificities.
+_DIFFERENCE_BEFORE = re.compile(
+    r"(?P<no>\bno (?:\w+ ){0,2})?(?:"  # "no significant difference" is not one
+    rf"\b{_DIFFERENCE}\b(?P<between>[^,:;]*?)(?:\b(?:of|by|(?P<verb>was|were|is))|=) ?"
+    rf"{_ABOUT}[+-]?$|"
+    rf"\b{_DIFFERENCE} ?: ?[+-]?$|"
+    # "increase (24%)", "increase in sensitivity (0.6%)", "difference -3.2%"
+    rf"\b{_CHANGE} (?:in (?:\w+ ){{0,3}}{_MEASURE} )?[(\[][+-]?$|\b{_CHANGE} [+-]$)"
+)
+# "superiority to the predicate with a sensitivity of 92%", "an improvement over the
+# reader's specificity of 77.3%": the figure is that measure, not the difference. "over
+# the predicate in sensitivity of 5%" still is one. An article does the same: "an
+# increase in specificity and a sensitivity of 92%".
+_FRESH_MEASURE = re.compile(
+    rf"\b(?:with|that|over|from|than) (?:(?!(?:in|of|between) )\S+ ){{0,12}}?{_MEASURE}|"
+    rf"(?<!\bin )(?<!\bof )(?<!\bbetween )\b(?:an?|the) {_MEASURE} ?$"
+)
+# "sensitivity for detecting a reduction in ejection fraction was": the change is what
+# the device looks for, and the verb belongs to the sensitivity.
+_DETECTED_CHANGE = re.compile(rf"\b{_MEASURE} (?:for|in|to|of) [^,:;]*$")
+_CHANGED_BY = re.compile(
+    r"\b(?:increas|decreas|improv|reduc|boost|rais|lower|higher|greater|superior|exceed|"
+    rf"differ|dropp|rose|fell)\w*(?: [^\s,:;]+){{0,8}}? by {_ABOUT}[+-]?$"
+)
+_PLUS_SIGN = re.compile(r"(?:^|[\s(\[])\+$")
+# Read against the words after the figure.
+_DIFFERENCE_AFTER = re.compile(
+    r"^ ?(?:%|percent)? ?(?:percentage[ -]points?\b|points\b|"
+    rf"(?:(?:absolute|relative|significant|mean|average) )?{_CHANGE} "
+    r"(?:in|over|for|from|compared|versus|vs)\b|"
+    rf"{_MEASURE} {_CHANGE}\b|"
+    r"(?:higher|lower|greater|better) (?:than|compared|versus|vs)\b)"
+)
+_LABEL_DIFFERENCE = re.compile(
+    rf"\b{_MEASURE} (?:non ?- ?)?(?:{_CHANGE}|{_MARGIN})\b|"
+    rf"\b(?:{_CHANGE}|{_MARGIN}) (?:of|in|for|between) (?:[\w-]+ ){{0,4}}{_MEASURE}"
+)
+_CLAUSE_END = re.compile(r"(?<!vs)\. |[;•]")
+_CLOSED_BRACKET = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
+_BARE_NUMBER = re.compile(r"(?<![\w.-])\d[\d.,]*")
+
+
+def _reads_as_difference(before: str, after: str) -> bool:
+    """Do the words around one figure say it is a difference?"""
+    clause = _CLAUSE_END.split(before)[-1]
+    # A bracketed aside is dropped, and an earlier figure ends the reach of the words
+    # before it: "a difference of 5%, sensitivity 92%" says nothing about the 92.
+    clause = _BARE_NUMBER.split(_CLOSED_BRACKET.sub("", clause))[-1]
+    clause = re.sub(r"\s+", " ", clause)
+    if _PLUS_SIGN.search(clause) or _CHANGED_BY.search(clause):
+        return True
+    found = _DIFFERENCE_BEFORE.search(clause)
+    if (
+        found
+        and not found["no"]
+        and not _FRESH_MEASURE.search(found["between"] or "")
+        and not (found["verb"] and _DETECTED_CHANGE.search(clause[: found.start()]))
+    ):
+        return True
+    return _DIFFERENCE_AFTER.search(after) is not None
+
+
+def is_difference(cand: Candidate) -> bool:
+    """Is a sensitivity or specificity really a difference between two of them?
+
+    Judged on the words that govern the figure, not on the whole quote: a sentence can
+    give both a sensitivity and how far it is from the predicate's. A figure written
+    several times is a difference only when every mention outside brackets is one. The
+    label is about this figure alone, so naming a difference there is enough.
+    """
+    if cand.metric not in _LEVEL_MEASURES or cand.value_number is None:
+        return False
+    if _LABEL_DIFFERENCE.search(strict(cand.label or "")):
+        return True
+    text = _SPACED_POINT.sub(r"\1.", strict(cand.quote or ""))
+    value = cand.value_number
+    scales = (value, value * 100 if abs(value) <= 1 else value / 100)
+    for wanted in scales:  # the other scale only when the figure is not there as written
+        at = [
+            m for m in _NUMBER.finditer(text) if _same(wanted, float(m.group(0).replace(",", "")))
+        ]
+        if at:
+            break
+    else:
+        return False
+    asides = [m.span() for m in _CLOSED_BRACKET.finditer(text)]
+    outside = [m for m in at if not any(a < m.start() < b for a, b in asides)]
+    return all(_reads_as_difference(text[: m.start()], text[m.end() :]) for m in outside or at)
+
+
 def _ci_consistent(cand: Candidate) -> bool:
     low, high = cand.ci_low is not None, cand.ci_high is not None
     expected = {
@@ -564,6 +675,8 @@ def _metric_rule(cand: Candidate) -> str | None:
         return "zero_triple"
     if not names_measure(cand):
         return "measure_not_named"
+    if is_difference(cand):
+        return "is_difference"
     return None
 
 
