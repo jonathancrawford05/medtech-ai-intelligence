@@ -54,6 +54,9 @@ before `monitor`.
 Cleerly Plaque, `K253770` CardIQ Suite (GE), `K260023` TumorSight Risk, `K253561` Aperio
 iQC DX Software. The first
 three are also new `curation-candidates`. None is curated yet; the mart stays at 11 rows.
+**Closed 2026-12-29 for those three:** curated in
+[finding 0027](0027-relevance-types-and-first-leads-curated.md). `K260023` and `K253561` are
+still unreviewed.
 
 ## Not failures, but worth knowing
 

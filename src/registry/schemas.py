@@ -29,6 +29,12 @@ from pyspark.sql.types import (
 Pathway = t.Literal["510k", "de_novo", "pma"]
 DeviceClass = t.Literal["I", "II", "III", "unclassified"]
 ReviewMethod = t.Literal["human", "llm_assisted"]
+# How a confirmed device bears on mortality/MACE (ADR 0024), strongest claim first.
+RelevanceType = t.Literal[
+    "event_prediction",  # a likelihood or risk of death, deterioration or an acute event
+    "acute_event_detection",  # says an acute life-threatening event is happening now
+    "risk_marker",  # measures coronary plaque or calcium, outcome claim or not
+]
 Movement = t.Literal["added", "changed", "removed"]
 # How much of a 510(k) Summary has a text layer (finding 0011's per-page rule).
 TextClass = t.Literal["text", "mixed", "image"]
@@ -420,6 +426,9 @@ class EvidenceRecord(BaseModel):
     ``mortality_confirmed_flag``
         Stage 2 -- ``None`` until a human or a logged LLM pass reviews it, then
         True/False. Only this field may gate the gold-layer mart.
+
+    ``mortality_relevance_type`` says *how* a confirmed device is relevant
+    (ADR 0024). It is set exactly when the confirmed flag is True.
     """
 
     submission_number: str  # FK to DeviceRecord
@@ -447,6 +456,7 @@ class EvidenceRecord(BaseModel):
     mortality_keyword_flag: bool
     mortality_confirmed_flag: bool | None = None
     mortality_review_method: ReviewMethod | None = None
+    mortality_relevance_type: RelevanceType | None = None
     mortality_review_notes: str | None = None
 
     @field_validator("submission_number", mode="before")
@@ -460,6 +470,20 @@ class EvidenceRecord(BaseModel):
             raise ValueError(
                 "mortality_confirmed_flag requires mortality_review_method "
                 "('human' or 'llm_assisted') so the confirmation stays auditable"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _relevance_type_goes_with_confirmation(self) -> EvidenceRecord:
+        if self.mortality_confirmed_flag and self.mortality_relevance_type is None:
+            raise ValueError(
+                "a confirmed device requires mortality_relevance_type (ADR 0024): "
+                f"one of {list(t.get_args(RelevanceType))}"
+            )
+        if not self.mortality_confirmed_flag and self.mortality_relevance_type is not None:
+            raise ValueError(
+                "mortality_relevance_type is only for a confirmed device (ADR 0024); "
+                f"mortality_confirmed_flag is {self.mortality_confirmed_flag}"
             )
         return self
 

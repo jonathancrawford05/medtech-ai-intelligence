@@ -165,18 +165,20 @@ def _judgement(key: str, confirmed: bool, text: str) -> EvidenceRecord:
         mortality_keyword_flag=mortality_seed.keyword_flag(text),
         mortality_confirmed_flag=confirmed,
         mortality_review_method="llm_assisted",
+        mortality_relevance_type="event_prediction" if confirmed else None,
     )
 
 
 class TestKeywordAgreement:
     def test_the_committed_seed_reproduces_finding_0014_on_curated_text(self):
-        """The baseline the 4C measure is read against: 0 / 11 confirmed missed, 1
-        negative (K192732) flagged, over the 133 curated devices."""
+        """The baseline the 4C measure is read against: no confirmed device missed, 1
+        negative (K192732) flagged. Finding 0014 measured 133 curated devices (11
+        confirmed); finding 0027 added three confirmed ones."""
         out = cc.keyword_agreement(mortality_seed.load(Settings()), {})
-        assert (out.curated, out.confirmed, out.negatives) == (133, 11, 122)
+        assert (out.curated, out.confirmed, out.negatives) == (136, 14, 122)
         assert out.disagrees_on_curated == []
         assert out.negatives_flagged_on_curated == ["K192732"]
-        assert len(out.confirmed_without_statement) == 11
+        assert len(out.confirmed_without_statement) == 14
         assert out.with_statement == 0
 
     def test_four_real_negatives_stay_unflagged_on_their_own_statement(self):

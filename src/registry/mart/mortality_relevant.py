@@ -2,7 +2,9 @@
 
 Everything upstream of this is plumbing. This is the ranked list an underwriter
 reads: FDA-authorised AI devices whose intended use concerns predicting,
-stratifying or detecting risk of death or a major adverse cardiac event.
+stratifying or detecting risk of death or a major adverse cardiac event, or that
+measure coronary plaque or calcium. `mortality_relevance_type` says which (ADR
+0024), so a measurement never reads as a prediction.
 
 **The mart filters on `mortality_confirmed_flag`, never on the keyword flag or
 the specialty taxonomy.** ADR 0007 is explicit that this excludes devices nobody
@@ -52,6 +54,7 @@ _COLUMNS = [
     "product_code",
     "intended_use_text",
     "intended_use_source",
+    "mortality_relevance_type",
     "mortality_review_method",
     "mortality_review_notes",
     "mortality_keyword_flag",

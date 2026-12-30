@@ -37,7 +37,13 @@ def _device(submission: str, *, category: str = "cardiovascular", device_class: 
 
 
 def _evidence(
-    submission: str, *, confirmed: bool | None, keyword: bool = True, method="human", **perf
+    submission: str,
+    *,
+    confirmed: bool | None,
+    keyword: bool = True,
+    method="human",
+    relevance="event_prediction",
+    **perf,
 ):
     return EvidenceRecord(
         submission_number=submission,
@@ -46,6 +52,7 @@ def _evidence(
         mortality_keyword_flag=keyword,
         mortality_confirmed_flag=confirmed,
         mortality_review_method=method if confirmed is not None else None,
+        mortality_relevance_type=relevance if confirmed else None,
         **perf,
     ).model_dump()
 
@@ -106,6 +113,15 @@ class TestTheRowAnUnderwriterReads:
         assert row["mortality_review_method"] == "llm_assisted"
         assert row["intended_use_source"] == "https://example.test/src"
         assert "cardiac mortality" in row["intended_use_text"]
+
+    @pytest.mark.parametrize(
+        "relevance", ["event_prediction", "acute_event_detection", "risk_marker"]
+    )
+    def test_says_what_kind_of_relevance(self, spark, seeded, relevance):
+        """ADR 0024: a plaque measurement must not read as a death prediction."""
+        settings = seeded([_device("K1")], [_evidence("K1", confirmed=True, relevance=relevance)])
+        row = mortality_relevant.build(spark, settings)[0]
+        assert row["mortality_relevance_type"] == relevance
 
     def test_carries_the_commercial_identifiers(self, spark, seeded):
         settings = seeded([_device("K1")], [_evidence("K1", confirmed=True)])

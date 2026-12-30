@@ -1,27 +1,38 @@
 version: 1
 # Stage 2 of ADR 0007 — the curated mortality/MACE relevance judgement.
 #
-# Scope: the 154 devices in specialty_category = 'cardiovascular' (see the Cowork
-# handoff docs/handoffs/cowork-spike-and-curation.md). Every entry is a judgement about
+# Scope: the 154 devices then in specialty_category = 'cardiovascular' (see the Cowork
+# handoff docs/handoffs/cowork-spike-and-curation.md), plus devices added since from any
+# specialty (K260008, K261210, K253770: finding 0027). Every entry is a judgement about
 # whether the device's INTENDED USE concerns predicting, stratifying or detecting risk of
-# death or a major adverse cardiac event (MACE) — not merely whether the device touches
-# the cardiovascular system.
+# death or a major adverse cardiac event (MACE), or measures coronary plaque or calcium —
+# not merely whether the device touches the cardiovascular system.
 #
-# review_method is llm_assisted throughout: a Cowork session read each 510(k) Summary's
-# Indications-for-Use text and formed the judgement (exactly the case ADR 0007 invented
-# the label for). Jonathan can upgrade individual entries to `human` after review.
+# relevance_type (ADR 0024) is required when mortality_confirmed is true and refused
+# otherwise. Where a device does more than one, use the first that applies:
+#   event_prediction       a likelihood or risk of death, deterioration or an acute event
+#   acute_event_detection  says an acute life-threatening event is happening now
+#   risk_marker            quantifies or characterises coronary plaque or calcium, even
+#                          with no outcome claim
+#
+# review_method is llm_assisted throughout: a Cowork or Claude Code session read each
+# 510(k) Summary's Indications-for-Use text and formed the judgement (exactly the case
+# ADR 0007 invented the label for). Jonathan can upgrade individual entries to `human`
+# after review.
 #
 # intended_use_text is a verbatim excerpt of the Indications-for-Use statement, extracted
 # from the 510(k) summary PDF text layer (pdf.js), whitespace-normalised and truncated to
-# the leading sentence(s); intended_use_source is the authoritative PDF. See
+# the leading sentence(s); intended_use_source is the authoritative PDF. The finding 0027
+# entries quote whole sentences from silver_intended_use (ADR 0021), the relevant ones
+# where the statement covers several functions. See
 # findings/0011-pdf-spike.md for extraction fidelity notes (the text layer occasionally
 # splits glyphs).
 #
 # The inclusion rule (conservative, per ADR 0007/0014: under-inclusion is recoverable,
 # over-inclusion is not): mortality_confirmed=true only where the intended use explicitly
 # concerns risk of death, clinical deterioration, or an acute life-threatening event
-# (hemodynamic instability, hemorrhage, cardiac arrest), OR quantifies coronary plaque
-# burden (the handoff's named in-scope example). Devices that merely detect/diagnose a
+# (hemodynamic instability, hemorrhage, cardiac arrest), OR quantifies or characterises
+# coronary plaque or calcium (ADR 0024). Devices that merely detect/diagnose a
 # condition (arrhythmia, low EF, CAD, amyloidosis, pulmonary hypertension), monitor, or
 # image are recorded false — with a note where the call was close. Devices whose summary
 # yielded no clean verbatim intended-use text are OMITTED (absent = not reviewed), not
@@ -29,6 +40,7 @@ version: 1
 reviewed:
   - submission_number: K172959
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       The Rothman Index uses commonly recorded vital sign, nursing assessment, and lab data to compute
@@ -42,6 +54,7 @@ reviewed:
       stratifier.
   - submission_number: K183370
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       PeraMobile Indications for Use: The Rothman Index uses commonly recorded vital sign, nursing
@@ -53,6 +66,7 @@ reviewed:
       Rothman Index (PeraMobile/PeraWatch): same statistical-mortality-risk index as K172959.
   - submission_number: K183646
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       The Edwards Lifesciences Acumen Hypotension Prediction Index feature provides the clinician with
@@ -66,6 +80,7 @@ reviewed:
       (hemodynamic instability) in monitored patients.
   - submission_number: K200717
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       CLEWICU provides the clinician with physiological insight into a patient's likelihood of future
@@ -78,18 +93,25 @@ reviewed:
       clinical deterioration in the ICU — acute deterioration/mortality-risk stratification.
   - submission_number: K212219
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       The AHI System is intended for use by healthcare professionals managing patients 18 years or
       older who are receiving continuous physiological monitoring with electrocardiography (ECG) in
       hospitals. AHI provides a frequently updated binary output over time based on pattern analysis
       of a lead-II ECG waveform intended to describe a patient's hemodynamic status and indicate if a
-      patient is showing signs of hemodynamic instability.
+      patient is showing signs of hemodynamic stability or instability. Signs of hemodynamic
+      instability (HI) are defined as hypotension (systolic blood pressure <90 mmHg or mean arterial
+      pressure (MAP) <70 mmHg) combined with tachycardia (heart rate ≥ 100 bpm).
     intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212219.pdf
     notes: >-
       AHI System: flags hemodynamic instability from the ECG waveform — acute deterioration risk.
+      Typed event_prediction because the same statement (Summary p5) also covers AHI-PI: "AHI-PI
+      provides the clinician with physiological insight into a patient’s likelihood of a future
+      episode of HI."
   - submission_number: K213857
     mortality_confirmed: true
+    relevance_type: risk_marker
     review_method: llm_assisted
     intended_use_text: >-
       The HeartFlow Analysis is an AI-based medical device software for the clinical quantitative and
@@ -103,6 +125,7 @@ reviewed:
       feeding cardiac risk — the handoff's explicit in-scope example.
   - submission_number: K233216
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       CLEWICU provides the clinician with physiological insight into a patient’s likelihood of future
@@ -115,6 +138,7 @@ reviewed:
       prediction.
   - submission_number: K233249
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       The APPRAISE-HRI is a mobile health app intended to provide a means for military healthcare
@@ -127,6 +151,7 @@ reviewed:
       emergency evacuation — explicit death-risk triage.
   - submission_number: K233253
     mortality_confirmed: true
+    relevance_type: event_prediction
     review_method: llm_assisted
     intended_use_text: >-
       eCART is a software product that provides automated risk stratification and early warning for
@@ -139,6 +164,7 @@ reviewed:
       outcome of death or ICU transfer — an explicit death endpoint.
   - submission_number: K242967
     mortality_confirmed: true
+    relevance_type: acute_event_detection
     review_method: llm_assisted
     intended_use_text: >-
       Loss of Pulse Detection is a software-only mobile medical application that is intended to be
@@ -151,6 +177,7 @@ reviewed:
       emergency response — detection of an acute lethal event.
   - submission_number: K250902
     mortality_confirmed: true
+    relevance_type: risk_marker
     review_method: llm_assisted
     intended_use_text: >-
       The Heartflow Analysis is an AI-based medical device software for the clinical quantitative and
@@ -1617,3 +1644,47 @@ reviewed:
     notes: >-
       Viz HCM: detects signs of hypertrophic cardiomyopathy — disease detection (HCM is a sudden-death
       substrate), not death/MACE risk stratification.
+  # Added 2026-12-29 from the first recorded leads (findings 0026 and 0027).
+  - submission_number: K260008
+    mortality_confirmed: true
+    relevance_type: event_prediction
+    review_method: llm_assisted
+    intended_use_text: >-
+      Deterioration Index Version 2 is software that calculates the risk of patient deterioration,
+      defined as the patient experiencing an escalation of care (a transfer to the ICU, a rapid
+      response team call, or a code) or mortality. Deterioration Index Version 2 is for use with
+      adult patients aged 18 or older who are admitted to an inpatient unit, observation unit, or on
+      observation status in the emergency department of a hospital.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260008.pdf
+    notes: >-
+      Epic Deterioration Index Version 2: a risk score whose stated outcome includes mortality, like
+      eCART (K233253).
+  - submission_number: K261210
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      Cleerly Plaque is a software module used in conjunction with Cleerly LABS, designed to assist
+      in the evaluation of coronary artery disease (CAD) by identifying, characterizing, and
+      quantifying coronary plaque in patients undergoing coronary computed tomography angiography
+      (CCTA).
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261210.pdf
+    notes: >-
+      Cleerly Plaque: quantifies coronary plaque. No outcome or risk claim in the statement, so it is
+      in as a risk marker only (ADR 0024).
+  - submission_number: K253770
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      CardIQ Suite provides calcium scoring, a non-invasive software application, that can be used
+      with non-contrasted cardiac images to evaluate calcified plaques in the coronary arteries,
+      heart valves and great vessels such as the aorta. The clinician can use the information
+      provided by calcium scoring to monitor the progression/regression of calcium in coronary
+      arteries over time, and this information may aid the clinician in their determination of the
+      prognosis of cardiac disease.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253770.pdf
+    notes: >-
+      CardIQ Suite: a cardiac CT suite; coronary calcium scoring is one of its functions and the one
+      that qualifies. It says the score "may aid" prognosis but outputs no risk, so risk marker, not
+      event prediction.
