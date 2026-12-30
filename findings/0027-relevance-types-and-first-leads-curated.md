@@ -60,7 +60,8 @@ minutes". Finding 0012 left it out for want of a clean statement;
 [finding 0022](0022-device-intended-use.md) has since supplied one. Trim the excerpt when
 curating: the stored text runs on into the predicate comparison.
 
-**22 coronary plaque and calcium candidates** from `registry curation-candidates`: `K260497`,
+**22 coronary plaque and calcium candidates** from `registry curation-candidates` (curated by
+[finding 0030](0030-plaque-and-calcium-candidates-curated.md): 20 markers, 2 negatives): `K260497`,
 `K251027`, `K250288`, `K251656`, `K251837`, `K243672`, `K243038`, `K242338`, `K242240`,
 `K243696`, `K242781`, `K241440`, `K233731`, `K233209`, `K233211`, `K231631`, `K212758`,
 `K213725`, `K210085`, `K202280`, `K190868`, `K172983`.
