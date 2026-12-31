@@ -1,0 +1,1245 @@
+{
+ "meta": {
+  "last_updated": "2026-12-09",
+  "results": {
+   "skip": 0,
+   "limit": 37,
+   "total": 37
+  }
+ },
+ "results": [
+  {
+   "mdr_report_key": "16616513",
+   "report_number": "3021637148-2023-00001",
+   "event_type": "Malfunction",
+   "date_received": "20230324",
+   "date_of_event": "20230120",
+   "date_changed": "20250808",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.18.1.5"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "16916849",
+   "report_number": "3021637148-2023-00002",
+   "event_type": "Malfunction",
+   "date_received": "20230511",
+   "date_of_event": "20230421",
+   "date_changed": "20261127",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.20.1.2"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "17889995",
+   "report_number": "3021637148-2023-00003",
+   "event_type": "Malfunction",
+   "date_received": "20231006",
+   "date_of_event": "20230920",
+   "date_changed": "20261116",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.25.1.1"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "17927188",
+   "report_number": "3021637148-2023-00004",
+   "event_type": "Malfunction",
+   "date_received": "20231012",
+   "date_of_event": "20230926",
+   "date_changed": "20261118",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.25.1.1"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "17953747",
+   "report_number": "3021637148-2023-00005",
+   "event_type": "Malfunction",
+   "date_received": "20231017",
+   "date_of_event": "20230803",
+   "date_changed": "20261117",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.23.1.1"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "17980670",
+   "report_number": "3021637148-2023-00006",
+   "event_type": "Malfunction",
+   "date_received": "20231020",
+   "date_of_event": "20231011",
+   "date_changed": "20261117",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.26.0.4"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "18159025",
+   "report_number": "3021637148-2023-00007",
+   "event_type": "Injury",
+   "date_received": "20231117",
+   "date_of_event": "20231001",
+   "date_changed": "20261117",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.18.1.5"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Life Threatening",
+      " O"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "18370041",
+   "report_number": "3021637148-2023-00008",
+   "event_type": "Injury",
+   "date_received": "20231220",
+   "date_of_event": "20230101",
+   "date_changed": "20261118",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.15.0.8"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Life Threatening",
+      " R"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "18546453",
+   "report_number": "3021637148-2024-00001",
+   "event_type": "Injury",
+   "date_received": "20240119",
+   "date_of_event": "20231220",
+   "date_changed": "20261118",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.28.1.2"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "18608972",
+   "report_number": "3021637148-2024-00002",
+   "event_type": "Injury",
+   "date_received": "20240130",
+   "date_of_event": "20240101",
+   "date_changed": "20261118",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Adverse Event Without Identified Device or Use Problem",
+    "Adverse Event Without Identified Device or Use Problem"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.27.0.9"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "19192801",
+   "report_number": "3021637148-2024-00003",
+   "event_type": "Malfunction",
+   "date_received": "20240426",
+   "date_of_event": "20231101",
+   "date_changed": "20261111",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.26"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "19337706",
+   "report_number": "3021637148-2024-00004",
+   "event_type": "Malfunction",
+   "date_received": "20240516",
+   "date_of_event": "20231206",
+   "date_changed": "20261111",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.27.0.9"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "19541004",
+   "report_number": "3021637148-2024-00005",
+   "event_type": "Malfunction",
+   "date_received": "20240614",
+   "date_of_event": "20240529",
+   "date_changed": "20261111",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.31.1.1"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "19672341",
+   "report_number": "3021637148-2024-00006",
+   "event_type": "Malfunction",
+   "date_received": "20240703",
+   "date_of_event": "20240620",
+   "date_changed": "20261113",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.31.1.1"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "20043701",
+   "report_number": "3021637148-2024-00007",
+   "event_type": "Malfunction",
+   "date_received": "20240822",
+   "date_of_event": "20240806",
+   "date_changed": "20261127",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.33.0.4"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "20131357",
+   "report_number": "3021637148-2024-00008",
+   "event_type": "Malfunction",
+   "date_received": "20240903",
+   "date_of_event": "20240801",
+   "date_changed": "20261112",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.33.0.4"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "20131629",
+   "report_number": "3021637148-2024-00009",
+   "event_type": "Malfunction",
+   "date_received": "20240903",
+   "date_of_event": "20240814",
+   "date_changed": "20261113",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.33.0.5"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "20242151",
+   "report_number": "3021637148-2024-00010",
+   "event_type": "Malfunction",
+   "date_received": "20240917",
+   "date_of_event": "20240717",
+   "date_changed": "20261112",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.32.2.2"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "20273801",
+   "report_number": "3021637148-2024-00011",
+   "event_type": "Malfunction",
+   "date_received": "20240920",
+   "date_of_event": "20240708",
+   "date_changed": "20261112",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.32.1.5"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "20487141",
+   "report_number": "3021637148-2024-00012",
+   "event_type": "Malfunction",
+   "date_received": "20241018",
+   "date_of_event": "20241001",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.35.0.2"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "20859559",
+   "report_number": "3021637148-2024-00014",
+   "event_type": "Malfunction",
+   "date_received": "20241205",
+   "date_of_event": "20241114",
+   "date_changed": "20261112",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.36.1.3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "20898383",
+   "report_number": "3021637148-2024-00013",
+   "event_type": "Malfunction",
+   "date_received": "20241210",
+   "date_of_event": "20241125",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "3.36.1.7"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "21130101",
+   "report_number": "3021637148-2025-00001",
+   "event_type": "Malfunction",
+   "date_received": "20250110",
+   "date_of_event": "20241030",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "21859483",
+   "report_number": "3021637148-2025-00002",
+   "event_type": "Malfunction",
+   "date_received": "20250417",
+   "date_of_event": "20250311",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "21902732",
+   "report_number": "3021637148-2025-00003",
+   "event_type": "Malfunction",
+   "date_received": "20250424",
+   "date_of_event": "20250324",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "21903027",
+   "report_number": "3021637148-2025-00004",
+   "event_type": "Malfunction",
+   "date_received": "20250424",
+   "date_of_event": "20250317",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "21973201",
+   "report_number": "3021637148-2025-00005",
+   "event_type": "Malfunction",
+   "date_received": "20250506",
+   "date_of_event": "20250425",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "22055964",
+   "report_number": "3021637148-2025-00006",
+   "event_type": "Malfunction",
+   "date_received": "20250520",
+   "date_of_event": "20250212",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "22056775",
+   "report_number": "3021637148-2025-00007",
+   "event_type": "Malfunction",
+   "date_received": "20250520",
+   "date_of_event": "20250127",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "22206338",
+   "report_number": "3021637148-2025-00008",
+   "event_type": "Malfunction",
+   "date_received": "20250613",
+   "date_of_event": "20250521",
+   "date_changed": "20261130",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "22743239",
+   "report_number": "3021637148-2025-00010",
+   "event_type": "Malfunction",
+   "date_received": "20250807",
+   "date_of_event": "20250721",
+   "date_changed": "20251104",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "22743246",
+   "report_number": "3021637148-2025-00011",
+   "event_type": "Malfunction",
+   "date_received": "20250807",
+   "date_of_event": "20250729",
+   "date_changed": "20251104",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "22909424",
+   "report_number": "3021637148-2025-00012",
+   "event_type": "Malfunction",
+   "date_received": "20250827",
+   "date_of_event": "20250728",
+   "date_changed": "20251104",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "22928373",
+   "report_number": "3021637148-2025-00013",
+   "event_type": "Malfunction",
+   "date_received": "20250829",
+   "date_of_event": "20250619",
+   "date_changed": "20260106",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "22938920",
+   "report_number": "3021637148-2025-00014",
+   "event_type": "Malfunction",
+   "date_received": "20250902",
+   "date_of_event": "20250730",
+   "date_changed": "20251104",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "23031417",
+   "report_number": "3021637148-2025-00015",
+   "event_type": "Malfunction",
+   "date_received": "20250911",
+   "date_of_event": "20250822",
+   "date_changed": "20251104",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "Incorrect, Inadequate or Imprecise Result or Readings",
+    "Incorrect, Inadequate or Imprecise Result or Readings"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "23311544",
+   "report_number": "3021637148-2025-00016",
+   "event_type": "Injury",
+   "date_received": "20251016",
+   "date_of_event": "20250815",
+   "date_changed": "20260312",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K213857",
+   "product_problems": [
+    "False Negative Result",
+    "Adverse Event Without Identified Device or Use Problem",
+    "False Negative Result",
+    "Adverse Event Without Identified Device or Use Problem"
+   ],
+   "manufacturer_g1_name": "HEARTFLOW, INC.",
+   "device": [
+    {
+     "brand_name": "HEARTFLOW ANALYSIS",
+     "generic_name": "HEARTFLOW ANALYSIS",
+     "manufacturer_d_name": "HEARTFLOW, INC.",
+     "device_report_product_code": "PJA",
+     "model_number": "FFRCT VERSION 3"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Hospitalization",
+      " R"
+     ]
+    }
+   ]
+  }
+ ]
+}

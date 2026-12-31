@@ -106,6 +106,19 @@ CheckStatus = t.Literal[
 # (ADR 0023): the only one, the one overall figure, or the first of several.
 PerformanceBasis = t.Literal["single", "overall", "first_of_several"]
 
+# Recalls and adverse events (ADR 0028).
+SafetySource = t.Literal["recall", "enforcement", "event"]
+# Which number tied a record to the device.
+SafetyLinkMethod = t.Literal[
+    "k_number",  # the device's own K or DEN number
+    "pma_number",  # the device's own PMA number, supplement included
+    "pma_base",  # the same PMA, but another supplement or none stated: never accepted
+]
+SafetyLinkStatus = t.Literal["accepted", "needs_review"]
+RecallClass = t.Literal["I", "II", "III"]
+# "none_found" says only that the search found nothing. It never means "safe".
+SafetyStatus = t.Literal["not_checked", "none_found", "needs_review_only", "linked"]
+
 # The live lead categories (ADR 0016; `pccp` added by ADR 0020 once the document
 # pass populated `has_pccp`). Foundation-model clearances are deliberately absent:
 # no current source populates them (see `registry.mart.leads.DEFERRED_CATEGORIES`),
@@ -297,6 +310,27 @@ class BronzeLlmResponseRecord(BaseModel):
         if (self.status == "skipped_no_pages") != (not self.pages_sent):
             raise ValueError("pages_sent is empty exactly when the document was not sent")
         return self
+
+
+class BronzeOpenFdaSafetyRecord(BaseModel):
+    """One pull of recalls or adverse events (`bronze_openfda_safety`; ADR 0028).
+
+    Append-only. A pull that found nothing is a row too, so "none found" always has a
+    date and a list of the devices it was asked about. ``records`` holds each source
+    record as JSON, minus the fields `ingest.openfda_safety` names as dropped.
+    """
+
+    source: SafetySource
+    query: str  # the bulk file(s), or the event search
+    # The devices this pull was asked about. Empty for enforcement, which only
+    # supplies classes for the recall pull made with it.
+    submissions_checked: list[str]
+    total_available: int = Field(ge=0)  # in the bulk file, or matching the search
+    records: list[str]
+    source_last_updated: dt.date | None = None  # openFDA's own date; None on no match
+    fetched_at: dt.datetime
+    ingested_at: dt.datetime
+    source_snapshot_id: str
 
 
 # ---------------------------------------------------------------------------
@@ -821,6 +855,121 @@ class PredicateDateRecord(BaseModel):
         return _non_blank(v).upper() if isinstance(v, str) else v
 
 
+class _SafetyLinkFields(BaseModel):
+    """How a recall or event was tied to a device; on every row (ADR 0028)."""
+
+    submission_number: str  # FK to DeviceRecord
+    listed_numbers: list[str]  # the matching number(s) as the source wrote them
+    link_method: SafetyLinkMethod
+    link_status: SafetyLinkStatus
+    link_agrees_on: list[str]  # of: maker, brand, product_code
+    # True when the recall or event is dated before this submission's decision, so it
+    # cannot be about the device as cleared here. None when the record has no date.
+    predates_clearance: bool | None = None
+
+    @model_validator(mode="after")
+    def _accepted_needs_agreement(self) -> _SafetyLinkFields:
+        if self.link_status == "accepted" and (
+            not self.link_agrees_on or self.link_method == "pma_base"
+        ):
+            raise ValueError("an accepted link needs the device's own number and an agreement")
+        return self
+
+
+class DeviceRecallRecord(_SafetyLinkFields):
+    """One recall item listing one device (`silver_device_recalls`; ADR 0028).
+
+    A recall that lists several of our devices has one row for each, so count distinct
+    ``recall_number``, never rows. ``recall_event_id`` groups the items of one action.
+    """
+
+    recall_number: str  # product_res_number, e.g. "Z-1482-2024"
+    recall_event_id: str | None = None  # res_event_number
+    # From enforcement; None = no enforcement record, not "unclassified".
+    recall_class: RecallClass | None = None
+    recall_status: str | None = None
+    date_initiated: dt.date | None = None
+    date_posted: dt.date | None = None
+    date_terminated: dt.date | None = None
+    recalling_firm: str | None = None
+    product_code: str | None = None
+    product_description: str | None = None
+    reason: str | None = None
+    root_cause: str | None = None
+    source_last_updated: dt.date | None = None
+    fetched_at: dt.datetime
+    source_snapshot_id: str
+
+
+class DeviceEventRecord(_SafetyLinkFields):
+    """One adverse-event report naming one device (`silver_device_events`; ADR 0028).
+
+    A report is an allegation: it does not establish that the device caused anything.
+    """
+
+    report_key: str  # mdr_report_key
+    report_number: str | None = None
+    event_type: str | None = None  # Death / Injury / Malfunction / Other, as reported
+    date_received: dt.date | None = None
+    date_of_event: dt.date | None = None
+    brand_name: str | None = None
+    manufacturer: str | None = None
+    product_code: str | None = None
+    product_problems: list[str] = Field(default_factory=list)
+    source_last_updated: dt.date | None = None
+    fetched_at: dt.datetime
+    source_snapshot_id: str
+
+
+class DeviceSafetyRecord(BaseModel):
+    """Dated counts for one device (`silver_device_safety`; ADR 0028).
+
+    Counts, never rates: nothing here knows how many devices are in use. A count is
+    None when the device was not checked, and 0 only after a dated search that found
+    nothing accepted. Neither reads as "safe".
+    """
+
+    submission_number: str  # FK to DeviceRecord
+    built_at: dt.datetime
+
+    recalls_status: SafetyStatus
+    recalls_checked_at: dt.datetime | None = None
+    recalls_source_last_updated: dt.date | None = None
+    recalls: int | None = None  # distinct accepted recall numbers
+    recall_events: int | None = None  # distinct actions behind them
+    recalls_class_i: int | None = None
+    recalls_class_ii: int | None = None
+    recalls_class_iii: int | None = None
+    recalls_class_unknown: int | None = None
+    recalls_predating_clearance: int | None = None  # included in `recalls`
+    recalls_needs_review: int | None = None  # not in `recalls`
+    first_recall_date: dt.date | None = None
+    last_recall_date: dt.date | None = None
+
+    events_status: SafetyStatus
+    events_checked_at: dt.datetime | None = None
+    events_source_last_updated: dt.date | None = None
+    events: int | None = None  # accepted reports
+    deaths: int | None = None
+    injuries: int | None = None
+    malfunctions: int | None = None
+    other_events: int | None = None
+    events_predating_clearance: int | None = None  # included in `events`
+    events_needs_review: int | None = None  # not in `events`
+    first_event_date: dt.date | None = None
+    last_event_date: dt.date | None = None
+
+    @model_validator(mode="after")
+    def _unchecked_has_no_count(self) -> DeviceSafetyRecord:
+        for kind in ("recalls", "events"):
+            unchecked = getattr(self, f"{kind}_status") == "not_checked"
+            if unchecked != (getattr(self, kind) is None):
+                raise ValueError(f"{kind} is None exactly when it was not checked")
+            if unchecked != (getattr(self, f"{kind}_checked_at") is None):
+                raise ValueError(f"{kind}: a checked device needs the date it was checked")
+        return self
+
+
 # ---------------------------------------------------------------------------
 # Gold
 # ---------------------------------------------------------------------------
@@ -897,6 +1046,7 @@ TABLE_MODELS: dict[str, type[BaseModel]] = {
     "bronze_fda_ai_list": BronzeFdaAiListRecord,
     "bronze_summary_documents": BronzeSummaryDocumentRecord,
     "bronze_llm_responses": BronzeLlmResponseRecord,
+    "bronze_openfda_safety": BronzeOpenFdaSafetyRecord,
     "silver_devices": DeviceRecord,
     "silver_evidence": EvidenceRecord,
     "silver_document_extraction": DocumentExtractionRecord,
@@ -904,6 +1054,9 @@ TABLE_MODELS: dict[str, type[BaseModel]] = {
     "silver_intended_use": IntendedUseRecord,
     "silver_llm_evidence": LlmEvidenceRecord,
     "silver_device_performance": DevicePerformanceRecord,
+    "silver_device_recalls": DeviceRecallRecord,
+    "silver_device_events": DeviceEventRecord,
+    "silver_device_safety": DeviceSafetyRecord,
     "silver_companies": CompanyRecord,
     "gold_device_leads": LeadRecord,
 }

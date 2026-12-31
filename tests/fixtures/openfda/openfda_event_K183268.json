@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "last_updated": "2026-12-09",
+  "results": {
+   "skip": 0,
+   "limit": 3,
+   "total": 3
+  }
+ },
+ "results": [
+  {
+   "mdr_report_key": "11991234",
+   "report_number": "1220246-2021-03273",
+   "event_type": "Malfunction",
+   "date_received": "20210614",
+   "date_of_event": "20210525",
+   "date_changed": "20261127",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K183268",
+   "product_problems": [
+    "Break",
+    "Difficult to Remove"
+   ],
+   "manufacturer_g1_name": "",
+   "device": [
+    {
+     "brand_name": "TENSIONLOC COLLAR AND PLUG IMPLANT 7MM",
+     "generic_name": "SCREW, FIXATION, BONE",
+     "manufacturer_d_name": "ARTHREX, INC.",
+     "device_report_product_code": "HWC",
+     "model_number": "TENSIONLOC COLLAR AND PLUG IMPLANT 7MM"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "14435496",
+   "report_number": "1220246-2022-04925",
+   "event_type": "Malfunction",
+   "date_received": "20220519",
+   "date_of_event": "20210928",
+   "date_changed": "20261105",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K183268",
+   "product_problems": [
+    "Break"
+   ],
+   "manufacturer_g1_name": "ARTHREX, INC.",
+   "device": [
+    {
+     "brand_name": "TENSIONLOC COLLAR AND PLUG IMPLANT 7MM",
+     "generic_name": "SCREW, FIXATION, BONE",
+     "manufacturer_d_name": "ARTHREX, INC.",
+     "device_report_product_code": "HWC",
+     "model_number": "TENSIONLOC COLLAR AND PLUG IMPLANT 7MM"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "15758790",
+   "report_number": "1220246-2022-05728",
+   "event_type": "Malfunction",
+   "date_received": "20221109",
+   "date_of_event": "20221021",
+   "date_changed": "20261106",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "K183268",
+   "product_problems": [
+    "Break"
+   ],
+   "manufacturer_g1_name": "ARTHREX, INC.",
+   "device": [
+    {
+     "brand_name": "TENSIONLOC COLLAR AND PLUG IMPLANT 7MM",
+     "generic_name": "SCREW, FIXATION, BONE",
+     "manufacturer_d_name": "ARTHREX, INC.",
+     "device_report_product_code": "HWC",
+     "model_number": "TENSIONLOC COLLAR AND PLUG IMPLANT 7MM"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  }
+ ]
+}

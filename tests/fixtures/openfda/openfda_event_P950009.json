@@ -1,0 +1,408 @@
+{
+ "meta": {
+  "last_updated": "2026-12-09",
+  "results": {
+   "skip": 0,
+   "limit": 12,
+   "total": 12
+  }
+ },
+ "results": [
+  {
+   "mdr_report_key": "12634759",
+   "report_number": "1119779-2021-01654",
+   "event_type": "Malfunction",
+   "date_received": "20211014",
+   "date_of_event": "20210915",
+   "date_changed": "20250826",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "BECTON, DICKINSON & CO. (SPARKS)",
+   "device": [
+    {
+     "brand_name": "INSTRUMENT FOCALPOINT 120V",
+     "generic_name": "READER, CERVICAL CYTOLOGY SLIDE, AUTOMATED",
+     "manufacturer_d_name": "BECTON, DICKINSON & CO. (SPARKS)",
+     "device_report_product_code": "MNM",
+     "model_number": "491086"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "12800572",
+   "report_number": "1119779-2021-01805",
+   "event_type": "Malfunction",
+   "date_received": "20211111",
+   "date_of_event": "20210929",
+   "date_changed": "20261110",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "BECTON, DICKINSON & CO. (SPARKS)",
+   "device": [
+    {
+     "brand_name": "BD INSTRUMENT FOCALPOINT CE UNIVERSAL",
+     "generic_name": "READER, CERVICAL CYTOLOGY SLIDE, AUTOMATED",
+     "manufacturer_d_name": "BECTON, DICKINSON & CO. (SPARKS)",
+     "device_report_product_code": "MNM",
+     "model_number": "491464"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "13722355",
+   "report_number": "1119779-2022-00413",
+   "event_type": "Malfunction",
+   "date_received": "20220310",
+   "date_of_event": "20220214",
+   "date_changed": "20261104",
+   "type_of_report": [
+    "Initial submission",
+    "Followup",
+    "Followup"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "Structural Problem",
+    "Structural Problem"
+   ],
+   "manufacturer_g1_name": "BECTON, DICKINSON & CO. (SPARKS)",
+   "device": [
+    {
+     "brand_name": "BD FOCALPOINT¿ SLIDE PROFILER",
+     "generic_name": "READER, CERVICAL CYTOLOGY SLIDE, AUTOMATED",
+     "manufacturer_d_name": "BECTON, DICKINSON & CO. (SPARKS)",
+     "device_report_product_code": "MNM",
+     "model_number": ""
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "14323546",
+   "report_number": "3008007472-2022-00005",
+   "event_type": "Malfunction",
+   "date_received": "20220507",
+   "date_of_event": "20220407",
+   "date_changed": "20261116",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "TRIPATH IMAGING, INC",
+   "device": [
+    {
+     "brand_name": "BD FOCALPOINT¿ SLIDE PROFILER",
+     "generic_name": "READER, CERVICAL CYTOLOGY SLIDE, AUTOMATED",
+     "manufacturer_d_name": "TRIPATH IMAGING, INC",
+     "device_report_product_code": "MNM",
+     "model_number": "491085"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "14350043",
+   "report_number": "1119779-2022-00679",
+   "event_type": "Malfunction",
+   "date_received": "20220510",
+   "date_of_event": "20220413",
+   "date_changed": "20261119",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "BECTON, DICKINSON & CO. (SPARKS)",
+   "device": [
+    {
+     "brand_name": "BD FOCALPOINT¿ SLIDE PROFILER PRODUCT INSERT",
+     "generic_name": "READER, CERVICAL CYTOLOGY SLIDE, AUTOMATED",
+     "manufacturer_d_name": "BECTON, DICKINSON & CO. (SPARKS)",
+     "device_report_product_code": "MNM",
+     "model_number": ""
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "1672676",
+   "report_number": "1062336-2010-00005",
+   "event_type": "Injury",
+   "date_received": "20100429",
+   "date_of_event": "20100331",
+   "date_changed": "20250725",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "",
+   "device": [
+    {
+     "brand_name": "FOCALPOINT SLIDE PROFILER",
+     "generic_name": "FOCALPOINT",
+     "manufacturer_d_name": "",
+     "device_report_product_code": "MNM",
+     "model_number": "NA"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Required Intervention"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "1893189",
+   "report_number": "1062336-2010-00009",
+   "event_type": "Injury",
+   "date_received": "20101029",
+   "date_of_event": "20101011",
+   "date_changed": "20261106",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "Material Protrusion/Extrusion"
+   ],
+   "manufacturer_g1_name": "",
+   "device": [
+    {
+     "brand_name": "BD FOCAL POINT GS REVIEW STATION",
+     "generic_name": "NONE",
+     "manufacturer_d_name": "TRIPATH IMAGING",
+     "device_report_product_code": "MNM",
+     "model_number": "750-04879-01"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "19163973",
+   "report_number": "1119779-2024-00305",
+   "event_type": "Malfunction",
+   "date_received": "20240423",
+   "date_of_event": "20240320",
+   "date_changed": "20261111",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result",
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "BECTON, DICKINSON & CO. (SPARKS)",
+   "device": [
+    {
+     "brand_name": "BD FOCALPOINT¿ SLIDE PROFILER",
+     "generic_name": "READER, CERVICAL CYTOLOGY SLIDE, AUTOMATED",
+     "manufacturer_d_name": "BECTON, DICKINSON & CO. (SPARKS)",
+     "device_report_product_code": "MNM",
+     "model_number": ""
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "24160902",
+   "report_number": "1119779-2026-00022",
+   "event_type": "Malfunction",
+   "date_received": "20260123",
+   "date_of_event": "20251227",
+   "date_changed": "20261203",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "Contamination"
+   ],
+   "manufacturer_g1_name": "BECTON, DICKINSON & CO. (SPARKS)",
+   "device": [
+    {
+     "brand_name": "BD FOCALPOINT",
+     "generic_name": "CELL MORPHOLOGY ANALYSER IVD, MANUAL",
+     "manufacturer_d_name": "BECTON DICKINSON & CO. (SPARKS)",
+     "device_report_product_code": "MNM",
+     "model_number": ""
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "24225288",
+   "report_number": "1119779-2026-00032",
+   "event_type": "Malfunction",
+   "date_received": "20260130",
+   "date_of_event": "20260115",
+   "date_changed": "20261203",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "BECTON, DICKINSON & CO. (SPARKS)",
+   "device": [
+    {
+     "brand_name": "BD FOCALPOINT¿ SLIDE PROFILER REFURBISHED",
+     "generic_name": "CELL MORPHOLOGY ANALYSER IVD, MANUAL",
+     "manufacturer_d_name": "BECTON DICKINSON & CO. (SPARKS)",
+     "device_report_product_code": "MNM",
+     "model_number": ""
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "3133075",
+   "report_number": "1062336-2013-00006",
+   "event_type": "Injury",
+   "date_received": "20130524",
+   "date_changed": "20261112",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "",
+   "device": [
+    {
+     "brand_name": "BD FOCALPOINT SLIDE PROFILER",
+     "generic_name": "FOCALPOINT",
+     "manufacturer_d_name": "TRIPATH IMAGING, INC.",
+     "device_report_product_code": "MNM",
+     "model_number": ""
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "5752626",
+   "report_number": "3004173866-2016-00001",
+   "event_type": "Injury",
+   "date_received": "20160627",
+   "date_of_event": "20150709",
+   "date_changed": "20261112",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "pma_pmn_number": "P950009",
+   "product_problems": [
+    "False Negative Result"
+   ],
+   "manufacturer_g1_name": "",
+   "device": [
+    {
+     "brand_name": "BD FOCALPOINT¿ SLIDE PROFILER",
+     "generic_name": "FOCAL POINT SLIDE PROFILER",
+     "manufacturer_d_name": "TRIPATH IMAGING, INC",
+     "device_report_product_code": "MNM",
+     "model_number": ""
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Life Threatening"
+     ]
+    }
+   ]
+  }
+ ]
+}

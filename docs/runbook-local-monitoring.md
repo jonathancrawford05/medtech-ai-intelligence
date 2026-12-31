@@ -39,7 +39,9 @@ If a step failed, also read the end of the log: the filter hides most of a trace
 | 8 | `uv run registry build-silver -v` | `Wrote N rows …` when steps 3 to 7 added anything, otherwise `… is already current …; nothing written` | It writes on a week where nothing changed: something upstream moved (a config edit, enrichment) — fine if you did that. |
 | 9 | `uv run registry build-mart -v` | Row count of `gold_mortality_relevant` (11 today) | The count drops without a seed change. |
 | 10 | `uv run registry monitor -v` | One of the four statuses below | Exit code 1 (history barrier). |
-| 11 | `uv run registry inspect` | Exit 0; GOLD section shows the confirmed devices | Exit non-zero: read the flagged section. |
+| 11 | `uv run registry fetch-safety -v` | `Fetched ~443 of ~60,000 recall(s) …` and `Fetched N event report(s) for <mart rows> confirmed device(s)` | It exits 1 on any partial read and stores nothing. The leads are already recorded; re-run this step and step 12. |
+| 12 | `uv run registry build-safety -v` | `not checked 0` for recalls; the linked counts move by a few | A sudden drop, or a rise in `needs review only` ([ADR 0028](adr/0028-recalls-and-adverse-events.md)). |
+| 13 | `uv run registry inspect` | Exit 0; GOLD section shows the confirmed devices, SAFETY the dated counts | Exit non-zero: read the flagged section. |
 
 **Do not run `monitor` before steps 3 to 8 have finished.** It records each snapshot pair
 once (ADR 0017), so a lead recorded early never gains its PCCP or intended-use signal, and
