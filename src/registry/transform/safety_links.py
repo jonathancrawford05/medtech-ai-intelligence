@@ -1,4 +1,4 @@
-"""Link recalls and adverse events to devices, and count them (ADR 0028, 0029). Offline.
+"""Link recalls and adverse events to devices, and count them (ADR 0028 to 0030). Offline.
 
 A submission number in a recall or a report is typed by hand and is sometimes someone
 else's: three reports naming Siemens' ``K183268`` are about an Arthrex implant. So a
@@ -9,6 +9,8 @@ Everything else is kept as ``needs_review``: never joined silently, never droppe
 A PMA covers a whole product family. When only the base number is shared, the record
 names another supplement or none, and maker and product code agree across the family
 whichever product it is about. Those links (``pma_base``) always go to review.
+
+A person's decision (`safety_decisions`) settles a link whatever the rule says.
 """
 
 from __future__ import annotations
@@ -19,7 +21,7 @@ import logging
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from registry.config.settings import Settings, get_settings
@@ -40,8 +42,10 @@ from registry.schemas import (
 )
 from registry.transform.company_resolution import CompanyLookup, normalise
 from registry.transform.company_resolution import load as load_company_lookup
+from registry.transform.safety_decisions import Decisions
+from registry.transform.safety_decisions import load as load_decisions
 
-__all__ = ["build", "link", "load_company_lookup", "run"]
+__all__ = ["build", "link", "load_company_lookup", "load_decisions", "run", "schema_of"]
 
 logger = logging.getLogger(__name__)
 
@@ -156,6 +160,24 @@ class Link:
     method: SafetyLinkMethod
     status: SafetyLinkStatus
     agrees_on: list[str]
+
+
+def _link_fields(submission: str, record: str, found: Link, decisions: Decisions) -> dict[str, Any]:
+    """The link columns of a row, settled by a person's decision where there is one."""
+    fields: dict[str, Any] = {
+        "submission_number": submission,
+        "listed_numbers": found.listed,
+        "link_method": found.method,
+        "link_status": found.status,
+        "link_agrees_on": found.agrees_on,
+    }
+    if made := decisions.get((submission, record)):
+        fields |= {
+            "link_status": "accepted" if made.decision == "accept" else "rejected",
+            "link_decided_on": made.decided_on,
+            "link_decision_reason": made.reason,
+        }
+    return fields
 
 
 def _present(*values: Any) -> list[str]:
@@ -275,6 +297,8 @@ class Build:
     recalls: list[DeviceRecallRecord]
     events: list[DeviceEventRecord]
     summaries: list[DeviceSafetyRecord]
+    # A mistyped decision, or a record openFDA no longer lists.
+    unmatched_decisions: list[tuple[str, str]] = field(default_factory=list)
 
 
 def build(
@@ -283,8 +307,10 @@ def build(
     lookup: CompanyLookup,
     *,
     now: dt.datetime,
+    decisions: Decisions | None = None,
 ) -> Build:
     """Link the newest recall pull, and each device's newest event pull."""
+    decisions = decisions or {}
     devices = sorted(devices, key=lambda d: d.submission_number)
     recall_pull: BronzeOpenFdaSafetyRecord | None = None
     enforcement_pull: BronzeOpenFdaSafetyRecord | None = None
@@ -297,12 +323,12 @@ def build(
         else:
             event_pulls.update(dict.fromkeys(pull.submissions_checked, pull))
 
-    recalls = _recall_rows(recall_pull, enforcement_pull, devices, lookup)
+    recalls = _recall_rows(recall_pull, enforcement_pull, devices, lookup, decisions)
     events = [
         row
         for device in devices
         if (pull := event_pulls.get(device.submission_number))
-        for row in _event_rows(pull, device, lookup)
+        for row in _event_rows(pull, device, lookup, decisions)
     ]
     recalls_by, events_by = defaultdict(list), defaultdict(list)
     for recall in recalls:
@@ -321,7 +347,14 @@ def build(
         )
         for d in devices
     ]
-    return Build(recalls=recalls, events=events, summaries=summaries)
+    linked = {(r.submission_number, r.recall_number) for r in recalls}
+    linked |= {(e.submission_number, e.report_key) for e in events}
+    return Build(
+        recalls=recalls,
+        events=events,
+        summaries=summaries,
+        unmatched_decisions=sorted(set(decisions) - linked),
+    )
 
 
 def _recall_rows(
@@ -329,6 +362,7 @@ def _recall_rows(
     enforcement: BronzeOpenFdaSafetyRecord | None,
     devices: list[Device],
     lookup: CompanyLookup,
+    decisions: Decisions,
 ) -> list[DeviceRecallRecord]:
     if pull is None:
         return []
@@ -352,11 +386,12 @@ def _recall_rows(
                 assert found is not None  # they share `base`
                 rows.append(
                     DeviceRecallRecord(
-                        submission_number=device.submission_number,
-                        listed_numbers=found.listed,
-                        link_method=found.method,
-                        link_status=found.status,
-                        link_agrees_on=found.agrees_on,
+                        **_link_fields(
+                            device.submission_number,
+                            record["product_res_number"],
+                            found,
+                            decisions,
+                        ),
                         predates_clearance=_before(initiated, device.decision_date),
                         recall_number=record["product_res_number"],
                         recall_event_id=record.get("res_event_number"),
@@ -379,7 +414,7 @@ def _recall_rows(
 
 
 def _event_rows(
-    pull: BronzeOpenFdaSafetyRecord, device: Device, lookup: CompanyLookup
+    pull: BronzeOpenFdaSafetyRecord, device: Device, lookup: CompanyLookup, decisions: Decisions
 ) -> list[DeviceEventRecord]:
     rows = []
     for record in map(json.loads, pull.records):
@@ -396,11 +431,9 @@ def _event_rows(
         occurred = _date(record.get("date_of_event"))
         rows.append(
             DeviceEventRecord(
-                submission_number=device.submission_number,
-                listed_numbers=found.listed,
-                link_method=found.method,
-                link_status=found.status,
-                link_agrees_on=found.agrees_on,
+                **_link_fields(
+                    device.submission_number, record["mdr_report_key"], found, decisions
+                ),
                 predates_clearance=_before(occurred or received, device.decision_date),
                 report_key=record["mdr_report_key"],
                 report_number=record.get("report_number"),
@@ -421,12 +454,15 @@ def _event_rows(
     return rows
 
 
-def _status(checked: bool, accepted: int, review: int) -> SafetyStatus:
+def _status(checked: bool, links: Counter[SafetyLinkStatus]) -> SafetyStatus:
     if not checked:
         return "not_checked"
-    if accepted:
+    if links["accepted"]:
         return "linked"
-    return "needs_review_only" if review else "none_found"
+    if links["needs_review"]:
+        return "needs_review_only"
+    # The search found records, so this must not read "none_found".
+    return "rejected_only" if links["rejected"] else "none_found"
 
 
 def _span(dates: Iterable[dt.date | None]) -> tuple[dt.date | None, dt.date | None]:
@@ -445,9 +481,8 @@ def _summary(
     values: dict[str, Any] = {}
     # `recall_rows` has one row per recall number for a single device, so rows count.
     recalls = [r for r in recall_rows if r.link_status == "accepted"]
-    values["recalls_status"] = _status(
-        recall_pull is not None, len(recalls), len(recall_rows) - len(recalls)
-    )
+    links = Counter(r.link_status for r in recall_rows)
+    values["recalls_status"] = _status(recall_pull is not None, links)
     if recall_pull is not None:
         classes = Counter(r.recall_class for r in recalls)
         first, last = _span(r.date_initiated for r in recalls)
@@ -461,15 +496,15 @@ def _summary(
             "recalls_class_iii": classes["III"],
             "recalls_class_unknown": classes[None],
             "recalls_predating_clearance": sum(bool(r.predates_clearance) for r in recalls),
-            "recalls_needs_review": len(recall_rows) - len(recalls),
+            "recalls_needs_review": links["needs_review"],
+            "recalls_rejected": links["rejected"],
             "first_recall_date": first,
             "last_recall_date": last,
         }
 
     events = [e for e in event_rows if e.link_status == "accepted"]
-    values["events_status"] = _status(
-        event_pull is not None, len(events), len(event_rows) - len(events)
-    )
+    links = Counter(e.link_status for e in event_rows)
+    values["events_status"] = _status(event_pull is not None, links)
     if event_pull is not None:
         kinds = Counter((e.event_type or "").lower() for e in events)
         first, last = _span(e.date_received for e in events)
@@ -483,7 +518,8 @@ def _summary(
             "malfunctions": kinds["malfunction"],
             "other_events": len(events) - named,
             "events_predating_clearance": sum(bool(e.predates_clearance) for e in events),
-            "events_needs_review": len(event_rows) - len(events),
+            "events_needs_review": links["needs_review"],
+            "events_rejected": links["rejected"],
             "first_event_date": first,
             "last_event_date": last,
         }
@@ -518,10 +554,15 @@ def read_devices(spark, settings: Settings) -> list[Device]:
     ]
 
 
+def schema_of(table: str):
+    from registry.schemas import TABLE_MODELS, spark_schema_for
+
+    return spark_schema_for(TABLE_MODELS[table])
+
+
 def run(spark, settings: Settings | None = None) -> Build:
     """Rebuild the three safety tables from bronze. Derived state, so it overwrites."""
     from registry import tables
-    from registry.schemas import TABLE_MODELS, spark_schema_for
 
     settings = settings or get_settings()
     if not tables.table_exists(spark, settings, BRONZE_TABLE):
@@ -535,14 +576,14 @@ def run(spark, settings: Settings | None = None) -> Build:
         read_devices(spark, settings),
         load_company_lookup(settings),
         now=dt.datetime.now(dt.UTC).replace(tzinfo=None),
+        decisions=load_decisions(settings),
     )
     for name, rows in (
         (RECALLS_TABLE, built.recalls),
         (EVENTS_TABLE, built.events),
         (SUMMARY_TABLE, built.summaries),
     ):
-        df = spark.createDataFrame(
-            [r.model_dump() for r in rows], spark_schema_for(TABLE_MODELS[name])
-        )
-        tables.write_table(df, settings, name, mode="overwrite")
+        df = spark.createDataFrame([r.model_dump() for r in rows], schema_of(name))
+        # Tables built before a column existed gain it here.
+        tables.write_table(df, settings, name, mode="overwrite", merge_schema=True)
     return built

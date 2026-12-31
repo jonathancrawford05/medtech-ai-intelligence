@@ -1,0 +1,20 @@
+version: 1
+# A person's decisions on recall and adverse-event links (ADR 0030).
+#
+# The link rule sends what it cannot settle to `needs_review`. List what is waiting with
+#   uv run registry review-safety
+# then add an entry below and run `uv run registry build-safety`.
+#
+# Each entry is the maintainer's own decision. An agent may draft the reason and the source,
+# but adds an entry only when the maintainer has said accept or reject for that link.
+#
+#   - submission_number: K123456       # the device, as the FDA list writes it
+#     records: [Z-0001-2026]           # recall numbers, or event report keys
+#     decision: accept                 # accept: about this device. reject: about another
+#     decided_on: 2026-12-31
+#     reason: One or two plain sentences.
+#     source: https://...              # where a reader can check it
+#
+# A decision always wins over the rule, including a rule changed later. Rejected links are
+# kept and counted apart. `build-safety` lists any decision that matches no link.
+decisions: []

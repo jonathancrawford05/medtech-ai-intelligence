@@ -159,6 +159,11 @@ class Settings(BaseSettings):
         return self.config_dir / "company_aliases.yaml"
 
     @property
+    def safety_link_decisions_path(self) -> Path:
+        """A person's decisions on recall and event links (ADR 0030)."""
+        return self.config_dir / "safety_link_decisions.yaml"
+
+    @property
     def is_catalog_mode(self) -> bool:
         return self.storage_mode is StorageMode.CATALOG
 

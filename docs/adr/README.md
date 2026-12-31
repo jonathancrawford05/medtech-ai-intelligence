@@ -33,8 +33,9 @@ the way it is instead of re-litigating it or, worse, silently undoing it.
 | [0025](0025-a-difference-is-not-a-measure.md) | A difference, change or superiority margin is rejected as a sensitivity or specificity, judged on the words around the figure | Accepted |
 | [0026](0026-a-quote-must-not-name-the-other-measure.md) | A sensitivity whose quote names only specificity, or the reverse, is rejected whatever its label says | Accepted |
 | [0027](0027-reading-the-plaque-and-calcium-exception.md) | How ADR 0024's plaque and calcium exception is read: extent counts, it must be coronary, the device itself must measure, and an unnamed risk is not a prediction | Accepted |
-| [0028](0028-recalls-and-adverse-events.md) | Recalls (all devices) and adverse events (confirmed devices) from openFDA: a shared number needs the maker, brand or product code to agree, a shared PMA base always needs review; dated counts, never rates; whole uncached weekly pulls | Accepted; Decision 2 amended by [0029](0029-a-product-code-alone-is-not-agreement.md) |
+| [0028](0028-recalls-and-adverse-events.md) | Recalls (all devices) and adverse events (confirmed devices) from openFDA: a shared number needs the maker, brand or product code to agree, a shared PMA base always needs review; dated counts, never rates; whole uncached weekly pulls | Accepted; Decision 2 amended by [0029](0029-a-product-code-alone-is-not-agreement.md); Decisions 2 and 3 by [0030](0030-decisions-on-links-waiting-for-review.md) |
 | [0029](0029-a-product-code-alone-is-not-agreement.md) | A product code alone does not confirm a safety link: the maker or brand must agree; company names are added to the alias file only with a primary source | Accepted |
+| [0030](0030-decisions-on-links-waiting-for-review.md) | A person's decision on a recall or event link lives in a curated file, names its records and source, and always wins over the rule; rejected links are kept and counted apart | Accepted |
 
 ## Writing a new one
 
