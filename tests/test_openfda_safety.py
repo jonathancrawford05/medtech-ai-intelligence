@@ -441,6 +441,18 @@ class TestBuild:
         (s,) = [s for s in built.summaries if s.submission_number == "K213857"]
         assert (s.events, s.events_checked_at) == (36, later)
 
+    @pytest.mark.parametrize("written", ["K213857, K250902", "K213857 (HEARTFLOW)"])
+    def test_a_report_whose_number_cannot_be_read_goes_to_review(self, openfda_dir, written):
+        # The search matched it, so it is neither dropped nor allowed to stop the build.
+        body = _body(openfda_dir, "openfda_event_K213857.json")
+        body["results"][0]["pma_pmn_number"] = written
+        later = NOW + dt.timedelta(days=7)
+        built = self._build(openfda_dir, _pull("event", ["K213857"], body, at=later))
+        (row,) = [e for e in built.events if e.listed_numbers == [written]]
+        assert (row.link_method, row.link_status) == ("k_number", "needs_review")
+        (s,) = [s for s in built.summaries if s.submission_number == "K213857"]
+        assert (s.events, s.events_needs_review) == (36, 1)
+
     def test_no_column_is_a_rate(self):
         from registry.schemas import DeviceSafetyRecord
 

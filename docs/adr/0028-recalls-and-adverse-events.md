@@ -49,6 +49,7 @@ product code** agrees. Everything else that shares a number is kept as `needs_re
   with the same word (two words when the first is common, such as "Medical").
 - **Brand** agrees when one of the device's names appears whole in the other text, or the reverse.
   It only supports a number match. Nothing is linked by brand alone.
+- **A report whose number field cannot be read** (two numbers in it, for example) goes to review.
 - **A recall or event dated before the clearance keeps its status** and is marked
   `predates_clearance`. The counts show these separately.
 

@@ -376,14 +376,14 @@ def _event_rows(
     rows = []
     for record in map(json.loads, pull.records):
         source = event_source(record)
-        found = link(device, source, lookup)
-        if found is None:
-            # The search matched the number, so a report we cannot read it from is a
-            # change in the source. Dropping it would shrink the count silently.
-            raise ValueError(
-                f"report {record.get('mdr_report_key')} was returned for "
-                f"{device.submission_number} but names {record.get('pma_pmn_number')!r}"
-            )
+        # The search matched the number, so a report we cannot read it from is still about
+        # this number: a person decides, and one odd report does not stop the build.
+        found = link(device, source, lookup) or Link(
+            listed=_present(record.get("pma_pmn_number")),
+            method="pma_base" if device.submission_number.startswith("P") else "k_number",
+            status="needs_review",
+            agrees_on=[],
+        )
         received = _date(record.get("date_received"))
         occurred = _date(record.get("date_of_event"))
         rows.append(
