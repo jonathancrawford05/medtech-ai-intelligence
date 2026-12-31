@@ -48,7 +48,10 @@ event, so none is `event_prediction`.
 - **`K172983` HealthCCS: marker or prediction?** It gives an "Agatston-equivalent risk score",
   but the risk it names is coronary artery disease, a condition.
 - **`K233209` uOmnispace.CT: negative or marker?** A calcium score is nearly always coronary, but
-  the statement never says so, and it is one of thirteen applications.
+  the statement never says so, and it is one of thirteen applications. **Added after review of
+  PR #32:** the Summary does show the score is coronary. Its Note 4 (p21) says the device compares
+  its Agatston score with a published distribution of coronary artery calcium (MESA). ADR 0024
+  needs the claim in the intended use, so the negative stands.
 - **`K250288` TeraRecon: negative or marker?** It marks calcified coronary plaque, but another
   system does the scoring. Its Summary (p7) says it "does not output Agatston scores".
 
@@ -87,10 +90,9 @@ The seed holds **159 judgements: 35 confirmed, 124 negatives**.
 ## Still open
 
 - Rebuild the live mart after merge: `uv run registry build-mart` (15 rows become 35).
-- The calcium devices stage 1 misses (finding 0027) were not touched, nor were the stage-1
-  keywords. ADR 0027 applies to them.
-- Most mart rows are now markers, so counts should be read by type. `registry inspect` still
-  does not show that.
+- ~~The calcium devices stage 1 misses (finding 0027), and the stage-1 keywords~~ — done in
+  [finding 0031](0031-stage-1-coronary-calcium.md).
+- ~~`registry inspect` does not count the mart by type~~ — done in finding 0031.
 
 ## How to re-check
 

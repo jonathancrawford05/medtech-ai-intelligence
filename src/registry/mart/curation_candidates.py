@@ -37,10 +37,11 @@ from registry.config.settings import Settings, get_settings
 from registry.schemas import EvidenceRecord
 from registry.transform import intended_use, mortality_seed, taxonomy
 
-# The heart, named: what brings a device from another specialty into scope. Anatomy,
-# not risk -- the stage-1 hit is still required on top of it.
+# The heart, named: what brings a device from another specialty into scope. CAC is
+# coronary artery calcium; some statements say only that (K201710). Anatomy, not risk:
+# the stage-1 hit is still required on top of it.
 _CARDIOVASCULAR_LANGUAGE = re.compile(
-    r"\b(?:coronar\w*|cardiac|cardio\w*|heart|myocard\w*|atheroscler\w*)\b", re.IGNORECASE
+    r"\b(?:coronar\w*|cardiac|cardio\w*|heart|myocard\w*|atheroscler\w*|cacs?)\b", re.IGNORECASE
 )
 
 

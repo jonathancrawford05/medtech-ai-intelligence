@@ -762,6 +762,9 @@ class TestGoldSection:
         assert "confirmed devices" in gold_section
         disagree_line = next(line for line in report.lines if "keyword_disagrees (curator" in line)
         assert "1 / 1" in disagree_line, disagree_line
+        assert "relevance type" in gold_section
+        type_line = next(line for line in report.lines if "event_prediction" in line)
+        assert type_line.split()[-1] == "1", type_line
         assert report.ok is True
         assert not any("showing the newest" in line for line in report.lines), (
             "one row fits the list, so it must not claim to be truncated"

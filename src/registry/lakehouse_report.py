@@ -509,6 +509,10 @@ def _gold_section(report: Report, mart: DataFrame) -> None:
     )
 
     report.say()
+    report.say("  relevance type (ADR 0024 -- a risk_marker measures, it predicts no event):")
+    _render(report, _counts(mart, "mortality_relevance_type"), "mortality_relevance_type")
+
+    report.say()
     report.say("  specialty categories of the confirmed devices (the panel is not the filter):")
     _render(report, _counts(mart, "specialty_category"), "specialty_category")
 

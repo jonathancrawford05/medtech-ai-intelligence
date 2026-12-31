@@ -52,7 +52,14 @@ _MORTALITY_KEYWORDS = re.compile(
     # Hemorrhage only as a *risk* (APPRAISE-HRI, "hemorrhage risk"). The bare term
     # flagged 44 intracranial-hemorrhage triage tools once device statements were
     # read (finding 0022): they detect a bleed, they do not stratify mortality.
-    r"h(?:ae|e)morrhag\w* risk|risk (?:of|for) h(?:ae|e)morrhag\w*"
+    r"h(?:ae|e)morrhag\w* risk|risk (?:of|for) h(?:ae|e)morrhag\w*|"
+    # Calcium only when the text ties it to the coronary arteries (finding 0031): "coronary
+    # artery calcium", "calcified lesions of the coronary arteries", or the acronym CAC.
+    # Any "calci..." would also flag 33 others, mostly breast, valve and aortic tools. A
+    # bare "calcium scoring" is left out too: ADR 0027 makes such a statement a negative.
+    r"coronar\w*\s+(?:arter\w+\s+)?calci\w*|"
+    r"calci\w*\s+(?:(?!(?:and|or)\b)\w+\)?\s+)?(?:(?:in|of|on|within)\s+(?:the\s+)?)?coronar\w*|"
+    r"cacs?"
     r")\b",
     re.IGNORECASE,
 )
@@ -70,7 +77,7 @@ def keyword_hits(text: str) -> list[str]:
     """
     hits: list[str] = []
     for match in _MORTALITY_KEYWORDS.finditer(text or ""):
-        term = match.group(0).lower()
+        term = " ".join(match.group(0).lower().split())
         if term not in hits:
             hits.append(term)
     return hits
