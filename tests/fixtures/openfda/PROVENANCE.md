@@ -101,6 +101,7 @@ listed here; no contact names or free-text narratives are kept.
 | `openfda_event_P950009.json` | `device/event` | all 12 |
 | `openfda_event_P130020.json` | `device/event` | the 1 report, carrying the bare PMA number |
 | `openfda_recall_bulk.json` | recall bulk file, export 2026-12-28 | 13 of 60,094 records |
+| `openfda_recall_code_only.json` | the same bulk file | 4 more records, where only the product code agreed (ADR 0029); no lot lists |
 | `openfda_enforcement_bulk.json` | enforcement bulk file, export 2026-12-25 | 12 of 40,821 records |
 | `openfda_download_index.json` | `download.json` | the recall and enforcement entries |
 

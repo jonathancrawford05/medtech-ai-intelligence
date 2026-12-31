@@ -1,4 +1,4 @@
-"""Recalls and adverse events from openFDA (ADR 0028), over real captured records.
+"""Recalls and adverse events from openFDA (ADR 0028, 0029), over real captured records.
 
 Fixtures are trimmed captures of 2026-12-31; see ``tests/fixtures/openfda/PROVENANCE.md``.
 """
@@ -52,6 +52,16 @@ DEVICES = {
         ("P130020/S005", "Senographe Pristina 3D", ["GE Healthcare"], "OTE", "2025-11-21"),
         ("P980016/S939", "Cobalt MRI ICD", ["Medtronic"], "LWS", "2025-10-28"),
         ("K250902", "HeartFlow Analysis", ["HeartFlow, Inc."], "PJA", "2025-07-18"),
+        ("K161959", "ClearView cCAD", ["ClearView Diagnostics Inc."], "LLZ", "2016-12-28"),
+        ("K170250", "SmartTarget", ["SmartTarget, Ltd."], "LLZ", "2017-06-07"),
+        (
+            "K203448",
+            "uCT ATLAS with uWS-CT-Dual Energy Analysis",
+            ["Shanghai United Imaging Healthcare Co., Ltd."],
+            "JAK",
+            "2021-03-12",
+        ),
+        ("K223830", "Ultrasound System 2300", ["BK Medical Aps"], "IYN", "2023-04-11"),
     ]
 }
 
@@ -296,7 +306,6 @@ class TestLinkRule:
             ("K183268", "K183268", 3, "needs_review", []),
             ("K183133", "K183133", 2, "needs_review", []),
             ("K213642", "K213642", 202, "accepted", ["maker"]),
-            ("P950009", "P950009", 12, "needs_review", []),
         ],
     )
     def test_the_spike_s_event_cases(
@@ -313,7 +322,8 @@ class TestLinkRule:
         ("submission", "recall", "method", "status"),
         [
             ("K222312", "Z-1482-2024", "k_number", "accepted"),
-            ("P950009", "Z-0081-2019", "pma_number", "needs_review"),
+            # "BD DIAGNOSTICS" on the list, "Becton Dickinson & Co." in the recall.
+            ("P950009", "Z-0081-2019", "pma_number", "accepted"),
             # Same maker and product code, but another supplement: another device.
             ("P980016/S939", "Z-2209-2024", "pma_base", "needs_review"),
             ("P130020/S005", "Z-0328-2027", "pma_base", "needs_review"),
@@ -325,6 +335,34 @@ class TestLinkRule:
         (record,) = [r for r in rows if r["product_res_number"] == recall]
         link = _link(openfda_dir, submission, record, "recall")
         assert (link.method, link.status) == (method, status)
+
+    @pytest.mark.parametrize(
+        ("submission", "recall", "status", "agrees_on"),
+        [
+            # Checked to be one company under two names (config/company_aliases.yaml).
+            ("K161959", "Z-0820-2020", "accepted", ["maker", "product_code"]),
+            ("K203448", "Z-0221-2026", "accepted", ["maker", "product_code"]),
+            ("K223830", "Z-0438-2026", "accepted", ["maker", "product_code"]),
+            # Another company's name and brand: LLZ is shared by hundreds of devices.
+            ("K170250", "Z-1243-2026", "needs_review", ["product_code"]),
+        ],
+    )
+    def test_a_product_code_alone_goes_to_review(
+        self, openfda_dir, submission, recall, status, agrees_on
+    ):
+        """ADR 0029. These were the four makers accepted on the code alone."""
+        rows = _body(openfda_dir, "openfda_recall_code_only.json")["results"]
+        (record,) = [r for r in rows if r["product_res_number"] == recall]
+        link = _link(openfda_dir, submission, record, "recall")
+        assert (link.status, link.agrees_on) == (status, agrees_on)
+
+    def test_a_curated_maker_accepts_only_its_own_reports(self, openfda_dir):
+        """BD's reports are accepted; those naming TriPath, or no maker, wait for a person."""
+        rows = _body(openfda_dir, "openfda_event_P950009.json")["results"]
+        got = [_link(openfda_dir, "P950009", r, "event") for r in rows]
+        assert [link.status for link in got].count("accepted") == 7
+        assert all(link.agrees_on == ["maker"] for link in got if link.status == "accepted")
+        assert [link.status for link in got].count("needs_review") == 5
 
     def test_no_shared_number_is_no_link(self, openfda_dir):
         row = _body(openfda_dir, "openfda_event_K183133.json")["results"][0]
@@ -339,6 +377,15 @@ class TestLinkRule:
             ("Shanghai United Imaging Healthcare", "Shanghai Microport Medical", False),
             ("Shanghai United Imaging Healthcare", "Shanghai United Imaging Intelligence", True),
             ("Siemens Healthineers", "", False),
+            # Names from the FDA list that share only a common first word.
+            ("AI Medical AG", "AI Metrics, LLC", False),
+            ("Smart Soft Healthcare AD", "Smart Alfa Teknoloji San. Ve Tic. A.S.", False),
+            ("Precision AI Pty Ltd", "Precision Medical Ventures, Inc. Dba Revealdx", False),
+            ("Surgical Information Sciences, Inc.", "Surgical Theater, Inc.", False),
+            ("INTELLIGENT RETINAL IMAGING SYSTEMS, LLC", "Intelligent Ultrasound Limited", False),
+            ("Quantitative Insights, Inc", "Quantitative Radiology Solutions, LLC", False),
+            ("Xiamen Manteia Technology LTD.", "Xiamen Inno Medical Technology Co., Ltd.", False),
+            ("Smart Soft Healthcare", "Smart Soft Healthcare AD", True),
         ],
     )
     def test_maker_agreement(self, ours, theirs, agree):
@@ -452,6 +499,22 @@ class TestBuild:
         assert (row.link_method, row.link_status) == ("k_number", "needs_review")
         (s,) = [s for s in built.summaries if s.submission_number == "K213857"]
         assert (s.events, s.events_needs_review) == (36, 1)
+
+    def test_an_old_check_does_not_look_current(self, openfda_dir):
+        """A device that left the mart keeps its last check, however old."""
+        old = NOW - dt.timedelta(days=360)
+        pull = _pull("event", ["K190387"], {"results": []}, at=old)
+        built = self._build(openfda_dir, pull)
+        text = "\n".join(safety_lines([s.model_dump() for s in built.summaries], built.recalls))
+        assert (
+            "events: 4 device(s) checked, last on 2026-12-31 · 1 older, back to 2026-01-05"
+        ) in text
+
+    def test_checks_made_the_same_day_are_all_current(self, openfda_dir):
+        built = self._build(openfda_dir)
+        text = "\n".join(safety_lines([s.model_dump() for s in built.summaries], built.recalls))
+        assert "events: 3 device(s) checked, last on 2026-12-31\n" in text
+        assert "older" not in text
 
     def test_no_column_is_a_rate(self):
         from registry.schemas import DeviceSafetyRecord

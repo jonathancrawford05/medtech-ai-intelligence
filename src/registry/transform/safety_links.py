@@ -1,8 +1,9 @@
-"""Link recalls and adverse events to devices, and count them (ADR 0028). Offline.
+"""Link recalls and adverse events to devices, and count them (ADR 0028, 0029). Offline.
 
 A submission number in a recall or a report is typed by hand and is sometimes someone
 else's: three reports naming Siemens' ``K183268`` are about an Arthrex implant. So a
-shared number is accepted only when the maker, the brand or the product code agrees too.
+shared number is accepted only when the maker or the brand agrees too. A matching product
+code is recorded but is not enough: four codes cover over 40% of the list (ADR 0029).
 Everything else is kept as ``needs_review``: never joined silently, never dropped.
 
 A PMA covers a whole product family. When only the base number is shared, the record
@@ -52,6 +53,7 @@ SUMMARY_TABLE = "silver_device_safety"
 _GENERIC_MAKER_WORDS = frozenset(
     [
         "advanced",
+        "ai",
         "american",
         "beijing",
         "bio",
@@ -60,18 +62,24 @@ _GENERIC_MAKER_WORDS = frozenset(
         "general",
         "global",
         "hangzhou",
+        "intelligent",
         "international",
         "medical",
         "national",
         "new",
+        "precision",
+        "quantitative",
         "shanghai",
         "shenzhen",
+        "smart",
         "st",
+        "surgical",
         "suzhou",
         "the",
         "united",
         "universal",
         "wuhan",
+        "xiamen",
     ]
 )
 # Words that name a kind of product. A name made only of these identifies nothing.
@@ -241,7 +249,7 @@ def link(device: Device, source: Source, lookup: CompanyLookup) -> Link | None:
         agrees_on.append("brand")
     if device.product_code.upper() in {c.upper() for c in source.product_codes}:
         agrees_on.append("product_code")
-    accepted = bool(agrees_on) and method != "pma_base"
+    accepted = bool({"maker", "brand"} & set(agrees_on)) and method != "pma_base"
     return Link(
         listed=[n.raw for n in shared],
         method=method,

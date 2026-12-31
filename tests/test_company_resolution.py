@@ -90,6 +90,25 @@ def test_the_repo_lookup_loads_and_resolves_report_examples():
     assert real.resolve("Nanox AI Ltd.").resolved_name == "Nanox AI"
 
 
+@pytest.mark.parametrize(
+    ("applicant", "company"),
+    [
+        ("UIH Technologies LLC", "United Imaging"),
+        ("BK Medical Aps", "BK Medical"),
+        ("B-K Medical A/S", "BK Medical"),
+        ("BD DIAGNOSTICS", "Becton Dickinson"),
+        ("Becton Dickinson & Co.", "Becton Dickinson"),
+        ("BECTON, DICKINSON & CO. (SPARKS)", "Becton Dickinson"),
+        ("ClearView Diagnostics Inc.", "Koios Medical"),
+        ("Koios Medical, Inc.", "Koios Medical"),
+    ],
+)
+def test_names_checked_for_the_recall_links(applicant, company):
+    """Sources for each are in finding 0034."""
+    result = cr.load(Settings()).resolve(applicant)
+    assert (result.resolved_name, result.matched) == (company, True)
+
+
 def test_a_missing_file_fails_loudly(tmp_path):
     with pytest.raises(FileNotFoundError):
         cr.load(Settings(config_dir=tmp_path / "nope"))

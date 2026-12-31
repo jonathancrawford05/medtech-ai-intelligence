@@ -1,6 +1,6 @@
 # 0028 — Recalls and adverse events: a number is not enough, and none found is not safe
 
-**Status:** Accepted · **Date:** 2026-12-31
+**Status:** Accepted; **Decision 2 amended by [0029](0029-a-product-code-alone-is-not-agreement.md)** (a product code alone is not enough) · **Date:** 2026-12-31
 **Relates to:** Issue 5 stage A; [ADR 0010](0010-openfda-client.md) (the client, whose cache this does not use), [ADR 0013](0013-openfda-enrichment-architecture.md), [ADR 0014](0014-gold-mortality-mart.md) · [finding 0033](../../findings/0033-recalls-and-adverse-events.md)
 
 ## Context
