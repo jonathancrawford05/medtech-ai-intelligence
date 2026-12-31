@@ -171,8 +171,8 @@ class TestCommittedSeed:
         records = mortality_seed.load(Settings())
 
         # It loads at all: the loader raises on malformed data (ADR 0014 Decision 5).
-        assert len(records) == 137
-        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 15
+        assert len(records) == 159
+        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 35
 
         # ADR 0007: every judgement carries auditable provenance.
         for r in records:
@@ -185,7 +185,7 @@ class TestCommittedSeed:
         assert len(subs) == len(set(subs))
 
     def test_every_confirmed_device_has_its_relevance_type(self):
-        """Findings 0027 and 0029 give the reason for each. Change one deliberately."""
+        """Findings 0027, 0029 and 0030 give the reason for each. Change one deliberately."""
         types = {
             r.submission_number: r.mortality_relevance_type
             for r in mortality_seed.load(Settings())
@@ -207,7 +207,34 @@ class TestCommittedSeed:
             "K250902": "risk_marker",  # HeartFlow Analysis
             "K253770": "risk_marker",  # CardIQ Suite
             "K261210": "risk_marker",  # Cleerly Plaque
+            "K172983": "risk_marker",  # HealthCCS
+            "K210085": "risk_marker",  # HealthCCSng
+            "K241440": "risk_marker",  # HealthCCSng
+            "K231631": "risk_marker",  # BriefCase-Quantification
+            "K233211": "risk_marker",  # AVIEW CAC
+            "K243696": "risk_marker",  # AVIEW CAC
+            "K213725": "risk_marker",  # CardIQ Suite
+            "K233731": "risk_marker",  # CardIQ Suite
+            "K243672": "risk_marker",  # CardIQ Suite
+            "K242781": "risk_marker",  # cvi42 Software Application
+            "K251027": "risk_marker",  # cvi42 Coronary Plaque
+            "K243038": "risk_marker",  # Salix Central
+            "K251837": "risk_marker",  # Salix Coronary Plaque
+            "K190868": "risk_marker",  # Cleerly Labs
+            "K202280": "risk_marker",  # Cleerly Labs v2.0
+            "K242338": "risk_marker",  # Cleerly LABS (v2.0)
+            "K212758": "risk_marker",  # Autoplaque
+            "K242240": "risk_marker",  # CaRi-Plaque
+            "K251656": "risk_marker",  # Careverse CoronaryDoc
+            "K260497": "risk_marker",  # DEEPVESSEL Plaque
         }
+
+    def test_plaque_tools_that_measure_no_coronary_plaque_are_negatives(self):
+        """ADR 0027: TeraRecon hands a mask to another system, which does the scoring;
+        uOmnispace.CT never says its plaque or calcium is coronary."""
+        judged = {r.submission_number: r for r in mortality_seed.load(Settings())}
+        assert judged["K250288"].mortality_confirmed_flag is False
+        assert judged["K233209"].mortality_confirmed_flag is False
 
 
 class TestStage1KeywordCoverage:

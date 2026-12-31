@@ -1,8 +1,8 @@
 # 0029 — PR #30 review follow-up: a wrong quote behind a figure, and GHI curated
 
 **Verified 2026-12-30** in a Claude Code session on the maintainer's Mac, over every
-stored LLM answer and on a copy of the lakehouse. **The live tables do not have these
-changes** until the steps under "To do" are run.
+stored LLM answer and on a copy of the lakehouse. **Updated
+2026-12-30:** the live tables were rebuilt after merge, with the counts expected below.
 
 ## Every shipped figure that changes
 
@@ -57,7 +57,7 @@ The live lakehouse's files were identical before and after.
 
 ## To do
 
-- [ ] After merge, on the Mac:
+- [x] After merge, on the Mac (done 2026-12-30: 14 / 13, 15 rows):
 
   ```bash
   uv run registry build-evidence

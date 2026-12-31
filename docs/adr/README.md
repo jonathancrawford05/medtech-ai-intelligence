@@ -32,6 +32,7 @@ the way it is instead of re-litigating it or, worse, silently undoing it.
 | [0024](0024-mortality-relevance-type.md) | A confirmed device carries a relevance type: `event_prediction`, `acute_event_detection` or `risk_marker`; coronary plaque and calcium count as markers without an outcome claim | Accepted |
 | [0025](0025-a-difference-is-not-a-measure.md) | A difference, change or superiority margin is rejected as a sensitivity or specificity, judged on the words around the figure | Accepted |
 | [0026](0026-a-quote-must-not-name-the-other-measure.md) | A sensitivity whose quote names only specificity, or the reverse, is rejected whatever its label says | Accepted |
+| [0027](0027-reading-the-plaque-and-calcium-exception.md) | How ADR 0024's plaque and calcium exception is read: extent counts, it must be coronary, the device itself must measure, and an unnamed risk is not a prediction | Accepted |
 
 ## Writing a new one
 
