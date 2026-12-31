@@ -57,8 +57,12 @@ _MORTALITY_KEYWORDS = re.compile(
     # artery calcium", "calcified lesions of the coronary arteries", or the acronym CAC.
     # Any "calci..." would also flag 33 others, mostly breast, valve and aortic tools. A
     # bare "calcium scoring" is left out too: ADR 0027 makes such a statement a negative.
-    r"coronar\w*\s+(?:arter\w+\s+)?calci\w*|"
-    r"calci\w*\s+(?:(?!(?:and|or)\b)\w+\)?\s+)?(?:(?:in|of|on|within)\s+(?:the\s+)?)?coronar\w*|"
+    r"coronar\w*\s+(?:(?:arter|vessel)\w*\s+)?calci\w*|"
+    # "coronary artery and aortic calcification" shares its noun; "the coronary arteries
+    # and valve calcification" does not, so only the singular counts here (finding 0032).
+    r"coronary\s+(?:(?:artery|arterial|vessel)\s+)?(?:and|or)\s+\w+\s+calci\w*|"
+    r"calci\w*\s+(?:(?!(?:and|or)\b)\w+\)?\s+)?"
+    r"(?:(?:in|of|on|within)\s+(?:the\s+)?(?:(?:left|right|main|major|and)\s+){0,3})?coronar\w*|"
     r"cacs?"
     r")\b",
     re.IGNORECASE,
