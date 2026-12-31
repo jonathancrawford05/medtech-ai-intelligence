@@ -86,3 +86,27 @@ Each file is a complete HTTP response body. With `respx`, mock the endpoint URL
 and return the file's bytes, e.g. `respx.get(url__regex=r".*/device/pma\.json").
 mock(return_value=httpx.Response(200, json=json.loads(path.read_text())))`. Use
 `openfda_pma_NOT_FOUND.json` with `httpx.Response(404, ...)` for the miss path.
+
+## Recalls and adverse events, captured 2026-12-31
+
+From the live API and bulk files, without an API key. Real records, trimmed to the fields
+listed here; no contact names or free-text narratives are kept.
+
+| File | Source | Content |
+|---|---|---|
+| `openfda_event_K213857.json` | `device/event` | all 37 reports (HeartFlow) |
+| `openfda_event_K183268.json` | `device/event` | all 3, about an Arthrex implant |
+| `openfda_event_K183133.json` | `device/event` | all 2, about a St. Jude monitor panel |
+| `openfda_event_K213642.json` | `device/event` | all 202, so paging is tested on a real long result |
+| `openfda_event_P950009.json` | `device/event` | all 12 |
+| `openfda_event_P130020.json` | `device/event` | the 1 report, carrying the bare PMA number |
+| `openfda_recall_bulk.json` | recall bulk file, export 2026-12-28 | 13 of 60,094 records |
+| `openfda_enforcement_bulk.json` | enforcement bulk file, export 2026-12-25 | 12 of 40,821 records |
+| `openfda_download_index.json` | `download.json` | the recall and enforcement entries |
+
+- **Event reports** keep the report's identity, dates, type, number, maker, brand, product code,
+  problems and patient outcome codes.
+- **Recalls and enforcement** lose addresses, contacts, distribution and action text. Lot lists are
+  cut to 120 characters, and the `openfda` lists to two entries.
+- **`meta.results`** was rewritten to match the trimmed files. Two recalls, `Z-0659-2027` and
+  `Z-1174-06`, really have no enforcement record.

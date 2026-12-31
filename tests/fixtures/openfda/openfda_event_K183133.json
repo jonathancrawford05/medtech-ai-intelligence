@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "last_updated": "2026-12-09",
+  "results": {
+   "skip": 0,
+   "limit": 2,
+   "total": 2
+  }
+ },
+ "results": [
+  {
+   "mdr_report_key": "16378387",
+   "report_number": "2184149-2023-00021",
+   "event_type": "Malfunction",
+   "date_received": "20230215",
+   "date_of_event": "20230113",
+   "date_changed": "20261105",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K183133",
+   "product_problems": [
+    "Display or Visual Feedback Problem",
+    "Display or Visual Feedback Problem"
+   ],
+   "manufacturer_g1_name": "ST. JUDE MEDICAL, INC.",
+   "device": [
+    {
+     "brand_name": "MAIN DESKTOP 24 INCH FLAT PANEL FOR ENSITE VELOCITY¿ AND WORKMATE¿",
+     "generic_name": "COMPUTER, DIAGNOSTIC, PROGRAMMABLE",
+     "manufacturer_d_name": "ST. JUDE MEDICAL, INC.",
+     "device_report_product_code": "DQK",
+     "model_number": "100022163"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "mdr_report_key": "18441738",
+   "report_number": "2184149-2024-00006",
+   "event_type": "Malfunction",
+   "date_received": "20240104",
+   "date_of_event": "20231218",
+   "date_changed": "20261110",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "pma_pmn_number": "K183133",
+   "product_problems": [
+    "Smoking",
+    "Smoking"
+   ],
+   "manufacturer_g1_name": "ST. JUDE MEDICAL",
+   "device": [
+    {
+     "brand_name": "MAIN DESKTOP 24 INCH FLAT PANEL FOR ENSITE VELOCITY¿ AND WORKMATE¿",
+     "generic_name": "COMPUTER, DIAGNOSTIC, PROGRAMMABLE",
+     "manufacturer_d_name": "ST. JUDE MEDICAL",
+     "device_report_product_code": "DQK",
+     "model_number": "100022163"
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      ""
+     ]
+    }
+   ]
+  }
+ ]
+}

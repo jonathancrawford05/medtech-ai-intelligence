@@ -1,0 +1,36 @@
+{
+ "meta": {
+  "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+  "terms": "https://open.fda.gov/terms/",
+  "license": "https://open.fda.gov/license/",
+  "last_updated": "2026-12-31"
+ },
+ "results": {
+  "device": {
+   "recall": {
+    "export_date": "2026-12-28",
+    "partitions": [
+     {
+      "display_name": "/device/recall data",
+      "file": "https://download.open.fda.gov/device/recall/device-recall-0001-of-0001.json.zip",
+      "size_mb": "277.97",
+      "records": 60094
+     }
+    ],
+    "total_records": 60094
+   },
+   "enforcement": {
+    "export_date": "2026-12-25",
+    "partitions": [
+     {
+      "display_name": "/device/enforcement data",
+      "file": "https://download.open.fda.gov/device/enforcement/device-enforcement-0001-of-0001.json.zip",
+      "size_mb": "92.07",
+      "records": 40821
+     }
+    ],
+    "total_records": 40821
+   }
+  }
+ }
+}

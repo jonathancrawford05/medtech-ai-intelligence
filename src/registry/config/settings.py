@@ -75,6 +75,9 @@ class Settings(BaseSettings):
     # so a media-id change degrades to discovery rather than breaking.
     fda_ai_list_csv_url: str = "https://www.fda.gov/media/178541/download?attachment"
     openfda_base_url: str = "https://api.fda.gov"
+    # Host of the bulk files that `<openfda_base_url>/download.json` lists (ADR 0028).
+    # A file listed on any other host is refused.
+    openfda_download_base_url: str = "https://download.open.fda.gov"
     openfda_api_key: str | None = None
     # Where the openFDA client persists responses keyed by submission number, so
     # an unchanged record is not refetched across runs (ADR 0010). None keeps the

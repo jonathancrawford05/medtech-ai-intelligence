@@ -21,8 +21,10 @@ until the enrichment pass exists, so the report prints coverage and moves on.
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from typing import Any
 
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
@@ -31,7 +33,7 @@ from registry import tables
 from registry.config.settings import Settings, get_settings
 from registry.mart import leads, mortality_relevant
 from registry.schemas import LEAD_CATEGORIES
-from registry.transform import taxonomy
+from registry.transform import safety_links, taxonomy
 
 # Raw columns bronze should have captured for every row. Emptiness here means the
 # source changed shape or the parser lost a column, which silver cannot fix.
@@ -603,6 +605,58 @@ def _leads_section(report: Report, lead_rows: DataFrame) -> None:
         )
 
 
+def safety_lines(summaries: Iterable[Mapping[str, Any]], recalls: Iterable[Any]) -> list[str]:
+    """Recalls and adverse events as dated counts (ADR 0028), for `inspect` and `build-safety`.
+
+    ``recalls`` are `silver_device_recalls` rows: one recall can list several devices,
+    so the total is counted on recall numbers, not added up from the devices.
+    """
+    summaries = list(summaries)
+    linked = [r for r in recalls if r.link_status == "accepted"]
+    lines = []
+    for kind in ("recalls", "events"):
+        status = Counter(s[f"{kind}_status"] for s in summaries)
+        checked = [s for s in summaries if s[f"{kind}_checked_at"] is not None]
+        when = max((s[f"{kind}_checked_at"] for s in checked), default=None)
+        lines.append(
+            f"  {kind}: {len(checked):,} device(s) checked"
+            + (f", last on {when:%Y-%m-%d}" if when else "")
+        )
+        lines.append(
+            f"    linked {status['linked']:,} · needs review only {status['needs_review_only']:,}"
+            f" · none found {status['none_found']:,} · not checked {status['not_checked']:,}"
+        )
+    lines.append(
+        f"  {len({r.recall_number for r in linked}):,} distinct recall(s) from "
+        f"{len({r.recall_event_id for r in linked}):,} action(s)"
+    )
+    reports = {k: sum(s[k] or 0 for s in summaries) for k in ("events", "deaths", "injuries")}
+    lines.append(
+        f"  {reports['events']:,} report(s) accepted: {reports['deaths']:,} death, "
+        f"{reports['injuries']:,} injury"
+    )
+    lines.append(
+        "  Counts, not rates. A report is an allegation, and none found is not evidence "
+        "that a device is safe."
+    )
+    return lines
+
+
+def _safety_section(report: Report, spark: SparkSession, settings: Settings) -> None:
+    if not tables.table_exists(spark, settings, safety_links.SUMMARY_TABLE):
+        report.say()
+        report.say(
+            "No silver_device_safety table yet. Run: uv run registry fetch-safety && "
+            "uv run registry build-safety"
+        )
+        return
+    report.rule("SAFETY  silver_device_safety")
+    summaries = tables.read_table(spark, settings, safety_links.SUMMARY_TABLE).collect()
+    recalls = tables.read_table(spark, settings, safety_links.RECALLS_TABLE).collect()
+    for line in safety_lines([r.asDict() for r in summaries], recalls):
+        report.say(line)
+
+
 def _curated_sections(report: Report, spark: SparkSession, settings: Settings) -> None:
     """Enrichment, the Summary fetch, then the gold mart -- each needs enrichment."""
     if not tables.table_exists(spark, settings, "silver_device_enrichment"):
@@ -681,6 +735,7 @@ def build_report(spark: SparkSession, settings: Settings | None = None) -> Repor
 
     _silver_section(report, tables.read_table(spark, settings, "silver_devices"), settings)
     _curated_sections(report, spark, settings)
+    _safety_section(report, spark, settings)
 
     # Leads are diffed from silver snapshots, not from enrichment or the mart, so
     # the section follows silver regardless of how far the curated chain got.

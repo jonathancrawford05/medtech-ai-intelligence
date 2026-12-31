@@ -25,7 +25,9 @@ EXPECTED_STEPS = [
     "enrich-predicates",
     "build-silver",  # joins what the steps above added
     "build-mart",
-    "monitor",
+    "monitor",  # before the safety steps, so an openFDA outage cannot cost a week's leads
+    "fetch-safety",  # reads the confirmed devices from the mart
+    "build-safety",
     "inspect",
 ]
 
@@ -67,4 +69,10 @@ def test_steps_run_in_the_order_the_leads_depend_on(tmp_path):
 def test_a_failed_step_stops_the_run_before_monitor(tmp_path, failing):
     returncode, steps = _run_script(tmp_path, fail_at=failing)
     assert steps == EXPECTED_STEPS[: EXPECTED_STEPS.index(failing) + 1]
+    assert returncode == 1
+
+
+def test_a_failed_safety_pull_comes_after_the_leads_and_is_not_built_from(tmp_path):
+    returncode, steps = _run_script(tmp_path, fail_at="fetch-safety")
+    assert steps[-2:] == ["monitor", "fetch-safety"]
     assert returncode == 1

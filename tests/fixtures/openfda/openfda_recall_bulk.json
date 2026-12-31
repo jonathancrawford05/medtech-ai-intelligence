@@ -1,0 +1,565 @@
+{
+  "meta": {
+    "last_updated": "2026-12-28",
+    "results": {
+      "skip": 0,
+      "limit": 13,
+      "total": 13
+    }
+  },
+  "results": [
+    {
+      "cfres_id": "214306",
+      "product_res_number": "Z-2088-2025",
+      "event_date_initiated": "2025-06-04",
+      "event_date_posted": "2025-07-03",
+      "recall_status": "Open, Classified",
+      "res_event_number": "97037",
+      "product_code": "JCN",
+      "k_numbers": [
+        "K993825"
+      ],
+      "product_description": "ADVIA 120/2120/2120i 3-in-1 TESTpoint Control (Norm Control)",
+      "code_info": "Siemens Material Number 10316217; UDI: 00630414473390, 00630414473390; Lot No. TP252035, TP252045.",
+      "firm_fei_number": "2432235",
+      "recalling_firm": "Siemens Healthcare Diagnostics, Inc.",
+      "city": "Tarrytown",
+      "state": "NY",
+      "postal_code": "10591-5005",
+      "reason_for_recall": "Products have the incorrect platelet (PLT) value assignments for the ADVIA 120/2120/2120i Hematology Systems.",
+      "root_cause_description": "Under Investigation by firm",
+      "product_quantity": "3,435 units",
+      "openfda": {
+        "device_name": "Control, Cell Counter, Normal And Abnormal",
+        "medical_specialty_description": "Hematology",
+        "regulation_number": "864.8625",
+        "device_class": "2",
+        "registration_number": [
+          "3002821232",
+          "3014150341"
+        ],
+        "fei_number": [
+          "3002821232",
+          "3014150341"
+        ],
+        "k_number": [
+          "K901875",
+          "K895373"
+        ]
+      }
+    },
+    {
+      "cfres_id": "214268",
+      "product_res_number": "Z-2057-2025",
+      "event_date_initiated": "2025-05-28",
+      "event_date_posted": "2025-07-02",
+      "recall_status": "Open, Classified",
+      "res_event_number": "96994",
+      "product_code": "ITX",
+      "k_numbers": [
+        "K030455"
+      ],
+      "product_description": "Philips L9-3 Transducer.",
+      "code_info": "Model No. 989605353301, 989605353303, 989605387361; UDI: N/A; Serial No. B0ZTD1, 03F40C, 03923H, 0314BQ, 03712H, 033HGC,",
+      "firm_fei_number": "2518586",
+      "recalling_firm": "Philips Ultrasound, Inc",
+      "city": "Reedsville",
+      "state": "PA",
+      "postal_code": "17084-8603",
+      "reason_for_recall": "Ultrasound transducer devices were refurbished beyond their useful life.",
+      "root_cause_description": "Process control",
+      "product_quantity": "5,230 units",
+      "openfda": {
+        "k_number": [
+          "K190802",
+          "K010883"
+        ],
+        "registration_number": [
+          "",
+          "3016854601"
+        ],
+        "fei_number": [
+          "",
+          "3003445500"
+        ],
+        "device_name": "Transducer, Ultrasonic, Diagnostic",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.1570",
+        "device_class": "2"
+      }
+    },
+    {
+      "cfres_id": "214620",
+      "product_res_number": "Z-2128-2025",
+      "event_date_initiated": "2025-06-17",
+      "event_date_posted": "2025-07-17",
+      "recall_status": "Open, Classified",
+      "res_event_number": "97125",
+      "product_code": "KRG",
+      "pma_numbers": [
+        "P890003",
+        "P980016",
+        "P980035",
+        "P010015",
+        "P010031",
+        "P150033"
+      ],
+      "product_description": "Medtronic SmartLink software loaded on CareLink SmartSync Device Manager, Model Number 24967A with the following software components:  \n1.\tAzure Astra application, Software Model Number D00U003;  \n2.\tPercepta Serena Solara application, Software Model Number D00U004;  \n3.\tCobalt Crome application, Software Model Number D00U005;  \n4.\tMicra VR application, Software Model Number D00U006;  \n5.\tMicra AV application, Software Model Number D00U007;  \n6.\tViva Consulta Syncra Advisa Ensura application, Software Model Number D00U008;  \n7.\tClaria Amplia Compia application, Software Model Number D00U009;  \n8.\tEvera MRI application, Software Model Number D00U010;  \n9.\tVisia AF application, Software Model Number D00U011;  \n10.\tViva Brava Evera application, Software Model Number D00U012;  \n11.\tMicra VR2 AV2 application, Software Model Number D00U022.",
+      "code_info": "1.\tSoftware Model Number, D00U003, GTIN 00763000002039, Updated Software Version 6.5.5; \n2.\tSoftware Model Number, D00U0",
+      "firm_fei_number": "2182208",
+      "recalling_firm": "Medtronic, Inc.",
+      "city": "Mounds View",
+      "state": "MN",
+      "postal_code": "55112-4391",
+      "reason_for_recall": "A software update for Medtronic CareLink SmartSync Device Manager (SmartSync) is now available.  The update eliminates the potential display of an erroneous electrical reset (pop-up) message upon interrogation with a SmartSync Device Manager. The erroneous message indicates an electrical reset has occurred. However, no reset has actually occurred and there are no parameter changes or loss of diagnostics. Prior to this software update, if an erroneous SmartSync message was displayed, confusion regarding the message could have caused a clinician to consider an unnecessary system revision. Medtronic has received 39 reports of this display error with two instances of unnecessary device explant through 30 April 2025.",
+      "root_cause_description": "Software design",
+      "product_quantity": "5418 units",
+      "openfda": {
+        "k_number": [
+          "K842364",
+          "K800376"
+        ],
+        "pma_number": [
+          "P830045",
+          "P880086"
+        ],
+        "registration_number": [
+          "3003120897",
+          "2124215"
+        ],
+        "fei_number": [
+          "3003120897",
+          "3002806500"
+        ],
+        "device_name": "Programmer, Pacemaker",
+        "medical_specialty_description": "Cardiovascular",
+        "regulation_number": "870.3700",
+        "device_class": "3"
+      }
+    },
+    {
+      "cfres_id": "215858",
+      "product_res_number": "Z-2659-2025",
+      "event_date_initiated": "2025-08-28",
+      "event_date_posted": "2025-09-30",
+      "recall_status": "Open, Classified",
+      "res_event_number": "97530",
+      "product_code": "LNH",
+      "k_numbers": [
+        "K132119",
+        "K151579",
+        "K153343",
+        "K173592",
+        "K202014",
+        "K231560"
+      ],
+      "product_description": "MAGNETOM Prisma. Model Number: 10849582.",
+      "code_info": "Model Number: 10849582. UDI Numbers: (01)04056869006727(21)166324, (01)04056869006727(21)66104, (01)04056869006727(21)16",
+      "firm_fei_number": "2240869",
+      "recalling_firm": "Siemens Medical Solutions USA, Inc",
+      "city": "Malvern",
+      "state": "PA",
+      "postal_code": "19355-1418",
+      "reason_for_recall": "There is a potential for an ice blockage to form or currently exist within the magnet venting system. In the event of a quench, helium gas may be unable to escape through the designed venting paths, leading to a pressure build-up within the helium containment system. This pressure build-up could ultimately rupture the helium containment system, potentially resulting in a helium leak into the scanning room.",
+      "root_cause_description": "Under Investigation by firm",
+      "product_quantity": "101 units",
+      "openfda": {
+        "k_number": [
+          "K011466",
+          "K945730"
+        ],
+        "pma_number": [
+          "P840007",
+          "P860010"
+        ],
+        "registration_number": [
+          "3026047529",
+          "3017297314"
+        ],
+        "fei_number": [
+          "3026047529",
+          "3017297314"
+        ],
+        "device_name": "System, Nuclear Magnetic Resonance Imaging",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.1000",
+        "device_class": "2"
+      }
+    },
+    {
+      "cfres_id": "223872",
+      "product_res_number": "Z-0659-2027",
+      "event_date_initiated": "2026-11-12",
+      "event_date_posted": "2026-12-12",
+      "recall_status": "Open, Classified",
+      "res_event_number": "100280",
+      "product_code": "HAW",
+      "k_numbers": [
+        "K092467",
+        "K223288"
+      ],
+      "product_description": "Navigation SW Cranial EM 1.1.5 Installer utilizing Universal Atlas 6.0, an image-guided planning and navigation software to enable navigated surgery, Model Number 22240-06H",
+      "code_info": "GTIN: 04056481132422",
+      "firm_fei_number": "3002619595",
+      "recalling_firm": "Brainlab SE",
+      "city": "Munich",
+      "country": "Germany",
+      "reason_for_recall": "There is a potential safety issue when using the device with the software submodule on neonates and infants. The Surface Matching registration to navigation might not be possible or lead to unusable results for these patients. This issue may lead to system unavailability, extended operating room time, or inaccurate navigation leading to damage to critical structures, unintended removal of tissues, or surgical outcomes that do not correspond to the planned procedure.",
+      "root_cause_description": "Device Design",
+      "product_quantity": "250 units",
+      "openfda": {
+        "k_number": [
+          "K983831",
+          "K041703"
+        ],
+        "registration_number": [
+          "3008868758",
+          "3015207155"
+        ],
+        "fei_number": [
+          "3008868758",
+          "3015207155"
+        ],
+        "device_name": "Neurological Stereotaxic Instrument",
+        "medical_specialty_description": "Neurology",
+        "regulation_number": "882.4560",
+        "device_class": "2"
+      }
+    },
+    {
+      "cfres_id": "206468",
+      "product_res_number": "Z-1482-2024",
+      "event_date_initiated": "2024-02-23",
+      "event_date_posted": "2024-04-05",
+      "recall_status": "Open, Classified",
+      "res_event_number": "94153",
+      "product_code": "MUJ",
+      "k_numbers": [
+        "K190387",
+        "K200569",
+        "K210645",
+        "K211867",
+        "K220141",
+        "K222312"
+      ],
+      "product_description": "RayStation Software Version Numbers version numbers 8B, 9A, 9B, 10A, 10B, 11A, 11B, 12A, 12B, 2023B, 2024A including some service packs.",
+      "code_info": "Version Number (Build Number/UDI): 8B (8.1.0.47/07350002010129), 8B SP1 (8.1.1.8/07350002010204), 8B SP2 (8.1.2.5/073500",
+      "firm_fei_number": "3007774465",
+      "recalling_firm": "RAYSEARCH LABORATORIES AB",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "reason_for_recall": "A use error that has occurred with RayStation/RayPlan, where material override using Silicon, Si, was incorrectly selected for a silicone gel polymer implant.",
+      "root_cause_description": "Under Investigation by firm",
+      "product_quantity": "154 units",
+      "openfda": {
+        "k_number": [
+          "K091179",
+          "K152393"
+        ],
+        "registration_number": [
+          "",
+          "2030598"
+        ],
+        "fei_number": [
+          "",
+          "3007791541"
+        ],
+        "device_name": "System, Planning, Radiation Therapy Treatment",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.5050",
+        "device_class": "2"
+      }
+    },
+    {
+      "cfres_id": "208086",
+      "product_res_number": "Z-2209-2024",
+      "event_date_initiated": "2024-04-16",
+      "event_date_posted": "2024-06-26",
+      "recall_status": "Open, Classified",
+      "res_event_number": "94674",
+      "product_code": "LWS",
+      "pma_numbers": [
+        "P980016S713"
+      ],
+      "product_description": "Cobalt XT DR MRI SureScan, Model Number DDPA2D1, Implantable Cardioverter Defibrillator",
+      "code_info": "GTIN: 00763000178338, Serial Numbers: RSL607245S, RSL607881S, RSL607883S, RSL607884S, RSL607888S.",
+      "firm_fei_number": "2182208",
+      "recalling_firm": "Medtronic Inc.",
+      "city": "Mounds View",
+      "state": "MN",
+      "postal_code": "55112-4391",
+      "reason_for_recall": "Potential for manufacturing defect. Weld crack led to devices failing at the leak check step in manufacturing.",
+      "root_cause_description": "Nonconforming Material/Component",
+      "product_quantity": "5 units",
+      "openfda": {
+        "pma_number": [
+          "P930035",
+          "P980023"
+        ],
+        "registration_number": [
+          "2011171",
+          "3014461810"
+        ],
+        "fei_number": [
+          "2011171",
+          "3014461810"
+        ],
+        "device_name": "Implantable Cardioverter Defibrillator (Non-Crt)",
+        "medical_specialty_description": "Unknown",
+        "regulation_number": "",
+        "device_class": "3"
+      }
+    },
+    {
+      "cfres_id": "46160",
+      "product_res_number": "Z-1174-06",
+      "event_date_initiated": "2006-05-04",
+      "event_date_posted": "2006-06-27",
+      "recall_status": "Terminated",
+      "event_date_terminated": "2013-02-20",
+      "res_event_number": "35456",
+      "product_code": "MYN",
+      "pma_numbers": [
+        "P000041/S2"
+      ],
+      "product_description": "RapidScreen RS-Digital, Medical Image Analyzer.",
+      "code_info": "Serial numbers: 58HVH31, F8HVH31,49HVH31, 87HVH31, 47HVH31, F7HVH31, H7HVH31, 2RCTH31, 1RCTH31, B8HVH31, GQCTH31, G031M3",
+      "firm_fei_number": "3005156333",
+      "recalling_firm": "Riverain Medical Group",
+      "city": "Miamisburg",
+      "state": "OH",
+      "postal_code": "45342-4860",
+      "reason_for_recall": "The device has an actual sensitivity of 58.2% and a specificity of 3.9% (false positives per image). The product is approved to have a sensitivity of 63.3% and a specificity of 5.0. Thus, there is a difference of -5.1% in sensitivity and +1.1 in specificity.",
+      "root_cause_description": "Other",
+      "product_quantity": "72 devices",
+      "openfda": {
+        "k_number": [
+          "K221921",
+          "K253009"
+        ],
+        "pma_number": [
+          "P010038",
+          "P100005"
+        ],
+        "device_name": "Analyzer, Medical Image",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.2070",
+        "device_class": "2",
+        "registration_number": [
+          "3038172231",
+          "3014398772"
+        ],
+        "fei_number": [
+          "3038172231",
+          "3014398772"
+        ]
+      }
+    },
+    {
+      "cfres_id": "205345",
+      "product_res_number": "Z-0715-2024",
+      "event_date_initiated": "2021-07-15",
+      "event_date_posted": "2024-01-11",
+      "recall_status": "Open, Classified",
+      "res_event_number": "93739",
+      "product_code": "LNI",
+      "k_numbers": [
+        "K213583"
+      ],
+      "product_description": "(1) Ingenia Ambition X (Product Number 781356);\n(2) Ingenia Ambition S (Product Number 781359)",
+      "code_info": "(1) Ingenia Ambition X\nUDI-DI 00884838090040\nSerial Numbers\n47000\n47001\n47002\n47003\n47004\n47006\n47007\n47009\n47011\n47012\n",
+      "firm_fei_number": "3006648320",
+      "recalling_firm": "Philips North America",
+      "city": "Cambridge",
+      "state": "MA",
+      "postal_code": "02141-2296",
+      "reason_for_recall": "The sealed magnet will experience uncontrolled shutdown known as Loss-of-Field (LoF) if the magnet loses cryo-cooling (e.g. caused by a power outage on site.)",
+      "root_cause_description": "Process change control",
+      "product_quantity": "56 US; 169 ROW",
+      "openfda": {
+        "k_number": [
+          "K984167",
+          "K991568"
+        ],
+        "registration_number": [
+          "3026047529",
+          "3008355361"
+        ],
+        "fei_number": [
+          "3026047529",
+          "3008355361"
+        ],
+        "device_name": "System, Nuclear Magnetic Resonance Spectroscopic",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.1000",
+        "device_class": "2"
+      }
+    },
+    {
+      "cfres_id": "216307",
+      "product_res_number": "Z-0225-2026",
+      "event_date_initiated": "2025-09-12",
+      "event_date_posted": "2025-10-21",
+      "recall_status": "Open, Classified",
+      "res_event_number": "97668",
+      "product_code": "JAK",
+      "k_numbers": [
+        "K232712",
+        "K223325"
+      ],
+      "product_description": "Shanghai United Imaging Healthcare Co., Ltd. \nPositron Emission Tomography and Computed Tomography System\nModel:uMI Panorama 35\nMD, Rx Only",
+      "code_info": "UDI: (01)06971576832170/ Serial numbers: 11MI410003, 11MI410004, 11MI410005, 20MI410001",
+      "firm_fei_number": "3014809646",
+      "recalling_firm": "UIH Technologies LLC",
+      "city": "Houston",
+      "state": "TX",
+      "postal_code": "77054-2515",
+      "reason_for_recall": "Third-party outer covers can become trapped between patient table and gantry, causing mechanical interference during table movement.",
+      "root_cause_description": "Other",
+      "product_quantity": "4 unit",
+      "openfda": {
+        "k_number": [
+          "K811723",
+          "K093810"
+        ],
+        "registration_number": [
+          "3026047529",
+          "3011802799"
+        ],
+        "fei_number": [
+          "3026047529",
+          "3011802799"
+        ],
+        "device_name": "System, X-Ray, Tomography, Computed",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.1750",
+        "device_class": "2"
+      }
+    },
+    {
+      "cfres_id": "204287",
+      "product_res_number": "Z-0421-2024",
+      "event_date_initiated": "2023-11-03",
+      "event_date_posted": "2023-12-01",
+      "recall_status": "Open, Classified",
+      "res_event_number": "93411",
+      "product_code": "MXD",
+      "k_numbers": [
+        "K200795",
+        "K211304",
+        "K221962",
+        "K230553",
+        "K233320",
+        "K233562"
+      ],
+      "product_description": "ICM LNQ22 LINQ II, Model LNQ22; Insertable Cardiac Monitor",
+      "code_info": "GTIN 00763000060374, Serial Numbers:  RLB088215G, RLB088216G, RLB088218G, RLB091019G, RLB034146G, RLB087479G, RLB127232G",
+      "firm_fei_number": "2182208",
+      "recalling_firm": "Medtronic Inc.",
+      "city": "Mounds View",
+      "state": "MN",
+      "postal_code": "55112-4391",
+      "reason_for_recall": "It may create the potential for amplified noise and/or overall signal reduction of the ICM, which may interfere with intended recordings of heart rhythms. This noise pattern is different from occasional noise due to device position/migration, patient activity, or external electromagnetic interference.",
+      "root_cause_description": "Process change control",
+      "product_quantity": "64,739 units",
+      "openfda": {
+        "k_number": [
+          "K200795",
+          "K200444"
+        ],
+        "registration_number": [
+          "3018094310",
+          "9610139"
+        ],
+        "fei_number": [
+          "3002807576",
+          "3018094310"
+        ],
+        "device_name": "Recorder, Event, Implantable Cardiac, (With Arrhythmia Detection)",
+        "medical_specialty_description": "Cardiovascular",
+        "regulation_number": "870.1025",
+        "device_class": "2"
+      }
+    },
+    {
+      "cfres_id": "167442",
+      "product_res_number": "Z-0081-2019",
+      "event_date_initiated": "2018-09-21",
+      "event_date_created": "2018-10-05",
+      "recall_status": "Terminated",
+      "event_date_terminated": "2019-04-25",
+      "res_event_number": "81097",
+      "product_code": "MNM",
+      "pma_numbers": [
+        "P950009"
+      ],
+      "product_description": "BD FocalPoint Slide Profiler and BD FocalPoint GS Review Station; Catalog Nos. 490398, 490653, 491085, 491086, 491090, 490189\n\n The BD FocalPoint GS Imaging System is intended to assist in cervical cancer screening of BD SurePath Liquid-based Pap Test slides to detect evidence of squamous carcinoma, adenocarcinoma and their usual precursor conditions.",
+      "code_info": "Serial Nos. FP0749 139335 141372 BD0507 BD0508 FP0826 138739 156312 BD0513 FP0060R 159337 159339 159348 FP0705R FPGS-RSB",
+      "firm_fei_number": "1119779",
+      "recalling_firm": "Becton Dickinson & Co.",
+      "city": "Sparks",
+      "state": "MD",
+      "postal_code": "21152-9212",
+      "reason_for_recall": "The device may not function at the lower end (<15 deg. C) of the labeled operating temperatures. The instrument returns to normal operating conditions when environmental temperatures are at or above 15 deg. C.\nThis issue has no potential to cause harm to either the patient or the operator. At the lower temperature, the instrument may fail to initialize, in which case slides would require manual screening. Therefore, no slides are screened by the device and no results can be released in error.\nThe instrument labeling has been revised to indicate an operating temperature lower limit of 18 deg. C and operating humidity of 20 to 80% relative humidity.",
+      "root_cause_description": "Under Investigation by firm",
+      "product_quantity": "1063",
+      "openfda": {
+        "pma_number": [
+          "P950039",
+          "P950009"
+        ],
+        "registration_number": [
+          "1222780",
+          "3006330030"
+        ],
+        "fei_number": [
+          "1000120743",
+          "3006330030"
+        ],
+        "device_name": "Reader, Cervical Cytology Slide, Automated",
+        "medical_specialty_description": "Unknown",
+        "regulation_number": "",
+        "device_class": "3"
+      }
+    },
+    {
+      "cfres_id": "223534",
+      "product_res_number": "Z-0328-2027",
+      "event_date_initiated": "2026-08-28",
+      "event_date_posted": "2026-11-04",
+      "recall_status": "Open, Classified",
+      "res_event_number": "100070",
+      "product_code": "OTE",
+      "pma_numbers": [
+        "P130020"
+      ],
+      "product_description": "Senographe Pristina 3D",
+      "code_info": "N/A",
+      "firm_fei_number": "2126677",
+      "recalling_firm": "GE Medical Systems, LLC",
+      "city": "Waukesha",
+      "state": "WI",
+      "postal_code": "53188-1615",
+      "reason_for_recall": "GE HealthCare has become aware of a nonconformance to certain Senographe Pristina VIA systems. Specifically, in cases of 3D+2D manual mode where the acquisition configuration of the anode track/filter combination is different, it can result in the following:\nthe collimator blades might be visible in the image, or the collimator might be open more than expected, and\nan incorrect collimator filter might be used with respect to the anode track selected\nThis issue could result in a minor additional X-ray dose being delivered to the patient and obvious artifacts in the image (collimator blades).",
+      "root_cause_description": "Radiation Control for Health and Safety Act",
+      "openfda": {
+        "pma_number": [
+          "P080003",
+          "P140011"
+        ],
+        "device_name": "Digital Breast Tomosynthesis",
+        "medical_specialty_description": "Unknown",
+        "regulation_number": "",
+        "device_class": "3",
+        "registration_number": [
+          "",
+          "1423253"
+        ],
+        "fei_number": [
+          "",
+          "3040678329"
+        ]
+      }
+    }
+  ]
+}

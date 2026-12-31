@@ -1,0 +1,49 @@
+{
+ "meta": {
+  "last_updated": "2026-12-09",
+  "results": {
+   "skip": 0,
+   "limit": 1,
+   "total": 1
+  }
+ },
+ "results": [
+  {
+   "mdr_report_key": "8469026",
+   "report_number": "9611343-2019-00002",
+   "event_type": "Malfunction",
+   "date_received": "20190401",
+   "date_changed": "20261117",
+   "type_of_report": [
+    "Initial submission",
+    "Followup",
+    "Followup"
+   ],
+   "pma_pmn_number": "P130020",
+   "product_problems": [
+    "Unintended System Motion",
+    "Device Slipped",
+    "Device Contaminated During Manufacture or Shipping",
+    "Unintended System Motion",
+    "Device Contaminated During Manufacture or Shipping"
+   ],
+   "manufacturer_g1_name": "",
+   "device": [
+    {
+     "brand_name": "PRISTINA+ST+CESM+3D",
+     "generic_name": "FULL FIELD DIGITAL MAMMOGRAPHIC XRAY",
+     "manufacturer_d_name": "GE MEDICAL SYSTEMS SCS",
+     "device_report_product_code": "MUE",
+     "model_number": ""
+    }
+   ],
+   "patient": [
+    {
+     "sequence_number_outcome": [
+      "Other"
+     ]
+    }
+   ]
+  }
+ ]
+}

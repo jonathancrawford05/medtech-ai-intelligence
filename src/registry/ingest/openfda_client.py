@@ -30,6 +30,7 @@ table, to keep the client decoupled from Spark.
 from __future__ import annotations
 
 import contextlib
+import datetime as dt
 import json
 import logging
 import os
@@ -162,6 +163,29 @@ class OpenFdaClassification:
 # ---------------------------------------------------------------------------
 
 
+def _is_not_found(response: httpx.Response) -> bool:
+    """openFDA's "no matches" envelope, as opposed to its router's plain 404 page."""
+    try:
+        return response.json()["error"]["code"] == "NOT_FOUND"
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
+@dataclass(slots=True)
+class SearchResult:
+    """Every record a search matched, and how many openFDA said there were."""
+
+    total: int
+    results: list[dict[str, Any]]
+    last_updated: dt.date | None  # the dataset's own date; None when nothing matched
+
+
+# openFDA's limits, checked live 2026-12-31 (finding 0033): above 100 rows a page it
+# answers 403 without an API key, and `skip` stops at 25,000.
+PAGE_SIZE = 100
+MAX_SKIP = 25_000
+
+
 class OpenFdaClient:
     """Typed access to openFDA device endpoints, with backoff and caching."""
 
@@ -234,6 +258,48 @@ class OpenFdaClient:
         self._cache_put(key, result)
         return OpenFdaClassification.from_result(result) if result is not None else None
 
+    def search_all(self, path: str, search: str, *, key: str) -> SearchResult:
+        """Every record matching ``search``, page by page, or an error.
+
+        For data that changes, such as adverse events: never read from or written to
+        the cache, which has no expiry (ADR 0028). ``key`` is the field that identifies
+        a record; pages are sorted on it, and the distinct keys must add up to openFDA's
+        own total. A short read would otherwise look like a smaller count, and a refused
+        request like "no reports".
+        """
+        results: list[dict[str, Any]] = []
+        total = 0
+        last_updated: dt.date | None = None
+        while True:
+            params = {
+                "search": search,
+                "limit": PAGE_SIZE,
+                "skip": len(results),
+                "sort": f"{key}.exact:asc",
+            }
+            payload = self._request(path, params, strict=True)
+            if payload is None:
+                break
+            meta = payload["meta"]
+            total = meta["results"]["total"]
+            last_updated = dt.date.fromisoformat(meta["last_updated"])
+            if total > MAX_SKIP + PAGE_SIZE:
+                raise OpenFdaError(
+                    f"openFDA {path} matched {total} records, more than paging can reach "
+                    f"(search={search!r})"
+                )
+            page = payload.get("results") or []
+            results.extend(page)
+            if not page or len(results) >= total:
+                break
+        distinct = len({row.get(key) for row in results})
+        if distinct != total or len(results) != total:
+            raise OpenFdaError(
+                f"openFDA {path} returned {distinct} distinct of {total} records "
+                f"(search={search!r}); not storing a partial result"
+            )
+        return SearchResult(total=total, results=results, last_updated=last_updated)
+
     # -- selection ---------------------------------------------------------
     @staticmethod
     def _select(
@@ -274,7 +340,19 @@ class OpenFdaClient:
         an auth failure must not be swallowed as a miss. Exhausting retries raises
         ``OpenFdaUnavailableError``.
         """
-        params: dict[str, Any] = {"search": search, "limit": limit}
+        payload = self._request(path, {"search": search, "limit": limit})
+        return None if payload is None else payload.get("results", []) or []
+
+    def _request(
+        self, path: str, params: dict[str, Any], *, strict: bool = False
+    ) -> dict[str, Any] | None:
+        """One GET with backoff: the JSON payload, or ``None`` for not-found (see `_get`).
+
+        ``strict`` accepts only openFDA's own ``NOT_FOUND`` answer as not-found. A 404
+        from the router (a wrong path) or any other 4xx raises instead.
+        """
+        search = params.get("search")
+        params = dict(params)
         if self._settings.openfda_api_key:
             params["api_key"] = self._settings.openfda_api_key
 
@@ -288,8 +366,14 @@ class OpenFdaClient:
             else:
                 code = response.status_code
                 if code == 200:
-                    payload = response.json()
-                    return payload.get("results", []) or []
+                    return response.json()
+                if strict and code != 429 and 400 < code < 500 and code not in (401, 403):
+                    if code == 404 and _is_not_found(response):
+                        return None
+                    raise OpenFdaError(
+                        f"openFDA {path} answered {code}, which is not a 'no matches' answer "
+                        f"(search={search!r})"
+                    )
                 if code == 404:
                     return None  # openFDA's "no matches" -- a normal miss
                 if code == 400:

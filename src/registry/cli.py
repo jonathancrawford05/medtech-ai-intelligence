@@ -597,6 +597,67 @@ def build_mart(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
         typer.echo("Note: judgements exist but none are confirmed True.")
 
 
+@app.command("fetch-safety")
+def fetch_safety(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
+    """Pull recalls (all devices) and adverse events (confirmed devices) from openFDA.
+
+    Appends to `bronze_openfda_safety` (ADR 0028). Downloads about 390 MB and never
+    uses the openFDA cache, because recalls and reports change. Run `build-safety` next.
+    """
+    _setup_logging(verbose)
+    from registry.ingest import openfda_safety
+    from registry.ingest.openfda_client import OpenFdaError
+    from registry.spark_session import get_spark
+
+    settings = get_settings()
+    try:
+        pulls = openfda_safety.run(get_spark(settings), settings)
+    except (ValueError, OpenFdaError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    recall = next(p for p in pulls if p.source == "recall")
+    events = [p for p in pulls if p.source == "event"]
+    typer.echo(
+        f"Fetched {len(recall.records)} of {recall.total_available} recall(s) that list one of "
+        f"{len(recall.submissions_checked)} device(s)"
+    )
+    typer.echo(
+        f"Fetched {sum(len(p.records) for p in events)} event report(s) for "
+        f"{len(events)} confirmed device(s)"
+    )
+    typer.echo(
+        f"Appended {len(pulls)} pull(s) to {settings.table_ref(openfda_safety.BRONZE_TABLE)}"
+    )
+
+
+@app.command("build-safety")
+def build_safety(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
+    """Link the newest recall and event pulls to devices, and count them. Offline.
+
+    A shared number is accepted only when the maker, brand or product code agrees;
+    everything else is kept as `needs_review` (ADR 0028).
+    """
+    _setup_logging(verbose)
+    from registry.lakehouse_report import safety_lines
+    from registry.spark_session import get_spark
+    from registry.transform import safety_links
+
+    settings = get_settings()
+    try:
+        built = safety_links.run(get_spark(settings), settings)
+    except ValueError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    for name, rows in (
+        (safety_links.RECALLS_TABLE, built.recalls),
+        (safety_links.EVENTS_TABLE, built.events),
+        (safety_links.SUMMARY_TABLE, built.summaries),
+    ):
+        typer.echo(f"Wrote {len(rows)} row(s) to {settings.table_ref(name)}")
+    for line in safety_lines([s.model_dump() for s in built.summaries], built.recalls):
+        typer.echo(line)
+
+
 @app.command()
 def monitor(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
     """Diff the two most recent silver snapshots and append leads to `gold_device_leads`.
