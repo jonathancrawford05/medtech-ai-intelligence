@@ -617,10 +617,14 @@ def safety_lines(summaries: Iterable[Mapping[str, Any]], recalls: Iterable[Any])
     for kind in ("recalls", "events"):
         status = Counter(s[f"{kind}_status"] for s in summaries)
         checked = [s for s in summaries if s[f"{kind}_checked_at"] is not None]
-        when = max((s[f"{kind}_checked_at"] for s in checked), default=None)
+        # A device that left the mart keeps its last check, so the newest date alone
+        # would make an old one look current.
+        days = sorted(s[f"{kind}_checked_at"].date() for s in checked)
+        older = sum(day < days[-1] for day in days)
         lines.append(
             f"  {kind}: {len(checked):,} device(s) checked"
-            + (f", last on {when:%Y-%m-%d}" if when else "")
+            + (f", last on {days[-1]}" if days else "")
+            + (f" · {older:,} older, back to {days[0]}" if older else "")
         )
         lines.append(
             f"    linked {status['linked']:,} · needs review only {status['needs_review_only']:,}"

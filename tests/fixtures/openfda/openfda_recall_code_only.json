@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "last_updated": "2026-12-28",
+    "results": {
+      "skip": 0,
+      "limit": 4,
+      "total": 4
+    }
+  },
+  "results": [
+    {
+      "cfres_id": "178820",
+      "city": "New York",
+      "event_date_created": "2020-01-17",
+      "event_date_initiated": "2019-12-31",
+      "event_date_terminated": "2020-05-07",
+      "firm_fei_number": "3010119782",
+      "k_numbers": [
+        "K161959"
+      ],
+      "openfda": {
+        "device_class": "2",
+        "device_name": "System, Image Processing, Radiological",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.2050"
+      },
+      "postal_code": "10018-4502",
+      "product_code": "LLZ",
+      "product_description": "Koios DS Breast . The device is a software application which assists skilled physicians in analyzing breast ultrasound images.",
+      "product_quantity": "10",
+      "product_res_number": "Z-0820-2020",
+      "reason_for_recall": "Affected software product versions were found during internal audit to have been marketed for sale without sufficient documentation pertaining to certain required quality procedures.",
+      "recall_status": "Terminated",
+      "recalling_firm": "Koios Medical, Inc.",
+      "res_event_number": "84615",
+      "root_cause_description": "Other",
+      "state": "NY"
+    },
+    {
+      "cfres_id": "216682",
+      "city": "Herlev",
+      "country": "Denmark",
+      "event_date_initiated": "2025-10-09",
+      "event_date_posted": "2025-11-06",
+      "firm_fei_number": "3003705156",
+      "k_numbers": [
+        "K223830"
+      ],
+      "openfda": {
+        "device_class": "2",
+        "device_name": "System, Imaging, Pulsed Doppler, Ultrasonic",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.1550"
+      },
+      "product_code": "IYN",
+      "product_description": "bk3000 Ultrasound System w/battery; Model No. 2300-66; System, Imaging, Pulsed Doppler, Ultrasonic",
+      "product_quantity": "496 units",
+      "product_res_number": "Z-0438-2026",
+      "reason_for_recall": "GE HealthCare has become aware that the Instructions for Use within the user guide and service manual do not adequately state the required battery replacement intervals, end-of-life handling procedures, or general battery safety precautions.",
+      "recall_status": "Open, Classified",
+      "recalling_firm": "B-K Medical A/S",
+      "res_event_number": "97830",
+      "root_cause_description": "Device Design"
+    },
+    {
+      "cfres_id": "216302",
+      "city": "Houston",
+      "event_date_initiated": "2025-09-12",
+      "event_date_posted": "2025-10-21",
+      "firm_fei_number": "3014809646",
+      "k_numbers": [
+        "K203448",
+        "K243617",
+        "K231482"
+      ],
+      "openfda": {
+        "device_class": "2",
+        "device_name": "System, X-Ray, Tomography, Computed",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.1750"
+      },
+      "postal_code": "77054-2515",
+      "product_code": "JAK",
+      "product_description": "Shanghai United Imaging Healthcare Co., Ltd. \nComputed Tomography X-ray System, \nModel:uCT ATLAS\nMD, Rx Only",
+      "product_quantity": "2 units",
+      "product_res_number": "Z-0221-2026",
+      "reason_for_recall": "Third-party outer covers can become trapped between patient table and gantry, causing mechanical interference during table movement.",
+      "recall_status": "Open, Classified",
+      "recalling_firm": "UIH Technologies LLC",
+      "res_event_number": "97668",
+      "root_cause_description": "Other",
+      "state": "TX"
+    },
+    {
+      "cfres_id": "217697",
+      "city": "Hialeah",
+      "event_date_initiated": "2025-12-23",
+      "event_date_posted": "2026-02-03",
+      "firm_fei_number": "3016567400",
+      "k_numbers": [
+        "K170250"
+      ],
+      "openfda": {
+        "device_class": "2",
+        "device_name": "System, Image Processing, Radiological",
+        "medical_specialty_description": "Radiology",
+        "regulation_number": "892.2050"
+      },
+      "postal_code": "33016-1815",
+      "product_code": "LLZ",
+      "product_description": "Focalyx Fusion",
+      "product_quantity": "18",
+      "product_res_number": "Z-1243-2026",
+      "reason_for_recall": "Software device that is an accessory for image-guided interventional and diagnostic procedures involving prostate has accessories that may not function properly with Windows 10, which may cause patient harm during biopsy or cause treatment/therapy delays, so firm is recommending stop use until device is verified/validated with Windows 11.",
+      "recall_status": "Open, Classified",
+      "recalling_firm": "Focalyx Technologies, LLC.",
+      "res_event_number": "98137",
+      "root_cause_description": "Software change control",
+      "state": "FL"
+    }
+  ]
+}

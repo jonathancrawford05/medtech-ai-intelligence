@@ -29,6 +29,8 @@
 #               added; long tail of single-company AI applicants consolidated.
 #               Rationale, confidence and left-separate cases:
 #               findings/0013-company-alias-sweep.md.
+#   2026-12-31  UIH, BK Medical, BD and Koios/ClearView, each checked against a
+#               primary source: findings/0034-product-code-alone-is-not-enough.md.
 
 version: 1
 
@@ -123,6 +125,7 @@ companies:
       - United Imaging Healthcare
       - Shanghai United Imaging Intelligence
       - Wuhan United Imaging Healthcare
+      - UIH Technologies  # its US production subsidiary, 100% held
 
   - resolved_name: Coreline Soft
     aliases:
@@ -178,6 +181,26 @@ companies:
   - resolved_name: Hologic
     aliases:
       - Hologic
+
+  # Owned by GE HealthCare, but it files, registers and recalls under its own name.
+  - resolved_name: BK Medical
+    parent: GE HealthCare
+    aliases:
+      - BK Medical
+      - B-K Medical
+
+  - resolved_name: Becton Dickinson
+    aliases:
+      - Becton Dickinson
+      - Becton, Dickinson and Company
+      - Becton, Dickinson & Co. (Sparks)
+      - BD Diagnostics
+
+  # Renamed: K190442's Summary says "Koios Medical (fka ClearView Diagnostics, Inc.)".
+  - resolved_name: Koios Medical
+    aliases:
+      - Koios Medical
+      - ClearView Diagnostics
 
   # --- 2026-09-20 tail sweep: single-company AI/imaging applicants. Each entry
   # consolidates spelling/case/suffix variants of ONE company (not a merge of
