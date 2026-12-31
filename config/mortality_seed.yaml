@@ -3,7 +3,7 @@ version: 1
 #
 # Scope: the 154 devices then in specialty_category = 'cardiovascular' (see the Cowork
 # handoff docs/handoffs/cowork-spike-and-curation.md), plus devices added since from any
-# specialty (findings 0027 and 0030). Every entry is a judgement about
+# specialty (findings 0027, 0030 and 0031). Every entry is a judgement about
 # whether the device's INTENDED USE concerns predicting, stratifying or detecting risk of
 # death or a major adverse cardiac event (MACE), or measures coronary plaque or calcium —
 # not merely whether the device touches the cardiovascular system.
@@ -23,8 +23,8 @@ version: 1
 # intended_use_text is a verbatim excerpt of the Indications-for-Use statement, extracted
 # from the 510(k) summary PDF text layer (pdf.js), whitespace-normalised and truncated to
 # the leading sentence(s); intended_use_source is the authoritative PDF. The finding 0027,
-# 0029 and 0030 entries quote whole sentences from silver_intended_use (ADR 0021), the relevant ones
-# where the statement covers several functions. See
+# 0029, 0030 and 0031 entries quote whole sentences from silver_intended_use (ADR 0021), the
+# relevant ones where the statement covers several functions. See
 # findings/0011-pdf-spike.md for extraction fidelity notes (the text layer occasionally
 # splits glyphs).
 #
@@ -2005,7 +2005,10 @@ reviewed:
     intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233209.pdf
     notes: >-
       uOmnispace.CT: a general CT workstation with thirteen applications. It analyses plaque and
-      calculates a calcium score, but the statement never says either is coronary. Close call.
+      calculates a calcium score, but the statement never says either is coronary. Close call:
+      by the Summary (p21, Note 4) the score is coronary, since the device compares it with a
+      published distribution of coronary artery calcium (MESA). ADR 0024 needs the claim in
+      the intended use, so it stays out.
   - submission_number: K250288
     mortality_confirmed: false
     review_method: llm_assisted
@@ -2017,3 +2020,276 @@ reviewed:
     notes: >-
       TeraRecon Cardiovascular.Calcification.CT: marks calcified coronary plaque for another
       system to score. The Summary (p7) says it "does not output Agatston scores". Close call.
+  # Added 2026-12-30: the 19 calcium devices of finding 0027 (finding 0031).
+  # Bunkerhill coronary calcium tools.
+  - submission_number: K230223
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      iCAC is a software device intended for use in estimating presence and quantity of
+      coronary artery calcium for patients aged 30 years and above during routine care. The
+      device automatically analyzes non-gated, non-contrast chest computed tomography (CT)
+      images collected during routine care and outputs a visual representation of estimated
+      coronary artery calcium segmentation (intended for informational purposes only) and both
+      exact and four-category quantitative estimates of the patient's coronary artery calcium
+      burden in Agatston units.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230223.pdf
+    notes: >-
+      iCAC: an exact and a four-category estimate of coronary calcium, on non-gated,
+      non-contrast chest CT.
+  - submission_number: K240369
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      CAC (gated) is a software device intended for use in estimating presence and quantity of
+      coronary artery calcium for patients aged 30 years and above. The device automatically
+      analyzes non- contrast electrocardiogram (ECG) gated cardiac computed tomography (CT)
+      images collected and outputs the segmentation (intended for informational purposes only)
+      and quantification of detected calcium.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240369.pdf
+    notes: >-
+      CAC (gated): quantity of coronary calcium, on gated cardiac CT.
+  - submission_number: K260166
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      Bunkerhill Contrast CAC is a software device intended for use in detecting presence and
+      estimating quantity of coronary artery calcification for adult patients aged 30 years
+      and above. The device automatically analyzes non-gated, contrast- enhanced chest
+      computed tomography (CT) images collected during clinical care and outputs the region of
+      interest (intended for informational purposes only) and quantification of detected
+      calcium.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260166.pdf
+    notes: >-
+      Bunkerhill Contrast CAC: quantity of coronary calcium, on contrast-enhanced chest CT.
+  # syngo.CT CaScoring.
+  - submission_number: K192763
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      The software is designed to support the physician in evaluating and documenting
+      calcified coronary lesions, using standard or low -dose spiral or sequential CT scanning
+      data sets. After loading noncontrasted cardiac CT images, syngo.CT CaScoring can be used
+      to interactively mark calcified coronary lesions and to allocate each lesion to one of
+      several coronary arteries, that is, the right coronary artery (RCA), the left main
+      coronary artery (LM), the left anterior descending artery (LAD), and the left circumflex
+      artery (CX). syngo.CT CaScoring calculates the Agatston equivalent score, the mass score
+      and the volume score of each coronary artery as well as the corresponding total scores
+      across all coronary arteries.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192763.pdf
+    notes: >-
+      syngo.CT CaScoring: Agatston, mass and volume scores for each coronary artery.
+  - submission_number: K201034
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      The software is designed to support the physician in evaluating and documenting
+      calcified coronary lesions, using standard or low-dose spiral or sequential CT scanning
+      data sets. After loading noncontrasted cardiac CT images, syngo.CT CaScoring can be used
+      to mark calcified coronary lesions and to allocate each lesion to one of several
+      coronary arteries, that is, the right coronary artery (RCA), the left main coronary
+      artery (LM), the left anterior descending artery (LAD), and the left circumflex artery
+      (CX). syngo.CT CaScoring calculates the Agatston equivalent score, the mass score and
+      the volume score of each coronary artery as well as the corresponding total scores
+      across all coronary arteries.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201034.pdf
+    notes: >-
+      syngo.CT CaScoring, next version, same claim as K192763.
+  - submission_number: K221219
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      The software is designed to support the physician in evaluating and documenting
+      calcified coronary lesions, using standard or low-dose spiral or sequential CT scanning
+      data sets. After loading noncontrasted cardiac CT images, syngo.CT CaScoring can be used
+      to mark calcified coronary lesions and to allocate each lesion to one of several
+      coronary arteries, that is, the right coronary artery (RCA), the left main coronary
+      artery (LM), the left anterior descending artery (LAD), and the left circumflex artery
+      (CX). syngo.CT CaScoring calculates the Agatston equivalent score, the mass score and
+      the volume score of each coronary artery as well as the corresponding total scores
+      across all coronary arteries.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221219.pdf
+    notes: >-
+      syngo.CT CaScoring, next version, same claim as K192763.
+  # AI-Rad Companion (Cardiovascular).
+  - submission_number: K183268
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      It provides the following functionality: • Segmentation and volume measurement of the
+      heart • Quantification of the total calcium volume in the coronary arteries
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183268.pdf
+    notes: >-
+      AI-Rad Companion (Cardiovascular): total coronary calcium volume is one function of a
+      chest CT tool.
+  - submission_number: K222360
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      It provides the following functionality: - Segmentation and volume measurement of the
+      heart - Quantification of the total calcium volume in the coronary arteries
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222360.pdf
+    notes: >-
+      AI-Rad Companion (Cardiovascular), next version, same claim as K183268.
+  # AVIEW. AVIEW CAC (K233211, K243696) is a separate product.
+  - submission_number: K200714
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      It also provides CAC analysis by segmentation of four main artery (right coronary
+      artery, left main coronary, left anterior descending and left circumflex artery then
+      extracts calcium on coronary artery to provide Agatston score, volume score and mass
+      score by whole and each segmented artery type. Based on the score, provides CAC risk
+      based on age and gender.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200714.pdf
+    notes: >-
+      AVIEW: a lung CT suite that also scores coronary calcium (Agatston, volume, mass). Close
+      call for the type: it "provides CAC risk based on age and gender", but that is risk of
+      calcium, not of a named event (ADR 0027).
+  - submission_number: K214036
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      It also provides the Agatston score, volume score, and mass score by the whole and each
+      artery by segmenting four main arteries (right coronary artery, left main coronary, left
+      anterior descending, and left circumflex artery). Based on the calcium score provides
+      CAC risk based on age and gender
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K214036.pdf
+    notes: >-
+      AVIEW: a lung CT suite that also scores coronary calcium (Agatston, volume, mass). Close
+      call for the type: it "provides CAC risk based on age and gender", but that is risk of
+      calcium, not of a named event (ADR 0027).
+  - submission_number: K243689
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      It also provides the Agatston score, volume score, and mass score by the whole and each
+      artery by segmenting four main arteries (right coronary artery, left main coronary, left
+      anterior descending, and left circumflex artery). Based on the calcium score provides
+      CAC risk based on age and gender
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243689.pdf
+    notes: >-
+      AVIEW: a lung CT suite that also scores coronary calcium (Agatston, volume, mass). Close
+      call for the type: it "provides CAC risk based on age and gender", but that is risk of
+      calcium, not of a named event (ADR 0027).
+  # Other coronary calcium tools.
+  - submission_number: K242188
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      ClearRead CT CAC is image processing software designed to aid physicians in assessing
+      coronary artery calcification on non-gated, non-contrast, standard, or low-dose chest CT
+      scans of adult patients 30 years of age or older. The primary output of ClearRead CT CAC
+      is the Agatston score. ClearRead CT CAC locates calcified coronary lesions and assigns
+      them to one of several coronary arteries: the right coronary artery (RCA), the left main
+      artery (LM), the left anterior descending artery (LAD), and the left circumflex artery
+      (LCX). The software calculates the Agatston score as the sum for each artery while also
+      providing the total across all coronary arteries. The total Agatston score is calibrated
+      to 3.0mm slice thickness and is used to derive a CAC category and the arterial age.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242188.pdf
+    notes: >-
+      ClearRead CT CAC: Agatston score for each coronary artery and in total. Close call for
+      the type: it also derives an arterial age, which is not the likelihood of an event.
+  - submission_number: K252029
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      The device does not provide diagnostic interpretation or risk prediction. It is solely
+      intended to aid physicians and other healthcare providers in determining whether
+      additional diagnostic tests are appropriate for implementing preventive healthcare
+      plans. AI-CVD® has a modular structure where each module is intended to report
+      quantitative imaging measurements for each specific component of the CT scan. AI-CVD®
+      quantitative imaging measurement modules include coronary artery calcium (CAC) score,
+      aortic wall calcium score, aortic valve calcium score, mitral valve calcium score,
+      cardiac chambers volumetry, epicardial fat volumetry, aorta and pulmonary artery sizing,
+      lung density, liver density, bone mineral density, and muscle & fat composition.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252029.pdf
+    notes: >-
+      AI-CVD: a coronary artery calcium score is one of eleven modules. The statement itself
+      rules out risk prediction, so risk_marker.
+  - submission_number: K252217
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      CT VScore+ is a software application intended for non-invasive evaluation of calcified
+      lesions of the coronary arteries based on ECG-gated, non-contrast cardiac CT images for
+      patients aged 30 years or older. The device automatically generates calcium scores for
+      the coronary arteries (combined LM+LAD, RCA, LCX) and highlights the segmented calcium
+      on the original CT image. The device also offers the option for the user to display the
+      calcium scores in the context of reference data from the MESA and Hoff-Kondos databases.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252217.pdf
+    notes: >-
+      CT VScore+: calcium scores for the coronary arteries. Shown beside MESA and Hoff-Kondos
+      reference data, which place a score among peers and predict no event.
+  - submission_number: K260879
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      • Assessment of Cardiac Coronary Calcium with CT Imaging o Quantify the presence of
+      calcium in the coronary vessels for review and interpretation by the Clinician .
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260879.pdf
+    notes: >-
+      4DM: coronary calcium is one function of a nuclear cardiology suite. Close call:
+      "Quantify the presence of calcium" is read as a measure (ADR 0027).
+  # Negatives: each offers calcium scoring, but no statement says the calcium is coronary
+  # (ADR 0027 rule 2).
+  - submission_number: K213998
+    mortality_confirmed: false
+    review_method: llm_assisted
+    intended_use_text: >-
+      It enables a set of tools to assist physicians in qualitative assessment of cardiac
+      images and quantitative measurements of the heart and adjacent vessels; perform calcium
+      scoring; and to confirm the presence or absence of physician-identified lesion in blood
+      vessels.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213998.pdf
+    notes: >-
+      cvi42 Auto: "perform calcium scoring", with no artery named. Close call: the Summary
+      (p5) says it finds calcified plaque in the major coronary arteries. The later cvi42
+      (K242781) says "calcified plaques in the coronary arteries" in its statement and is a
+      risk_marker.
+  - submission_number: K223311
+    mortality_confirmed: false
+    review_method: llm_assisted
+    intended_use_text: >-
+      The Philips CT 3500 is indicated for head, whole body, cardiac (Cardiac Calcium Scoring)
+      and vascular X-ray Computed Tomography applications in patients of all ages.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223311.pdf
+    notes: >-
+      Philips CT 3500: a CT scanner; "Cardiac Calcium Scoring" is one use. The Summary (p22)
+      ties the score to the coronary arteries and other locations; the statement does not.
+  - submission_number: K250330
+    mortality_confirmed: false
+    review_method: llm_assisted
+    intended_use_text: >-
+      - Support of clinical diagnosis by quantifying dimensions in coronary arteries - Support
+      of clinical diagnosis by quantifying calcifications (calcium scoring)
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250330.pdf
+    notes: >-
+      3mensio Workstation: calcium scoring for planning heart and vessel procedures. Close
+      call: the coronary arteries are named for dimensions, not calcium. The Summary (p6) says
+      it scores the coronary arteries and other structures.
+  - submission_number: K254189
+    mortality_confirmed: false
+    review_method: llm_assisted
+    intended_use_text: >-
+      - Cardiac analysis for MR heart images, including delayed enhancement image viewing,
+      functional characteristics viewing, and calcium scoring.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K254189.pdf
+    notes: >-
+      Synapse 3D Base Tools: a general viewer that lists calcium scoring among its heart
+      tools. Close call: the Summary (p12) says it scores coronary plaque by Agatston.

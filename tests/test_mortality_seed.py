@@ -171,8 +171,8 @@ class TestCommittedSeed:
         records = mortality_seed.load(Settings())
 
         # It loads at all: the loader raises on malformed data (ADR 0014 Decision 5).
-        assert len(records) == 159
-        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 35
+        assert len(records) == 178
+        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 50
 
         # ADR 0007: every judgement carries auditable provenance.
         for r in records:
@@ -185,7 +185,7 @@ class TestCommittedSeed:
         assert len(subs) == len(set(subs))
 
     def test_every_confirmed_device_has_its_relevance_type(self):
-        """Findings 0027, 0029 and 0030 give the reason for each. Change one deliberately."""
+        """Findings 0027, 0029, 0030 and 0031 give the reason for each. Change one deliberately."""
         types = {
             r.submission_number: r.mortality_relevance_type
             for r in mortality_seed.load(Settings())
@@ -227,6 +227,21 @@ class TestCommittedSeed:
             "K242240": "risk_marker",  # CaRi-Plaque
             "K251656": "risk_marker",  # Careverse CoronaryDoc
             "K260497": "risk_marker",  # DEEPVESSEL Plaque
+            "K183268": "risk_marker",  # AI-Rad Companion (Cardiovascular)
+            "K222360": "risk_marker",  # AI-Rad Companion (Cardiovascular)
+            "K192763": "risk_marker",  # syngo.CT CaScoring
+            "K201034": "risk_marker",  # syngo.CT CaScoring
+            "K221219": "risk_marker",  # syngo.CT CaScoring
+            "K200714": "risk_marker",  # AVIEW
+            "K214036": "risk_marker",  # AVIEW
+            "K243689": "risk_marker",  # AVIEW
+            "K230223": "risk_marker",  # iCAC Device
+            "K240369": "risk_marker",  # CAC (gated) Algorithm
+            "K260166": "risk_marker",  # Bunkerhill Contrast CAC
+            "K242188": "risk_marker",  # ClearRead CT CAC
+            "K252029": "risk_marker",  # AI-CVD
+            "K252217": "risk_marker",  # CT VScore+
+            "K260879": "risk_marker",  # 4DM
         }
 
     def test_plaque_tools_that_measure_no_coronary_plaque_are_negatives(self):
@@ -235,6 +250,14 @@ class TestCommittedSeed:
         judged = {r.submission_number: r for r in mortality_seed.load(Settings())}
         assert judged["K250288"].mortality_confirmed_flag is False
         assert judged["K233209"].mortality_confirmed_flag is False
+
+    @pytest.mark.parametrize("submission", ["K213998", "K223311", "K250330", "K254189"])
+    def test_calcium_scoring_that_never_says_coronary_is_a_negative(self, submission):
+        """ADR 0027 rule 2 (finding 0031), and stage 1 agrees: no lead either."""
+        judged = {r.submission_number: r for r in mortality_seed.load(Settings())}
+        assert "calcium scoring" in judged[submission].intended_use_text.lower()
+        assert judged[submission].mortality_confirmed_flag is False
+        assert judged[submission].mortality_keyword_flag is False
 
 
 class TestStage1KeywordCoverage:
@@ -294,6 +317,50 @@ class TestStage1KeywordCoverage:
     )
     def test_hemorrhage_in_a_risk_frame_still_flags(self, text):
         assert mortality_seed.keyword_flag(text) is True
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            # Verbatim, from silver_intended_use (finding 0031).
+            "estimating presence and quantity of coronary artery calcium",  # K230223
+            "estimating quantity of coronary artery calcification",  # K260166
+            "Assessment of Cardiac Coronary Calcium with CT Imaging",  # K260879
+            "evaluating and documenting calcified coronary lesions",  # K221219
+            "evaluation of calcified lesions of the coronary arteries",  # K252217
+            "Quantification of the total calcium volume in the coronary arteries",  # K183268
+            "then extracts calcium on coronary artery",  # K200714
+            "quantifying calcifications (calcium scoring) in the coronary arteries",  # K191585
+            "Based on the calcium score provides CAC risk based on age and gender",  # K214036
+            "coronary\nartery\ncalcium",  # stored statements keep the PDF's line breaks
+        ],
+    )
+    def test_flags_coronary_calcium(self, text):
+        assert mortality_seed.keyword_flag(text) is True
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            # Verbatim, from silver_intended_use (finding 0031).
+            "masses, architectural distortions and asymmetries) and calcifications",  # breast
+            "presence or absence of breast arterial calcifications",  # K254131
+            "estimating quantity of aortic valve calcification",  # K243229
+            "estimating quantity of mitral annulus calcification",  # K250662
+            "Aortic calcification or Dilated aorta",  # K213353
+            "CT images with only calcified nodules",  # K202300
+            "access of calcified canals",  # K232148, dental
+            "functional characteristics viewing, and calcium scoring",  # K254189
+            # Synthetic: calcium elsewhere, beside a mention of the coronaries.
+            "aortic valve calcification and coronary arteries",
+            "measures the coronary arteries and valve calcification",
+        ],
+    )
+    def test_does_not_flag_calcium_outside_the_coronaries(self, text):
+        assert mortality_seed.keyword_flag(text) is False
+
+    def test_hits_are_reported_on_one_line(self):
+        assert mortality_seed.keyword_hits("calcified\n  coronary lesions") == [
+            "calcified coronary"
+        ]
 
     def test_the_original_terms_still_match(self):
         assert mortality_seed.keyword_flag("aggregate statistical mortality risk") is True

@@ -82,9 +82,10 @@ be more than markers.
 ## Still open
 
 - ~~Rebuild the live mart~~ — done 2026-12-30.
-- Decide whether stage 1 should learn calcium terms. That changes which leads are tagged
+- ~~Decide whether stage 1 should learn calcium terms~~ (done, and the 19 curated:
+  [finding 0031](0031-stage-1-coronary-calcium.md)). That changes which leads are tagged
   `mortality_language`, so it needs its own measurement (as finding 0014 did).
-- `registry inspect` does not show the counts by type yet.
+- ~~`registry inspect` does not show the counts by type yet~~ (done, finding 0031).
 - **A wrong shipped figure, found on the way** (fixed by [finding 0028](0028-difference-filed-as-sensitivity.md)): the mart gives `K250902` a
   sensitivity of 0.151. Its quote reads "plaque localization sensitivity superiority compared
   to Heartflow Analysis (predicate) … was 0.151", which is a difference from the predicate and

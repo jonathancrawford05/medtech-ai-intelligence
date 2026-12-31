@@ -147,6 +147,13 @@ class TestCandidates:
             cc.candidates(devices, statements, reviewed=reviewed, categories=CARDIOMETABOLIC) == []
         )
 
+    def test_cac_alone_puts_a_radiology_device_in_scope(self):
+        """AVIEW LCS (K201710) says "CAC score" and never "coronary" or "heart"."""
+        statements = {"K1": {**_statement("K232699"), "intended_use_text": "CAC score analysis"}}
+        devices = [device("K1", "s", category="radiology")]
+        (found,) = cc.candidates(devices, statements, reviewed=set(), categories=CARDIOMETABOLIC)
+        assert (found.scope, found.keyword_hits) == ("statement", ["cac"])
+
     def test_the_csv_holds_every_column(self, tmp_path):
         found = self._build(_rows(("K2", "Predicts death and mortality.")))
         out = tmp_path / "batch.csv"
@@ -173,13 +180,13 @@ class TestKeywordAgreement:
     def test_the_committed_seed_reproduces_finding_0014_on_curated_text(self):
         """The baseline the 4C measure is read against: no confirmed device missed, 1
         negative (K192732) flagged. Finding 0014 measured 133 curated devices (11
-        confirmed); findings 0027, 0029 and 0030 added 24 confirmed ones and two
-        negatives whose "plaque" stage 1 flags (K233209, K250288)."""
+        confirmed); findings 0027, 0029, 0030 and 0031 added 39 confirmed ones and
+        six negatives, two with a "plaque" stage 1 flags (K233209, K250288)."""
         out = cc.keyword_agreement(mortality_seed.load(Settings()), {})
-        assert (out.curated, out.confirmed, out.negatives) == (159, 35, 124)
+        assert (out.curated, out.confirmed, out.negatives) == (178, 50, 128)
         assert out.disagrees_on_curated == []
         assert out.negatives_flagged_on_curated == ["K192732", "K233209", "K250288"]
-        assert len(out.confirmed_without_statement) == 35
+        assert len(out.confirmed_without_statement) == 50
         assert out.with_statement == 0
 
     def test_four_real_negatives_stay_unflagged_on_their_own_statement(self):
