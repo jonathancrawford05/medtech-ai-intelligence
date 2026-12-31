@@ -441,7 +441,7 @@ class TestBuild:
         (s,) = [s for s in built.summaries if s.submission_number == "K213857"]
         assert (s.events, s.events_checked_at) == (36, later)
 
-    @pytest.mark.parametrize("written", ["K213857, K250902", "K213857 (HEARTFLOW)"])
+    @pytest.mark.parametrize("written", ["K250902, K213857", "510(K) K213857"])
     def test_a_report_whose_number_cannot_be_read_goes_to_review(self, openfda_dir, written):
         # The search matched it, so it is neither dropped nor allowed to stop the build.
         body = _body(openfda_dir, "openfda_event_K213857.json")
