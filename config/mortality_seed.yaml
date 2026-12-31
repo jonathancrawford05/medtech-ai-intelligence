@@ -3,7 +3,7 @@ version: 1
 #
 # Scope: the 154 devices then in specialty_category = 'cardiovascular' (see the Cowork
 # handoff docs/handoffs/cowork-spike-and-curation.md), plus devices added since from any
-# specialty (findings 0027, 0030 and 0031). Every entry is a judgement about
+# specialty (findings 0027 and 0030 to 0032). Every entry is a judgement about
 # whether the device's INTENDED USE concerns predicting, stratifying or detecting risk of
 # death or a major adverse cardiac event (MACE), or measures coronary plaque or calcium —
 # not merely whether the device touches the cardiovascular system.
@@ -22,9 +22,9 @@ version: 1
 #
 # intended_use_text is a verbatim excerpt of the Indications-for-Use statement, extracted
 # from the 510(k) summary PDF text layer (pdf.js), whitespace-normalised and truncated to
-# the leading sentence(s); intended_use_source is the authoritative PDF. The finding 0027,
-# 0029, 0030 and 0031 entries quote whole sentences from silver_intended_use (ADR 0021), the
-# relevant ones where the statement covers several functions. See
+# the leading sentence(s); intended_use_source is the authoritative PDF. The finding 0027
+# and 0029 to 0032 entries quote whole sentences from silver_intended_use (ADR 0021; K230112
+# from its PDF), the relevant ones where the statement covers several functions. See
 # findings/0011-pdf-spike.md for extraction fidelity notes (the text layer occasionally
 # splits glyphs).
 #
@@ -2293,3 +2293,44 @@ reviewed:
     notes: >-
       Synapse 3D Base Tools: a general viewer that lists calcium scoring among its heart
       tools. Close call: the Summary (p12) says it scores coronary plaque by Agatston.
+  # Added 2026-12-31: two calcium leads stage 1 found (finding 0032).
+  - submission_number: K201710
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      AVIEW LCS is intended for the review and analysis and reporting of thoracic CT images
+      for the purpose of characterizing nodules in the lung in a single study, or over the
+      time course of several thoracic studies. Characterizations include nodule type, location
+      of the nodule and measurements such as size (major axis, minor axis), estimated
+      effective diameter from the volume of the nodule, the volume of the nodule, Mean HU (the
+      average value of the CT pixel inside the nodule in HU), Minimum HU, Max HU, mass (mass
+      calculated from the CT pixel value), and volumetric measures (Solid Major; length of the
+      longest diameter measured in 3D for a solid portion of the nodule. Solid 2nd Major: The
+      length of the longest diameter of the solid part, measured in sections perpendicular to
+      the Major axis of the solid portion of the nodule), VDT (Volume doubling time),
+      Lung-RADS (classification proposed to aid with findings) and CAC score and LAA analysis.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201710.pdf
+    notes: >-
+      AVIEW LCS: a lung-nodule tool whose characterizations include a CAC (coronary artery
+      calcium) score. Close call: the acronym is not spelled out, and the Summary (p6, p12)
+      says the device displays a score that AVIEW (K200714) analyzed. The statement gives the
+      score as one of this device's own characterizations, and ADR 0027 judges by the
+      statement.
+  - submission_number: K230112
+    mortality_confirmed: true
+    relevance_type: risk_marker
+    review_method: llm_assisted
+    intended_use_text: >-
+      Imbio CAC Software is intended for use as a non-invasive post-processing software to
+      evaluate calcified plaques in the coronary arteries, which present a risk for coronary
+      artery disease. Imbio CAC Software uses machine learning to analyze non-contrast
+      thoracic CT images and outputs a summary report containing Agatston score, arterial age,
+      and calcified lesion mass and volume metrics of the calcification burden for the whole
+      heart and individual coronary artery level.
+    intended_use_source: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230112.pdf
+    notes: >-
+      Imbio CAC Software: Agatston score, calcified lesion mass and volume for each coronary
+      artery. The excerpt was read from page 3 of the PDF (Form 3881), not from
+      silver_intended_use, whose stored statement is broken: it holds a comparison-table
+      fragment from pages 5-6. The arterial age restates the score, so risk_marker.

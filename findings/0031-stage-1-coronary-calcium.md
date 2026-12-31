@@ -4,7 +4,8 @@
 full from `silver_intended_use` and judged against
 [ADR 0024](../docs/adr/0024-mortality-relevance-type.md) and
 [ADR 0027](../docs/adr/0027-reading-the-plaque-and-calcium-exception.md). Every judgement is
-`llm_assisted`; none has had a human review. **The live mart has not been rebuilt.**
+`llm_assisted`; none has had a human review. **The live mart was
+rebuilt 2026-12-31: 50 rows.**
 
 **Result: 15 confirmed, all `risk_marker`, and 4 negatives.** The seed holds **178 judgements: 50
 confirmed, 128 negatives**.
@@ -111,6 +112,7 @@ The other seven devices are single submissions here.
 
 ## Still open
 
-- Rebuild the live mart after merge: `uv run registry build-mart` (50 rows).
-- Read `K201710` and `K230112`, and dismiss `K191585`.
+- ~~Rebuild the live mart~~ — done 2026-12-31: 50 rows (39 / 10 / 1).
+- ~~Read `K201710` and `K230112`~~ — done in
+  [finding 0032](0032-calcium-wordings-and-two-cac-leads.md). Still to do: dismiss `K191585`.
 - `K230112`'s stored statement is wrong. The reader took a comparison table, not page 3.

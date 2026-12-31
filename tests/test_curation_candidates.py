@@ -180,13 +180,13 @@ class TestKeywordAgreement:
     def test_the_committed_seed_reproduces_finding_0014_on_curated_text(self):
         """The baseline the 4C measure is read against: no confirmed device missed, 1
         negative (K192732) flagged. Finding 0014 measured 133 curated devices (11
-        confirmed); findings 0027, 0029, 0030 and 0031 added 39 confirmed ones and
+        confirmed); findings 0027, 0029, 0030, 0031 and 0032 added 41 confirmed ones and
         six negatives, two with a "plaque" stage 1 flags (K233209, K250288)."""
         out = cc.keyword_agreement(mortality_seed.load(Settings()), {})
-        assert (out.curated, out.confirmed, out.negatives) == (178, 50, 128)
+        assert (out.curated, out.confirmed, out.negatives) == (180, 52, 128)
         assert out.disagrees_on_curated == []
         assert out.negatives_flagged_on_curated == ["K192732", "K233209", "K250288"]
-        assert len(out.confirmed_without_statement) == 50
+        assert len(out.confirmed_without_statement) == 52
         assert out.with_statement == 0
 
     def test_four_real_negatives_stay_unflagged_on_their_own_statement(self):

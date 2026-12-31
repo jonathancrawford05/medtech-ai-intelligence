@@ -171,8 +171,8 @@ class TestCommittedSeed:
         records = mortality_seed.load(Settings())
 
         # It loads at all: the loader raises on malformed data (ADR 0014 Decision 5).
-        assert len(records) == 178
-        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 50
+        assert len(records) == 180
+        assert sum(1 for r in records if r.mortality_confirmed_flag is True) == 52
 
         # ADR 0007: every judgement carries auditable provenance.
         for r in records:
@@ -185,7 +185,7 @@ class TestCommittedSeed:
         assert len(subs) == len(set(subs))
 
     def test_every_confirmed_device_has_its_relevance_type(self):
-        """Findings 0027, 0029, 0030 and 0031 give the reason for each. Change one deliberately."""
+        """Findings 0027, 0029, 0030, 0031 and 0032 give the reason for each. Change one deliberately."""
         types = {
             r.submission_number: r.mortality_relevance_type
             for r in mortality_seed.load(Settings())
@@ -242,6 +242,8 @@ class TestCommittedSeed:
             "K252029": "risk_marker",  # AI-CVD
             "K252217": "risk_marker",  # CT VScore+
             "K260879": "risk_marker",  # 4DM
+            "K201710": "risk_marker",  # AVIEW LCS
+            "K230112": "risk_marker",  # Imbio CAC Software
         }
 
     def test_plaque_tools_that_measure_no_coronary_plaque_are_negatives(self):
@@ -332,6 +334,12 @@ class TestStage1KeywordCoverage:
             "quantifying calcifications (calcium scoring) in the coronary arteries",  # K191585
             "Based on the calcium score provides CAC risk based on age and gender",  # K214036
             "coronary\nartery\ncalcium",  # stored statements keep the PDF's line breaks
+            # Not in any stored statement yet: natural wordings from the PR #33 review.
+            "calcification in the left main coronary artery",
+            "calcification of the left and right coronary arteries",
+            "coronary artery and aortic calcification",
+            "coronary and aortic calcification",
+            "coronary vessel calcification",
         ],
     )
     def test_flags_coronary_calcium(self, text):
@@ -352,6 +360,8 @@ class TestStage1KeywordCoverage:
             # Synthetic: calcium elsewhere, beside a mention of the coronaries.
             "aortic valve calcification and coronary arteries",
             "measures the coronary arteries and valve calcification",
+            "calcification in the left ventricle and coronary arteries",
+            "assesses the coronary vessels and aortic calcification",
         ],
     )
     def test_does_not_flag_calcium_outside_the_coronaries(self, text):

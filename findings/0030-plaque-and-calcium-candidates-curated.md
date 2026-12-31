@@ -4,7 +4,8 @@
 statement in `silver_intended_use` was read in full and judged against
 [ADR 0024](../docs/adr/0024-mortality-relevance-type.md). The four readings that needed deciding are
 [ADR 0027](../docs/adr/0027-reading-the-plaque-and-calcium-exception.md). Every judgement is
-`llm_assisted`; none has had a human review. **The live mart has not been rebuilt.**
+`llm_assisted`; none has had a human review. **The live mart was rebuilt
+2026-12-31, after PR #33.**
 
 **Result: 20 confirmed, all `risk_marker`, and 2 negatives.** None gives the likelihood of an
 event, so none is `event_prediction`.
@@ -89,7 +90,7 @@ The seed holds **159 judgements: 35 confirmed, 124 negatives**.
 
 ## Still open
 
-- Rebuild the live mart after merge: `uv run registry build-mart` (15 rows become 35).
+- ~~Rebuild the live mart~~ — done 2026-12-31, together with finding 0031's devices: 50 rows.
 - ~~The calcium devices stage 1 misses (finding 0027), and the stage-1 keywords~~ — done in
   [finding 0031](0031-stage-1-coronary-calcium.md).
 - ~~`registry inspect` does not count the mart by type~~ — done in finding 0031.
