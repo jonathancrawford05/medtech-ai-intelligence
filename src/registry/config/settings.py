@@ -164,6 +164,11 @@ class Settings(BaseSettings):
         return self.config_dir / "safety_link_decisions.yaml"
 
     @property
+    def outcome_evidence_path(self) -> Path:
+        """The hand-curated outcome studies (ADR 0031)."""
+        return self.config_dir / "outcome_evidence.yaml"
+
+    @property
     def is_catalog_mode(self) -> bool:
         return self.storage_mode is StorageMode.CATALOG
 

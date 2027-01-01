@@ -32,8 +32,8 @@ from pyspark.sql import functions as F
 from registry import tables
 from registry.config.settings import Settings, get_settings
 from registry.mart import leads, mortality_relevant
-from registry.schemas import LEAD_CATEGORIES
-from registry.transform import safety_links, taxonomy
+from registry.schemas import LEAD_CATEGORIES, NONE_RECORDED
+from registry.transform import outcome_evidence, safety_links, taxonomy
 
 # Raw columns bronze should have captured for every row. Emptiness here means the
 # source changed shape or the parser lost a column, which silver cannot fix.
@@ -549,6 +549,30 @@ def _gold_section(report: Report, mart: DataFrame) -> None:
         )
 
 
+def _outcome_section(report: Report, spark: SparkSession, settings: Settings) -> None:
+    """Curated outcome studies (ADR 0031), with the mart's own counts."""
+    report.rule("OUTCOMES  silver_outcome_evidence  (curated studies, ADR 0031)")
+    mart = tables.read_table(spark, settings, mortality_relevant.MART_TABLE)
+    if "outcome_evidence" not in mart.columns:
+        report.say("  the mart has no outcome columns yet. Run: uv run registry build-mart")
+        return
+    report.say(f"  {outcome_evidence.review_line(outcome_evidence.read(spark, settings))}")
+    report.say("  Unreviewed entries are in no count below.")
+    rows = mart.orderBy("submission_number").collect()
+    recorded = [r for r in rows if r["outcome_evidence"] != NONE_RECORDED]
+    report.say(f"  devices: recorded {len(recorded)} · none recorded {len(rows) - len(recorded)}")
+    for r in recorded:
+        report.say(
+            f"    {r['submission_number']}  predicts {r['outcome_studies_predicts']} · "
+            f"use changes {r['outcome_studies_use_changes']} "
+            f"(strongest: {r['outcome_use_strongest_design']}) · reviews {r['outcome_reviews']}"
+        )
+    report.say(
+        "  A design says how a question was tested, not the answer. None recorded is not "
+        "evidence of no effect."
+    )
+
+
 # How many leads `inspect` lists, newest detection first; clipped like the gold list.
 LEADS_SHOWN = 15
 
@@ -744,6 +768,7 @@ def _curated_sections(report: Report, spark: SparkSession, settings: Settings) -
         return
 
     _gold_section(report, tables.read_table(spark, settings, mortality_relevant.MART_TABLE))
+    _outcome_section(report, spark, settings)
 
 
 def build_report(spark: SparkSession, settings: Settings | None = None) -> Report:

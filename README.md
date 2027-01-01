@@ -91,6 +91,10 @@ the specialty taxonomy, not the stage-1 keyword flag (ADR 0007/0014). Until cura
 happens the mart is legitimately empty, and that is the honest state of the registry
 rather than something to engineer around.
 
+It also loads `config/outcome_evidence.yaml`, hand-curated studies on whether a device's
+score predicts outcomes or its use changes them, and counts the confirmed ones in the
+mart (ADR 0031). `none recorded` never means "no effect".
+
 `enrich-openfda` is deliberately **not** part of `build-silver` (ADR 0013): rebuilding
 silver stays offline, deterministic and free, and re-fetching is a deliberate act. It
 writes `silver_device_enrichment`, which `build-silver` then left-joins to fill

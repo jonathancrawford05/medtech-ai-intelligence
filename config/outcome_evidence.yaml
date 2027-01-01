@@ -1,0 +1,403 @@
+version: 1
+# Studies on patient outcomes for the confirmed devices (ADR 0031).
+#
+# One entry for each study and product. Each entry is the maintainer's. An agent may draft one,
+# marked `review: unreviewed`, and it stays out of the mart until the maintainer confirms it:
+#     review: confirmed
+#     reviewer: <name>
+#     reviewed_on: 2027-01-31
+# Then run `uv run registry build-mart`.
+#
+# question        predicts_outcome     does the score tell who will have the outcome?
+#                 use_changes_outcome  do patients do better, or worse, when it is used?
+# version_match   same | earlier | not_stated: the version studied against the one cleared.
+#                 version_basis says how we know. An inference from dates says so.
+# design          randomised_trial | regression_discontinuity | before_after | cohort |
+#                 systematic_review
+# result          as the paper states it, with its interval. Null and unfavourable results are
+#                 recorded like any other.
+# interests       funding, or an author's interest in the product.
+# checked_against full_text | abstract
+#
+# Every field is required except one of pmid / nct, and reviewer / reviewed_on until confirmed.
+studies:
+  # ---- eCART ----------------------------------------------------------------------------
+  - product: eCART
+    submission_numbers: [K233253]
+    title: >-
+      The Impact of a Machine Learning Early Warning Score on Hospital Mortality: A Multicenter
+      Clinical Intervention Trial
+    pmid: 35452010
+    year: 2022
+    question: use_changes_outcome
+    version_match: earlier
+    version_basis: >-
+      The cleared device is eCARTv5. PMID 39405061 and PMID 40138535, by the same group, cite this
+      trial as a study of an earlier version.
+    design: before_after
+    design_detail: >-
+      Four hospitals, the same 10 months in 2 consecutive years. Scores were hidden in the first
+      period and shown in the second.
+    sample_size: 6681
+    sample_unit: elevated-risk ward patients (3,191 before, 3,490 after)
+    outcome: All-cause in-hospital mortality
+    result: 8.8% after vs 13.9% before; adjusted odds ratio 0.60 (95% CI 0.52 to 0.71)
+    limits: >-
+      Not randomised. Mortality also fell in the average-risk group not subject to the intervention
+      (0.49% vs 0.26%; adjusted odds ratio 0.53, 95% CI 0.41 to 0.74), so something other than the
+      score may explain part of the fall. The score came with a care protocol.
+    interests: >-
+      One author has an ownership interest in AgileMD, which licenses eCART, and two have a patent
+      pending on risk algorithms. NIH funding.
+    checked_against: abstract
+    review: unreviewed
+
+  - product: eCART
+    submission_numbers: [K233253]
+    title: Early Warning Scores With and Without Artificial Intelligence
+    pmid: 39405061
+    year: 2024
+    question: predicts_outcome
+    version_match: same
+    version_basis: The paper names eCARTv5, the cleared version.
+    design: cohort
+    design_detail: Retrospective comparison of six scores at seven Yale New Haven hospitals, 2019-2023
+    sample_size: 362926
+    sample_unit: hospital encounters
+    outcome: Transfer to intensive care or death within 24 hours
+    result: AUROC 0.895 (95% CI 0.891 to 0.900), the highest of the six; NEWS2 was 0.831
+    limits: >-
+      eCART was calculated afterwards, while the Epic and Rothman scores were the live ones. One
+      health system.
+    interests: >-
+      One author holds equity in AgileMD and two hold the eCART patent, with royalties. NIH funding.
+    checked_against: full_text
+    review: unreviewed
+
+  - product: eCART
+    submission_numbers: [K233253]
+    title: >-
+      Multicenter Development and Prospective Validation of eCARTv5: A Gradient-Boosted
+      Machine-Learning Early Warning Score
+    pmid: 40138535
+    year: 2025
+    question: predicts_outcome
+    version_match: same
+    version_basis: The paper develops eCARTv5 and says it was the basis for FDA clearance.
+    design: cohort
+    design_detail: External validation at 21 hospitals, retrospective and then prospective
+    sample_size: 205946
+    sample_unit: admissions in the prospective validation (1,769,461 more in the retrospective one)
+    outcome: Transfer to intensive care or death within 24 hours
+    result: >-
+      Prospective AUROC 0.828 (95% CI 0.827 to 0.829); retrospective 0.834 (95% CI 0.834 to 0.835).
+      NEWS was 0.767 and 0.766.
+    limits: >-
+      The authors say good prediction may not improve patient outcomes, and that use of eCARTv5
+      still has to be studied. It under-predicted risk at the higher scores.
+    interests: >-
+      Two authors are inventors on the patent and receive royalties; one is employed by AgileMD and
+      holds equity in it. NIH and BARDA funding.
+    checked_against: full_text
+    review: unreviewed
+
+  # ---- Epic Deterioration Index ----------------------------------------------------------
+  # K260008 is version 2, cleared 2026-09-18. No study below names a version, so none is "same".
+  - product: Epic Deterioration Index
+    submission_numbers: [K260008]
+    title: Implementation of an AI-Triggered Rapid Response - Association with Mortality
+    pmid: 42932707
+    year: 2026
+    question: use_changes_outcome
+    version_match: not_stated
+    version_basis: >-
+      The abstract names no version. The data end in August 2024; version 2 was cleared in
+      September 2026.
+    design: before_after
+    design_detail: Staggered introduction at 11 hospitals in one health system, 2022-2024
+    sample_size: 23132
+    sample_unit: admissions with a score of 60 or more (10,803 before, 12,329 after)
+    outcome: Risk-adjusted in-hospital mortality
+    result: >-
+      Adjusted odds ratio 0.82 (95% CI 0.74 to 0.91); unadjusted 18.6% after vs 23.1% before
+      (difference -4.5 points, 95% CI -5.6 to -3.5)
+    limits: >-
+      Not randomised. The score was tied to automatic rapid response alerts, so the two effects
+      cannot be separated. 46.6% of later encounters sent an alert.
+    interests: Not stated in the PubMed record.
+    checked_against: abstract
+    review: unreviewed
+
+  - product: Epic Deterioration Index
+    submission_numbers: [K260008]
+    title: >-
+      Effectiveness of an Artificial Intelligence-Enabled Intervention for Detecting Clinical
+      Deterioration
+    pmid: 38526472
+    year: 2024
+    question: use_changes_outcome
+    version_match: not_stated
+    version_basis: >-
+      The paper names no version. The data end in November 2022; version 2 was cleared in
+      September 2026.
+    design: regression_discontinuity
+    design_detail: Patients just above and just below the alert score, 4 units of one hospital
+    sample_size: 963
+    sample_unit: patients near the alert score, of 9,938 admitted
+    outcome: Escalation of care (rapid response call, intensive care transfer or cardiac arrest)
+    result: 10.4 percentage points lower at the alert score (95% CI -20.1 to -0.8; P = .03)
+    limits: >-
+      No significant reduction in in-hospital mortality was found. The result holds only for patients
+      near the alert score, and the interval reached zero when a wider range was used. One hospital.
+    interests: One author reports grants from Google and Omada Health outside the work.
+    checked_against: full_text
+    review: unreviewed
+
+  - product: Epic Deterioration Index
+    submission_numbers: [K260008]
+    title: >-
+      Implementation of Passive Deterioration Index Alerts in an Intermediate Care Unit: A Failed
+      Early Warning System Strategy
+    pmid: 40865929
+    year: 2025
+    question: use_changes_outcome
+    version_match: not_stated
+    version_basis: >-
+      The abstract names no version. It was published in August 2025; version 2 was cleared in
+      September 2026.
+    design: before_after
+    design_detail: One 30-bed intermediate care unit, 111 days before and after
+    sample_size: 301
+    sample_unit: patients with a raised score (156 before, 145 after)
+    outcome: Time from alert to action; mortality was a secondary outcome
+    result: >-
+      No significant difference in time to action (359 vs 469 minutes before the alert; p = 0.96) or
+      in mortality (13.1% after vs 10.3% before; p = 0.56). No intervals given in the abstract.
+    limits: >-
+      A small pilot in one unit with passive icons, not pop-up alerts. Too small to show a difference
+      in deaths.
+    interests: None declared. AHRQ funding.
+    checked_against: abstract
+    review: unreviewed
+
+  - product: Epic Deterioration Index
+    submission_numbers: [K260008]
+    title: Early Warning Scores With and Without Artificial Intelligence
+    pmid: 39405061
+    year: 2024
+    question: predicts_outcome
+    version_match: not_stated
+    version_basis: >-
+      The paper names no version and says the score had not been vetted by FDA. The data end in
+      November 2023; version 2 was cleared in September 2026.
+    design: cohort
+    design_detail: Retrospective comparison of six scores at seven Yale New Haven hospitals, 2019-2023
+    sample_size: 362926
+    sample_unit: hospital encounters
+    outcome: Transfer to intensive care or death within 24 hours
+    result: >-
+      AUROC 0.808 (95% CI 0.802 to 0.812), fifth of the six and below NEWS, a simple score without AI
+      (0.829, 95% CI 0.824 to 0.835)
+    limits: One health system. Clinicians could see this score, which may have changed the outcomes.
+    interests: Two authors hold the patent on eCART, a competing score. NIH funding.
+    checked_against: full_text
+    review: unreviewed
+
+  - product: Epic Deterioration Index
+    submission_numbers: [K260008]
+    title: >-
+      A Systematic Review and Meta-analysis of Externally Validated Epic Clinical Decision Support
+      Tools
+    pmid: 41917292
+    year: 2026
+    question: predicts_outcome
+    version_match: not_stated
+    version_basis: >-
+      The review names no version for the index studies. Its search ended in August 2025; version 2
+      was cleared in September 2026.
+    design: systematic_review
+    design_detail: Seven external validations of the index, pooled with a random-effects model
+    sample_size: 542983
+    sample_unit: patients in the seven index studies
+    outcome: Clinical deterioration, defined differently in each study
+    result: Pooled AUROC 0.79 (95% CI 0.76 to 0.80)
+    limits: >-
+      Results differed widely between sites (I2 of at least 93%), so the average may not hold at any
+      one of them. Two thirds of its patients come from the Yale comparison, PMID 39405061, which has its
+      own entry here.
+    interests: No conflict declared. NIH funding.
+    checked_against: full_text
+    review: unreviewed
+
+  # ---- Hypotension Prediction Index --------------------------------------------------------
+  - product: Hypotension Prediction Index
+    submission_numbers: [K183646]
+    title: >-
+      Hemodynamic Management Guided by the Hypotension Prediction Index in Abdominal Surgery: A
+      Multicenter Randomized Clinical Trial
+    pmid: 39746186
+    year: 2025
+    question: use_changes_outcome
+    version_match: not_stated
+    version_basis: The abstract names no version or platform.
+    design: randomised_trial
+    design_detail: 28 hospitals, 2022-2024, intention to treat, against usual care
+    sample_size: 917
+    sample_unit: patients (459 guided by the index, 458 usual care)
+    outcome: Moderate-to-severe acute kidney injury within 7 days of surgery
+    result: >-
+      No significant difference: 6.1% vs 7.0%; risk ratio 0.89 (95% CI 0.54 to 1.49; P = 0.66).
+      30-day mortality 1.1% vs 0.9%; risk ratio 1.35 (95% CI 0.36 to 5.10).
+    limits: >-
+      Few deaths (5 and 4), so it cannot settle mortality. Usual care varied between hospitals.
+    interests: Not stated in the PubMed record.
+    checked_against: abstract
+    review: unreviewed
+
+  - product: Hypotension Prediction Index
+    submission_numbers: [K183646]
+    title: >-
+      Does Hypotension Prediction Index limit the occurrence of postoperative complications
+      associated with intraoperative hypotension? A systematic review and model-averaged Bayesian
+      meta-analysis of statistically sound studies
+    pmid: 41949621
+    year: 2026
+    question: use_changes_outcome
+    version_match: not_stated
+    version_basis: The abstract names the HemoSphere platform but no version.
+    design: systematic_review
+    design_detail: Nine randomised trials and one propensity score analysis
+    sample_size: 978
+    sample_unit: patients (488 with the index, 490 without)
+    outcome: Postoperative heart, lung and kidney complications, and mortality
+    result: >-
+      Less low blood pressure during surgery, but no convincing reduction in complications or
+      mortality. The abstract gives no interval.
+    limits: >-
+      Certainty for these outcomes was low to very low. With 978 patients in all, it cannot include
+      the 917-patient trial, PMID 39746186.
+    interests: >-
+      One author is on the manufacturer's (Edwards) proctor staff; four received its funds for
+      teaching.
+    checked_against: abstract
+    review: unreviewed
+
+  # ---- HeartFlow -----------------------------------------------------------------------------
+  - product: HeartFlow FFR-CT
+    submission_numbers: [K213857, K250902]
+    title: >-
+      Comparison of an Initial Risk-Based Testing Strategy vs Usual Testing in Stable Symptomatic
+      Patients With Suspected Coronary Artery Disease: The PRECISE Randomized Clinical Trial
+    pmid: 37610731
+    nct: NCT03702244
+    year: 2023
+    question: use_changes_outcome
+    version_match: earlier
+    version_basis: >-
+      Inferred from dates: enrolment ended in May 2021, before K213857 was cleared in October 2022.
+      The paper names no version.
+    design: randomised_trial
+    design_detail: 65 sites in North America and Europe, median follow-up 11.8 months
+    sample_size: 2103
+    sample_unit: patients (1,057 new strategy, 1,046 usual testing)
+    outcome: >-
+      Death, nonfatal heart attack, or catheterisation that finds no obstructive disease, combined
+    result: >-
+      4.2% vs 11.3%; hazard ratio 0.35 (95% CI 0.25 to 0.50). Death or heart attack alone: hazard
+      ratio 1.52 (95% CI 0.73 to 3.15). Nonfatal heart attack: 1.2% vs 0.5%; hazard ratio 2.65 (95% CI
+      0.96 to 7.36).
+    limits: >-
+      The gain came from fewer needless catheterisations, not fewer deaths or heart attacks. It tested
+      a whole strategy (risk score, CT scan, FFR-CT for some), so the effect of FFR-CT alone is
+      unknown; 323 patients had a successful FFR-CT. It did not test the plaque analysis.
+    interests: Sponsored by HeartFlow. Several authors are its employees or received its grants.
+    checked_against: full_text
+    review: unreviewed
+
+  - product: HeartFlow FFR-CT
+    submission_numbers: [K213857, K250902]
+    title: >-
+      Prognostic Value of Coronary Computed Tomography Angiography-Derived Fractional Flow Reserve
+      From a Large Nationwide Cohort
+    pmid: 42770221
+    year: 2026
+    question: predicts_outcome
+    version_match: earlier
+    version_basis: >-
+      Inferred from dates: the analyses were done for care in 2017-2020, before K213857 was cleared in
+      October 2022. The paper names no version.
+    design: cohort
+    design_detail: 27 sites in England, 3-year follow-up
+    sample_size: 7836
+    sample_unit: patients
+    outcome: Heart attack, cardiovascular death, death from any cause, and revascularisation
+    result: >-
+      Values of 0.5 or less: adjusted hazard ratio 2.92 for cardiovascular death (P = 0.02) and 1.49 for
+      death from any cause (P = 0.045). Adding FFR-CT raised the C index by 0.012 to 0.783. The abstract
+      gives no intervals for these.
+    limits: >-
+      Doctors saw the results, which likely changed treatment. Smoking, family history and plaque burden
+      were not available. It did not test the plaque analysis.
+    interests: >-
+      HeartFlow ran the FFR-CT analyses; the paper says it did not fund the study or analyse the data. Two
+      authors are its employees and one has share options.
+    checked_against: full_text
+    review: unreviewed
+
+  # ---- Rothman Index ---------------------------------------------------------------------------
+  - product: Rothman Index
+    submission_numbers: [K172959, K183370]
+    title: Early Warning Scores With and Without Artificial Intelligence
+    pmid: 39405061
+    year: 2024
+    question: predicts_outcome
+    version_match: not_stated
+    version_basis: >-
+      The paper names no version. FDA's Summary for K183370 says the score's algorithm had not changed
+      since the earlier submission.
+    design: cohort
+    design_detail: Retrospective comparison of six scores at seven Yale New Haven hospitals, 2019-2023
+    sample_size: 362926
+    sample_unit: hospital encounters
+    outcome: Transfer to intensive care or death within 24 hours
+    result: >-
+      AUROC 0.828 (95% CI 0.823 to 0.834), fourth of the six and level with NEWS, a simple score without
+      AI (0.829, 95% CI 0.824 to 0.835)
+    limits: One health system. Clinicians could see this score, which may have changed the outcomes.
+    interests: Two authors hold the patent on eCART, a competing score. NIH funding.
+    checked_against: full_text
+    review: unreviewed
+
+  # ---- Cleerly -----------------------------------------------------------------------------------
+  # Three of the four Cleerly submissions. K261210 (Cleerly Plaque 1.0) is a separate module, cleared
+  # in July 2026, after this study was published.
+  - product: Cleerly Labs
+    submission_numbers: [K190868, K202280, K242338]
+    title: >-
+      Prognostic Value of AI-Based Quantitative Coronary CTA vs Human Reader-Based Visual Assessment:
+      Results From the CONFIRM2 Registry
+    pmid: 41324522
+    year: 2026
+    question: predicts_outcome
+    version_match: not_stated
+    version_basis: >-
+      The abstract names no version. FDA's Summaries for K202280 and K242338 say the algorithms did not
+      change from the submission before.
+    design: cohort
+    design_detail: International registry of patients with symptoms, 3-year follow-up
+    sample_size: 1916
+    sample_unit: patients
+    outcome: >-
+      Death, heart attack, stroke, heart failure, late revascularisation or hospital stay for unstable
+      angina, combined
+    result: >-
+      AUC 0.81 with the AI measures vs 0.79 with the usual CAD-RADS reading (P < 0.001). The abstract
+      gives no intervals.
+    limits: >-
+      A small gain on few events: 87 combined, of which 27 were death or heart attack. The abstract does
+      not name the software; the sponsor is Cleerly.
+    interests: >-
+      Sponsored by Cleerly. Authors include members of its advisory board, a consultant and a
+      shareholder.
+    checked_against: abstract
+    review: unreviewed

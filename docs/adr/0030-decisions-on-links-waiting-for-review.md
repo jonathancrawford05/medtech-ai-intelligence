@@ -1,6 +1,6 @@
 # 0030 — A person's decision settles a safety link, and always wins
 
-**Status:** Accepted · **Date:** 2026-12-31
+**Status:** Accepted; Decisions 2 and 4 amended by [0031](0031-curated-outcome-evidence.md) · **Date:** 2026-12-31
 **Relates to:** amends [ADR 0028](0028-recalls-and-adverse-events.md) Decisions 2 and 3; [ADR 0029](0029-a-product-code-alone-is-not-agreement.md); [ADR 0007](0007-two-stage-mortality-flag.md) (the same pattern, a curated file) · [finding 0035](../../findings/0035-recording-link-decisions.md)
 
 ## Context

@@ -575,26 +575,41 @@ def enrich_predicates(verbose: bool = typer.Option(False, "--verbose", "-v")) ->
 
 @app.command("build-mart")
 def build_mart(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
-    """Load the curated mortality seed and rebuild the gold mortality mart.
+    """Load the curated mortality seed and outcome studies, and rebuild the gold mart.
 
     Only devices with a *confirmed* judgement qualify (ADR 0007): a keyword hit is
-    a lead to review, never an answer.
+    a lead to review, never an answer. Likewise only confirmed outcome studies are
+    counted (ADR 0031).
     """
     _setup_logging(verbose)
     from registry.mart import mortality_relevant
     from registry.spark_session import get_spark
-    from registry.transform import mortality_seed
+    from registry.transform import mortality_seed, outcome_evidence
 
     settings = get_settings()
+    # Read first: a bad file stops the build before anything is written.
+    try:
+        studies = outcome_evidence.load(settings)
+    except ValueError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
     spark = get_spark(settings)
 
     curated = mortality_seed.run(spark, settings)
     typer.echo(f"Loaded {curated} curated judgement(s) into {mortality_seed.EVIDENCE_TABLE}")
+    outcome_evidence.write(spark, studies, settings)
+    typer.echo(outcome_evidence.review_line(studies))
 
     written = mortality_relevant.run(spark, settings)
     typer.echo(f"Wrote {written} row(s) to {settings.table_ref(mortality_relevant.MART_TABLE)}")
     if curated and not written:
         typer.echo("Note: judgements exist but none are confirmed True.")
+    devices = {r["submission_number"] for r in mortality_relevant.build(spark, settings)}
+    for submission, study in outcome_evidence.unmatched(studies, devices):
+        typer.echo(
+            f"  WARNING  the outcome study {submission} / {study} matches no device in the "
+            "mart: check the submission number"
+        )
 
 
 @app.command("fetch-safety")
