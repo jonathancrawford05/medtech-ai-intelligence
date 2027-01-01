@@ -13,11 +13,27 @@ from collections.abc import Mapping
 from typing import Annotated, Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    ValidationError,
+)
 
 from registry.config.settings import Settings, get_settings
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+def _not_future(value: dt.date) -> dt.date:
+    if value > dt.date.today():
+        raise ValueError(f"{value} is in the future")
+    return value
+
+
+PastDate = Annotated[dt.date, AfterValidator(_not_future)]
 
 
 class Decision(BaseModel):
@@ -42,7 +58,7 @@ class _Entry(BaseModel):
     submission_number: Text
     records: list[Text] = Field(min_length=1)
     decision: Literal["accept", "reject"]
-    decided_on: dt.date
+    decided_on: PastDate
     reason: Text
     source: Text
 

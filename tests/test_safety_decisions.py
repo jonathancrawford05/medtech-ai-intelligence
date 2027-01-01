@@ -191,6 +191,11 @@ class TestLoad:
         with pytest.raises(ValueError, match="safety_link_decisions"):
             decisions.load(_settings(tmp_path, ENTRY.replace(old, new)))
 
+    def test_a_decision_dated_in_the_future_is_refused(self, tmp_path):
+        later = (dt.date.today() + dt.timedelta(days=2)).isoformat()
+        with pytest.raises(ValueError, match="future"):
+            decisions.load(_settings(tmp_path, ENTRY.replace("2026-12-31", later)))
+
     def test_two_decisions_on_one_link_are_refused(self, tmp_path):
         with pytest.raises(ValueError, match="twice"):
             decisions.load(_settings(tmp_path, ENTRY + ENTRY.replace("accept", "reject")))
@@ -237,6 +242,7 @@ class TestBuild:
         (row,) = [r for r in built.recalls if r.submission_number == "K170250"]
         assert (row.link_status, row.link_agrees_on) == ("accepted", ["product_code"])
         assert (row.link_decided_on, row.link_decision_reason) == (dt.date(2026, 12, 30), "why")
+        assert row.link_decision_source == "https://example.org"
         s = _summary(built, "K170250")
         assert (s.recalls_status, s.recalls, s.recalls_needs_review) == ("linked", 1, 0)
 
@@ -314,7 +320,7 @@ class TestTables:
         """The live tables exist already, without the new columns."""
         from registry import tables
 
-        new = ["link_decided_on", "link_decision_reason"]
+        new = ["link_decided_on", "link_decision_reason", "link_decision_source"]
         old = spark.createDataFrame(
             [r.model_dump() for r in _build(pulls).recalls],
             links.schema_of(links.RECALLS_TABLE),

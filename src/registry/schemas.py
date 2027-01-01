@@ -872,6 +872,7 @@ class _SafetyLinkFields(BaseModel):
     # Set when a person decided the link (config/safety_link_decisions.yaml, ADR 0030).
     link_decided_on: dt.date | None = None
     link_decision_reason: str | None = None
+    link_decision_source: str | None = None  # where a reader can check the decision
 
     @model_validator(mode="after")
     def _the_rule_has_limits(self) -> _SafetyLinkFields:
