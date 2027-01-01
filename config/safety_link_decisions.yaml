@@ -17,4 +17,22 @@ version: 1
 #
 # A decision always wins over the rule, including a rule changed later. Rejected links are
 # kept and counted apart. `build-safety` lists any decision that matches no link.
-decisions: []
+decisions:
+  - submission_number: K170250
+    records: [Z-1243-2026]
+    decision: accept
+    decided_on: 2027-01-01
+    reason: >-
+      FDA's recall page lists K170250 and is headed "Class 2 Device Recall SmartTarget".
+      Focalyx Technologies recalled it as Focalyx Fusion.
+    source: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=217697
+
+  - submission_number: K183268
+    records: ["11991234", "14435496", "15758790"]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      All three reports are about an Arthrex TensionLoc bone implant (code HWC), not Siemens'
+      AI-Rad Companion. Arthrex's TensionLoc clearance is K183628, so the number looks like two
+      swapped digits.
+    source: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K183628

@@ -109,6 +109,12 @@ class TestLoad:
     def test_the_repo_file_loads(self):
         assert isinstance(decisions.load(Settings()), dict)
 
+    def test_the_recorded_decisions_settle_their_links(self, pulls):
+        """The maintainer's first decisions, 2027-01-01 (finding 0035)."""
+        built = _build(pulls, decisions.load(Settings()))
+        assert _summary(built, "K170250").recalls_status == "linked"
+        assert _summary(built, "K183268").events_status == "rejected_only"
+
     def test_one_entry_can_cover_several_records(self, tmp_path):
         body = ENTRY.replace("[Z-1243-2026]", "[Z-1243-2026, 11991234]")
         got = decisions.load(_settings(tmp_path, body))
