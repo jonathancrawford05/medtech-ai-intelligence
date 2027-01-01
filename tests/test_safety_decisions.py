@@ -150,7 +150,7 @@ class TestLoad:
         assert _summary(built, "P000041").recalls_status == "rejected_only"
 
     def test_every_pma_link_that_waited_has_a_decision(self):
-        """120 links on five devices: a lost or repeated record changes a count."""
+        """120 links on five devices: a lost record changes a count, and a repeat fails to load."""
         made = Counter(
             (d.submission_number, d.decision)
             for d in decisions.load(Settings()).values()
