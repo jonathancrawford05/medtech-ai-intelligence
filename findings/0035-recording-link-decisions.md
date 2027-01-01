@@ -15,7 +15,8 @@ lakehouse. Design: [ADR 0030](../docs/adr/0030-decisions-on-links-waiting-for-re
 | `P000041` RapidScreen RS-2000 | 2 recalls | Name supplements S1 and S2, other models |
 | `P980016/S939` Cobalt MRI ICD | 115 recalls | Name the PMA family or another supplement |
 
-**No decision is recorded yet.** The file ships empty, because the decisions are the maintainer's.
+The file first shipped empty, because the decisions are the maintainer's. The first two rows are now
+decided: see below.
 
 ## Checks, on the copy
 
@@ -35,6 +36,19 @@ lakehouse. Design: [ADR 0030](../docs/adr/0030-decisions-on-links-waiting-for-re
   first's. A repeated key anywhere in the file now stops the build.
 - `review-safety` and the unmatched-decision warning of `build-safety` now have tests.
 
+## First decisions, 2027-01-01
+
+The maintainer decided four links. Each record number matched a stored link that was waiting.
+
+| Device | Records | Decision | Why |
+|---|---|---|---|
+| `K170250` | `Z-1243-2026` | accept | [FDA's recall page](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=217697) lists `K170250` and is headed "Class 2 Device Recall SmartTarget" |
+| `K183268` | `11991234`, `14435496`, `15758790` | reject | About Arthrex's TensionLoc implant, cleared as [`K183628`](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K183628): two digits look swapped |
+
+On a copy, only these four links change. 117 devices have a recall (from 116), with 323 recalls (from
+322) and 167 actions (from 166). `K183268` reads `rejected_only`, and the 74 accepted reports stay.
+120 links on 5 devices still wait.
+
 ## How to record one
 
 1. `uv run registry review-safety` (`--device K183268` lists all of one device).
@@ -43,5 +57,5 @@ lakehouse. Design: [ADR 0030](../docs/adr/0030-decisions-on-links-waiting-for-re
 
 ## Still open
 
-- The seven devices above.
+- The five PMA devices above.
 - A decision is not re-checked if openFDA later edits the recall it is about.
