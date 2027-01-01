@@ -36,3 +36,258 @@ decisions:
       AI-Rad Companion. Arthrex's TensionLoc clearance is K183628, so the number looks like two
       swapped digits.
     source: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K183628
+
+  # P980016/S939, accepted (finding 0036). S939 names the Cobalt, Cobalt XT and Crome MRI
+  # ICDs; these recalls name the same products, under S713, their 2020 approval.
+
+  - submission_number: P980016/S939
+    records: [Z-1268-2022]
+    decision: accept
+    decided_on: 2027-01-01
+    reason: >-
+      Names the Crome VR and DR ICDs, which S939 covers, beside Crome CRT-Ds. Telemetry
+      error. Began before S939, so predates_clearance marks it.
+    source: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=193367
+
+  - submission_number: P980016/S939
+    records: [Z-1485-2022, Z-1487-2022, Z-1489-2022]
+    decision: accept
+    decided_on: 2027-01-01
+    reason: >-
+      Names the Cobalt, Cobalt XT and Crome VR and DR ICDs, which S939 covers. Reduced shock
+      energy. Began before S939, so predates_clearance marks it.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:90565
+
+  - submission_number: P980016/S939
+    records:
+      [
+        Z-1721-2023, Z-1723-2023, Z-1725-2023, Z-1726-2023, Z-1727-2023, Z-1728-2023,
+        Z-1818-2023, Z-1819-2023, Z-1820-2023, Z-1821-2023, Z-1822-2023, Z-1823-2023,
+      ]
+    decision: accept
+    decided_on: 2027-01-01
+    reason: >-
+      Names Cobalt, Cobalt XT and Crome ICD models, which S939 covers. Reduced or no energy
+      in high-voltage therapy. Began before S939, so predates_clearance marks it.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:92328
+
+  - submission_number: P980016/S939
+    records: [Z-0779-2024]
+    decision: accept
+    decided_on: 2027-01-01
+    reason: >-
+      Names the Cobalt XT DR ICD, DDPA2D1, which S939 covers. One device; battery test.
+      Began before S939, so predates_clearance marks it.
+    source: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=205068
+
+  - submission_number: P980016/S939
+    records: [Z-2206-2024, Z-2207-2024, Z-2208-2024, Z-2209-2024, Z-2210-2024, Z-2211-2024]
+    decision: accept
+    decided_on: 2027-01-01
+    reason: >-
+      Names Cobalt, Cobalt XT and Crome ICD models, which S939 covers. Weld crack found in
+      manufacturing. Began before S939, so predates_clearance marks it.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:94674
+
+  # P980016/S939, rejected: the same PMA family, but not a product S939 names.
+
+  - submission_number: P980016/S939
+    records: [Z-0812-04]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the GEM DR, an older Medtronic ICD.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:28798
+
+  - submission_number: P980016/S939
+    records: [Z-0597-05, Z-0598-05, Z-0599-05, Z-0601-05]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Marquis and Maximo, older Medtronic ICDs.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:31142
+
+  - submission_number: P980016/S939
+    records: [Z-0665-2009, Z-0666-2009]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Maximo II, an older Medtronic ICD.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:50137
+
+  - submission_number: P980016/S939
+    records: [Z-1172-2009]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About lead alert software for the EnTrust and EnTrust Escudo, older Medtronic ICDs.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:51135
+
+  - submission_number: P980016/S939
+    records: [Z-1953-2009, Z-1954-2009]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Virtuoso, an older Medtronic ICD.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:52853
+
+  - submission_number: P980016/S939
+    records: [Z-0128-2010, Z-0129-2010]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Virtuoso, an older Medtronic ICD.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:53294
+
+  - submission_number: P980016/S939
+    records: [Z-0113-2011, Z-0114-2011, Z-0115-2011, Z-0116-2011]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Maximo II and Secura, older Medtronic ICDs.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:55922
+
+  - submission_number: P980016/S939
+    records: [Z-1248-2012, Z-1249-2012, Z-1250-2012]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the EnTrust, an older Medtronic ICD.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:61356
+
+  - submission_number: P980016/S939
+    records: [Z-2651-2016]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Evera, another Medtronic ICD family.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:74923
+
+  - submission_number: P980016/S939
+    records: [Z-0585-2018, Z-0587-2018, Z-0588-2018, Z-0589-2018]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Evera and Visia AF, other Medtronic ICD families.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:78888
+
+  - submission_number: P980016/S939
+    records: [Z-2416-2018, Z-2417-2018, Z-2418-2018, Z-2419-2018, Z-2420-2018, Z-2421-2018]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the EnTrust and EnTrust Escudo, older Medtronic ICDs.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:80379
+
+  - submission_number: P980016/S939
+    records: [Z-1305-2021]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Evera and Visia AF, other Medtronic ICD families.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:87261
+
+  - submission_number: P980016/S939
+    records:
+      [
+        Z-1704-2023, Z-1705-2023, Z-1706-2023, Z-1707-2023, Z-1708-2023, Z-1709-2023,
+        Z-1710-2023, Z-1711-2023, Z-1713-2023, Z-1716-2023, Z-1717-2023, Z-1718-2023,
+        Z-1789-2023, Z-1790-2023, Z-1791-2023, Z-1792-2023, Z-1793-2023, Z-1800-2023,
+        Z-1801-2023, Z-1802-2023, Z-1803-2023, Z-1806-2023,
+      ]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About Evera, Visia AF, Primo MRI and EV ICD models, other Medtronic ICD families.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:92328
+
+  - submission_number: P980016/S939
+    records:
+      [
+        Z-1712-2023, Z-1714-2023, Z-1715-2023, Z-1719-2023, Z-1720-2023, Z-1794-2023,
+        Z-1795-2023, Z-1796-2023, Z-1797-2023, Z-1798-2023, Z-1799-2023, Z-1804-2023,
+        Z-1805-2023, Z-1807-2023, Z-1808-2023, Z-1809-2023, Z-1810-2023, Z-1811-2023,
+        Z-1812-2023, Z-1813-2023, Z-1814-2023, Z-1815-2023, Z-1816-2023, Z-1817-2023,
+      ]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About Evera, Visia AF, Primo and Mirro ICDs, other Medtronic families. Checked by the
+      family named in FDA's record, not by exact model.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:92328
+
+  - submission_number: P980016/S939
+    records:
+      [
+        Z-2196-2024, Z-2197-2024, Z-2198-2024, Z-2199-2024, Z-2200-2024, Z-2201-2024,
+        Z-2202-2024, Z-2203-2024, Z-2204-2024, Z-2205-2024,
+      ]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About Evera, Primo MRI and Mirro MRI models, other Medtronic ICD families.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:94674
+
+  - submission_number: P980016/S939
+    records: [Z-1722-2023, Z-1724-2023]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      Close call. Gold-coated Cobalt XT DR models, DDPA2D1G and DDPA2D4G. S939 lists its
+      Cobalt XT models and these are not among them.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:92328
+
+  - submission_number: P980016/S939
+    records: [Z-2194-2024]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      Close call. The Cobalt XT HF Quad is a CRT-D (code NIK), not an ICD (code LWS). S939
+      names ICDs only.
+    source: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=207973
+
+  - submission_number: P980016/S939
+    records: [Z-2127-2025, Z-2128-2025]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      Close call. The recalled product is the SmartSync clinic programmer software (code
+      KRG), not an implant. One of its 11 apps serves Cobalt and Crome.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:97125
+
+  # The four other PMA devices that were waiting (finding 0036).
+
+  - submission_number: P220012/S059
+    records: [Z-0726-2026]
+    decision: accept
+    decided_on: 2027-01-01
+    reason: >-
+      Names the same product and model, Aurora EV-ICD DVEA3E4.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:97910
+
+  - submission_number: P130020/S005
+    records: [Z-0328-2027]
+    decision: accept
+    decided_on: 2027-01-01
+    reason: >-
+      Names the same product, Senographe Pristina 3D, and began after S005 was approved. FDA
+      says it affects certain Senographe Pristina VIA systems.
+    source: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=223534
+
+  - submission_number: P140011/S008
+    records: [Z-0888-2016]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the Mammomat Inspiration in 2016. S008 is the MAMMOMAT B.brilliant, approved in
+      2024.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:73307
+
+  - submission_number: P000041
+    records: [Z-1173-06, Z-1174-06]
+    decision: reject
+    decided_on: 2027-01-01
+    reason: >-
+      About the later digital models, RS-2000D (S1) and RS-Digital (S2). P000041 is the
+      original RapidScreen RS-2000.
+    source: https://api.fda.gov/device/recall.json?search=res_event_number:35456

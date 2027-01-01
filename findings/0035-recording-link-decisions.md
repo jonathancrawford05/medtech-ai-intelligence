@@ -1,5 +1,8 @@
 # 0035 — Recording decisions on links waiting for review
 
+**Closed:** the five PMA devices still open below were decided in
+[finding 0036](0036-deciding-the-pma-links.md).
+
 **Verified 2026-12-31** in a Claude Code session on the maintainer's Mac, on a **copy** of the
 lakehouse. Design: [ADR 0030](../docs/adr/0030-decisions-on-links-waiting-for-review.md).
 

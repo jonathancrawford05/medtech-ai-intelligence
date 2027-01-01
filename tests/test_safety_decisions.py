@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+from collections import Counter
 
 import pytest
 from typer.testing import CliRunner
@@ -29,6 +30,12 @@ AI_RAD = links.Device(
 )
 PRISTINA = links.Device(
     "P130020/S005", "Senographe Pristina 3D", ("GE Healthcare",), "OTE", dt.date(2025, 11, 21)
+)
+COBALT = links.Device(
+    "P980016/S939", "Cobalt MRI ICD", ("Medtronic",), "LWS", dt.date(2025, 10, 28)
+)
+RAPIDSCREEN = links.Device(
+    "P000041", "RAPIDSCREEN RS-2000", ("RIVERAIN MEDICAL GROUP",), "MYN", dt.date(2001, 7, 12)
 )
 HEARTFLOW = links.Device(
     "K213857", "HeartFlow Analysis", ("HeartFlow, Inc.",), "PJA", dt.date(2022, 10, 14)
@@ -114,6 +121,49 @@ class TestLoad:
         built = _build(pulls, decisions.load(Settings()))
         assert _summary(built, "K170250").recalls_status == "linked"
         assert _summary(built, "K183268").events_status == "rejected_only"
+
+    def test_the_pma_decisions_settle_the_captured_links(self, fixtures_dir):
+        """The maintainer's decisions on the waiting PMA links, 2027-01-01 (finding 0036)."""
+        path = fixtures_dir / "openfda" / "openfda_recall_bulk.json"
+        devices = [COBALT, PRISTINA, RAPIDSCREEN]
+        pull = _pull(
+            "recall",
+            [d.submission_number for d in devices],
+            json.loads(path.read_text())["results"],
+        )
+        built = links.build(
+            [pull],
+            devices,
+            links.load_company_lookup(Settings()),
+            now=NOW,
+            decisions=decisions.load(Settings()),
+        )
+        rows = {(r.submission_number, r.recall_number): r for r in built.recalls}
+        assert {key: r.link_status for key, r in rows.items()} == {
+            ("P980016/S939", "Z-2209-2024"): "accepted",  # Cobalt XT DR
+            ("P980016/S939", "Z-2128-2025"): "rejected",  # clinic programmer software
+            ("P130020/S005", "Z-0328-2027"): "accepted",
+            ("P000041", "Z-1174-06"): "rejected",  # RS-Digital
+        }
+        # Accepted, but still marked as older than S939.
+        assert rows["P980016/S939", "Z-2209-2024"].predates_clearance is True
+        assert _summary(built, "P000041").recalls_status == "rejected_only"
+
+    def test_every_pma_link_that_waited_has_a_decision(self):
+        """120 links on five devices: a lost record changes a count, and a repeat fails to load."""
+        made = Counter(
+            (d.submission_number, d.decision)
+            for d in decisions.load(Settings()).values()
+            if d.submission_number.startswith("P")
+        )
+        assert made == {
+            ("P980016/S939", "accept"): 23,
+            ("P980016/S939", "reject"): 92,
+            ("P220012/S059", "accept"): 1,
+            ("P130020/S005", "accept"): 1,
+            ("P140011/S008", "reject"): 1,
+            ("P000041", "reject"): 2,
+        }
 
     def test_one_entry_can_cover_several_records(self, tmp_path):
         body = ENTRY.replace("[Z-1243-2026]", "[Z-1243-2026, 11991234]")
