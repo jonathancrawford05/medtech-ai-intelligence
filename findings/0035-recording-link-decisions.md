@@ -27,6 +27,14 @@ lakehouse. Design: [ADR 0030](../docs/adr/0030-decisions-on-links-waiting-for-re
 - `monitor` appended nothing, the 95 leads are identical, and `inspect` exits 0.
 - `inspect` and `review-safety` also read the live tables, which do not have the new columns yet.
 
+## Review follow-up
+
+- **A slip in the file could undo every decision.** A mistyped, missing or repeated `decisions` key
+  loaded as no decisions, with no error. So did an empty file. All now stop the build.
+- **Two entries run together lost the first.** Without its leading dash, the second entry's keys replaced the
+  first's. A repeated key anywhere in the file now stops the build.
+- `review-safety` and the unmatched-decision warning of `build-safety` now have tests.
+
 ## How to record one
 
 1. `uv run registry review-safety` (`--device K183268` lists all of one device).

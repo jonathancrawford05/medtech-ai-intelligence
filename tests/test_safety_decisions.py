@@ -8,6 +8,7 @@ import json
 import pytest
 from typer.testing import CliRunner
 
+from registry import cli
 from registry.config.settings import Settings
 from registry.ingest import openfda_safety as ingest
 from registry.lakehouse_report import review_lines, safety_lines
@@ -143,6 +144,32 @@ class TestLoad:
         with pytest.raises(ValueError, match="safety_link_decisions"):
             decisions.load(Settings(config_dir=tmp_path))
 
+    @pytest.mark.parametrize(
+        ("body", "says"),
+        [
+            pytest.param(f"version: 1\ndecision:{ENTRY}", "decision", id="mistyped key"),
+            pytest.param(f"decisions: []\ndecisons:{ENTRY}", "decisons", id="unknown key"),
+            pytest.param("version: 1\n", "decisions", id="no key"),
+            pytest.param("", "decisions", id="empty file"),
+            pytest.param("decisions:\n", "decisions", id="key with no value"),
+            pytest.param("- decisions\n", "decisions", id="not a mapping"),
+            pytest.param(f"decisions:{ENTRY}decisions: []\n", "twice", id="repeated key"),
+            pytest.param("decisions: [\n", "safety_link_decisions", id="not YAML"),
+        ],
+    )
+    def test_a_file_that_would_lose_every_decision_is_refused(self, tmp_path, body, says):
+        """Each once loaded as no decisions, or failed without naming the file."""
+        (tmp_path / "safety_link_decisions.yaml").write_text(body)
+        with pytest.raises(ValueError, match="safety_link_decisions") as exc:
+            decisions.load(Settings(config_dir=tmp_path))
+        assert says in str(exc.value)
+
+    def test_two_entries_run_together_are_refused(self, tmp_path):
+        """Without its dash the second entry would replace the first."""
+        second = ENTRY.replace("  - ", "    ").replace("K170250", "K183268").lstrip("\n")
+        with pytest.raises(ValueError, match="twice"):
+            decisions.load(_settings(tmp_path, ENTRY + second))
+
 
 class TestBuild:
     def test_without_a_decision_the_link_waits(self, pulls):
@@ -248,8 +275,44 @@ class TestTables:
         assert row["link_decided_on"] == dt.date(2026, 12, 30)
 
 
-def test_the_command_exists():
-    from registry.cli import app
+class TestCommands:
+    @pytest.fixture
+    def invoke(self, monkeypatch, lakehouse):
+        monkeypatch.setattr(cli, "get_settings", lambda: lakehouse)
+        return lambda *args: CliRunner().invoke(cli.app, list(args))
 
-    result = CliRunner().invoke(app, ["review-safety", "--help"])
-    assert result.exit_code == 0
+    @pytest.mark.spark
+    def test_review_safety_without_tables_says_what_to_run(self, invoke, spark):
+        result = invoke("review-safety")
+        assert result.exit_code == 1
+        assert "No safety tables yet. Run: uv run registry build-safety" in result.output
+
+    @pytest.mark.spark
+    def test_review_safety_lists_a_waiting_link(self, invoke, spark, lakehouse, pulls):
+        from registry import tables
+
+        built = _build(pulls)
+        for name, rows in (
+            (links.RECALLS_TABLE, built.recalls),
+            (links.EVENTS_TABLE, built.events),
+        ):
+            frame = spark.createDataFrame([r.model_dump() for r in rows], links.schema_of(name))
+            tables.write_table(frame, lakehouse, name, mode="overwrite")
+
+        result = invoke("review-safety", "--device", "k170250")
+        assert result.exit_code == 0
+        assert "K170250  1 waiting" in result.output
+        assert "Z-1243-2026" in result.output
+        assert "K183268" not in result.output
+
+    def test_build_safety_warns_of_a_decision_that_matches_nothing(
+        self, invoke, monkeypatch, pulls
+    ):
+        import registry.spark_session
+
+        built = _build(pulls, _decide("K170250", ["Z-1243-2062"], "accept"))
+        monkeypatch.setattr(registry.spark_session, "get_spark", lambda _: object())
+        monkeypatch.setattr(links, "run", lambda *_: built)
+        result = invoke("build-safety")
+        assert result.exit_code == 0
+        assert "the decision on K170250 / Z-1243-2062 matches no link" in result.output

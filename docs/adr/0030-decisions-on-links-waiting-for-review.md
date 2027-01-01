@@ -36,6 +36,8 @@ the queue.
 
 - The same link decided twice stops the build, and so does a missing file. Read as empty, a missing
   file would quietly undo every decision.
+- For the same reason the `decisions` key is required, and an unknown or repeated key stops the build.
+  A file with no decisions holds `decisions: []`.
 - A decision matching no link is listed by `build-safety` as a warning. It does not stop the build,
   because openFDA can withdraw a record.
 
