@@ -112,12 +112,15 @@ SafetySource = t.Literal["recall", "enforcement", "event"]
 SafetyLinkMethod = t.Literal[
     "k_number",  # the device's own K or DEN number
     "pma_number",  # the device's own PMA number, supplement included
-    "pma_base",  # the same PMA, but another supplement or none stated: never accepted
+    "pma_base",  # the same PMA, but another supplement or none stated: a person decides
 ]
-SafetyLinkStatus = t.Literal["accepted", "needs_review"]
+# "rejected" is only ever a person's decision (ADR 0030); the rule never says it.
+SafetyLinkStatus = t.Literal["accepted", "needs_review", "rejected"]
 RecallClass = t.Literal["I", "II", "III"]
 # "none_found" says only that the search found nothing. It never means "safe".
-SafetyStatus = t.Literal["not_checked", "none_found", "needs_review_only", "linked"]
+SafetyStatus = t.Literal[
+    "not_checked", "none_found", "rejected_only", "needs_review_only", "linked"
+]
 
 # The live lead categories (ADR 0016; `pccp` added by ADR 0020 once the document
 # pass populated `has_pccp`). Foundation-model clearances are deliberately absent:
@@ -866,11 +869,18 @@ class _SafetyLinkFields(BaseModel):
     # True when the recall or event is dated before this submission's decision, so it
     # cannot be about the device as cleared here. None when the record has no date.
     predates_clearance: bool | None = None
+    # Set when a person decided the link (config/safety_link_decisions.yaml, ADR 0030).
+    link_decided_on: dt.date | None = None
+    link_decision_reason: str | None = None
 
     @model_validator(mode="after")
-    def _accepted_needs_agreement(self) -> _SafetyLinkFields:
+    def _the_rule_has_limits(self) -> _SafetyLinkFields:
+        if self.link_decided_on is not None:
+            return self
+        if self.link_status == "rejected":
+            raise ValueError("only a person can reject a link")
         if self.link_status == "accepted" and (
-            not self.link_agrees_on or self.link_method == "pma_base"
+            not {"maker", "brand"} & set(self.link_agrees_on) or self.link_method == "pma_base"
         ):
             raise ValueError("an accepted link needs the device's own number and an agreement")
         return self
@@ -943,6 +953,7 @@ class DeviceSafetyRecord(BaseModel):
     recalls_class_unknown: int | None = None
     recalls_predating_clearance: int | None = None  # included in `recalls`
     recalls_needs_review: int | None = None  # not in `recalls`
+    recalls_rejected: int | None = None  # not in `recalls`; a person decided
     first_recall_date: dt.date | None = None
     last_recall_date: dt.date | None = None
 
@@ -956,6 +967,7 @@ class DeviceSafetyRecord(BaseModel):
     other_events: int | None = None
     events_predating_clearance: int | None = None  # included in `events`
     events_needs_review: int | None = None  # not in `events`
+    events_rejected: int | None = None  # not in `events`; a person decided
     first_event_date: dt.date | None = None
     last_event_date: dt.date | None = None
 

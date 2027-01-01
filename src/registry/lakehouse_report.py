@@ -628,7 +628,8 @@ def safety_lines(summaries: Iterable[Mapping[str, Any]], recalls: Iterable[Any])
         )
         lines.append(
             f"    linked {status['linked']:,} · needs review only {status['needs_review_only']:,}"
-            f" · none found {status['none_found']:,} · not checked {status['not_checked']:,}"
+            f" · rejected only {status['rejected_only']:,} · none found {status['none_found']:,}"
+            f" · not checked {status['not_checked']:,}"
         )
     lines.append(
         f"  {len({r.recall_number for r in linked}):,} distinct recall(s) from "
@@ -643,6 +644,35 @@ def safety_lines(summaries: Iterable[Mapping[str, Any]], recalls: Iterable[Any])
         "  Counts, not rates. A report is an allegation, and none found is not evidence "
         "that a device is safe."
     )
+    return lines
+
+
+def review_lines(
+    recalls: Iterable[Any], events: Iterable[Any], *, limit: int = 5, device: str | None = None
+) -> list[str]:
+    """Links waiting for a person (ADR 0030), by device. ``device`` lists all of one."""
+    waiting: dict[str, list[str]] = {}
+    for kind, rows in (("recall", recalls), ("event", events)):
+        for r in rows:
+            if r.link_status != "needs_review" or device not in (None, r.submission_number):
+                continue
+            if kind == "recall":
+                key, maker, text = r.recall_number, r.recalling_firm, r.product_description
+            else:
+                key, maker, text = r.report_key, r.manufacturer, r.brand_name
+            waiting.setdefault(r.submission_number, []).append(
+                f"  {kind} {key}  {maker or 'no maker named'}  {' '.join((text or '').split())[:80]}"
+                f"\n      lists {', '.join(r.listed_numbers)} ({r.link_method}); "
+                f"agrees on {', '.join(r.link_agrees_on) or 'nothing'}"
+            )
+    if not waiting:
+        return ["No links are waiting for review."]
+    lines = []
+    for submission, rows in sorted(waiting.items(), key=lambda item: (len(item[1]), item[0])):
+        shown = rows if device else rows[:limit]
+        lines += [f"{submission}  {len(rows):,} waiting", *shown]
+        if len(rows) > len(shown):
+            lines.append(f"  ... {len(rows) - len(shown):,} more (--device {submission})")
     return lines
 
 

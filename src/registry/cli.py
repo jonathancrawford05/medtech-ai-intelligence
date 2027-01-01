@@ -634,8 +634,9 @@ def fetch_safety(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None
 def build_safety(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
     """Link the newest recall and event pulls to devices, and count them. Offline.
 
-    A shared number is accepted only when the maker, brand or product code agrees;
-    everything else is kept as `needs_review` (ADR 0028).
+    A shared number is accepted only when the maker or brand agrees too (ADR 0029), or a
+    person says so in config/safety_link_decisions.yaml (ADR 0030). Everything else waits
+    as `needs_review`: list it with `review-safety`.
     """
     _setup_logging(verbose)
     from registry.lakehouse_report import safety_lines
@@ -655,6 +656,40 @@ def build_safety(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None
     ):
         typer.echo(f"Wrote {len(rows)} row(s) to {settings.table_ref(name)}")
     for line in safety_lines([s.model_dump() for s in built.summaries], built.recalls):
+        typer.echo(line)
+    for submission, record in built.unmatched_decisions:
+        typer.echo(
+            f"  WARNING  the decision on {submission} / {record} matches no link: check the "
+            "numbers, or openFDA no longer lists it"
+        )
+
+
+@app.command("review-safety")
+def review_safety(
+    device: Annotated[
+        str | None, typer.Option(help="List every waiting link of this one device.")
+    ] = None,
+    limit: Annotated[int, typer.Option(min=1, help="Links to print for each device.")] = 5,
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """List the recall and event links waiting for a person (ADR 0030). Writes nothing.
+
+    Record an answer in config/safety_link_decisions.yaml, then run `build-safety`.
+    """
+    _setup_logging(verbose)
+    from registry import tables
+    from registry.lakehouse_report import review_lines
+    from registry.spark_session import get_spark
+    from registry.transform import safety_links
+
+    settings = get_settings()
+    spark = get_spark(settings)
+    names = (safety_links.RECALLS_TABLE, safety_links.EVENTS_TABLE)
+    if not all(tables.table_exists(spark, settings, name) for name in names):
+        typer.echo("No safety tables yet. Run: uv run registry build-safety", err=True)
+        raise typer.Exit(code=1)
+    recalls, events = (tables.read_table(spark, settings, name).collect() for name in names)
+    for line in review_lines(recalls, events, limit=limit, device=device and device.upper()):
         typer.echo(line)
 
 

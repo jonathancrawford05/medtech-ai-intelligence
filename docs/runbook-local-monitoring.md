@@ -40,7 +40,7 @@ If a step failed, also read the end of the log: the filter hides most of a trace
 | 9 | `uv run registry build-mart -v` | Row count of `gold_mortality_relevant` (11 today) | The count drops without a seed change. |
 | 10 | `uv run registry monitor -v` | One of the four statuses below | Exit code 1 (history barrier). |
 | 11 | `uv run registry fetch-safety -v` | `Fetched ~443 of ~60,000 recall(s) …` and `Fetched N event report(s) for <mart rows> confirmed device(s)` | It exits 1 on any partial read and stores nothing. The leads are already recorded; re-run this step and step 12. |
-| 12 | `uv run registry build-safety -v` | `not checked 0` for recalls; the linked counts move by a few | A sudden drop, or a rise in `needs review only`: often a company recalling under a new name ([ADR 0029](adr/0029-a-product-code-alone-is-not-agreement.md)). `N older, back to <date>` counts devices no longer checked, usually because they left the mart. |
+| 12 | `uv run registry build-safety -v` | `not checked 0` for recalls; the linked counts move by a few | A sudden drop, or a rise in `needs review only`: often a company recalling under a new name ([ADR 0029](adr/0029-a-product-code-alone-is-not-agreement.md)). `N older, back to <date>` counts devices no longer checked, usually because they left the mart. `WARNING the decision on …` means an entry in `config/safety_link_decisions.yaml` matches no link. List what is waiting with `uv run registry review-safety` ([ADR 0030](adr/0030-decisions-on-links-waiting-for-review.md)). |
 | 13 | `uv run registry inspect` | Exit 0; GOLD section shows the confirmed devices, SAFETY the dated counts | Exit non-zero: read the flagged section. |
 
 **Do not run `monitor` before steps 3 to 8 have finished.** It records each snapshot pair
