@@ -32,8 +32,8 @@ studies:
     question: use_changes_outcome
     version_match: earlier
     version_basis: >-
-      The cleared device is eCARTv5. PMID 39405061 and PMID 40138535, by the same group, cite this
-      trial as a study of an earlier version.
+      The cleared device is eCARTv5. PMID 39405061, by the same group, cites this trial as a study
+      of an earlier version of eCART. PMID 40138535 does not say so directly.
     design: before_after
     design_detail: >-
       Four hospitals, the same 10 months in 2 consecutive years. Scores were hidden in the first
@@ -44,11 +44,14 @@ studies:
     result: 8.8% after vs 13.9% before; adjusted odds ratio 0.60 (95% CI 0.52 to 0.71)
     limits: >-
       Not randomised. Mortality also fell in the average-risk group not subject to the intervention
-      (0.49% vs 0.26%; adjusted odds ratio 0.53, 95% CI 0.41 to 0.74), so something other than the
-      score may explain part of the fall. The score came with a care protocol.
+      (0.26% after vs 0.49% before; adjusted odds ratio 0.53, 95% CI 0.41 to 0.74), so something
+      other than the score may explain part of the fall. The abstract prints these two figures in
+      the other order; the order here is inferred from the odds ratio. The score came with a care
+      protocol.
     interests: >-
-      One author has an ownership interest in AgileMD, which licenses eCART, and two have a patent
-      pending on risk algorithms. NIH funding.
+      One author has an ownership interest in AgileMD, which licenses eCART, and received funding
+      from Philips Healthcare. Two, including that author, received funding from EarlySense and have
+      a patent pending on risk algorithms. NIH funding.
     checked_against: abstract
     review: unreviewed
 
@@ -102,17 +105,18 @@ studies:
     review: unreviewed
 
   # ---- Epic Deterioration Index ----------------------------------------------------------
-  # K260008 is version 2, cleared 2026-09-18. No study below names a version, so none is "same".
+  # K260008 is version 2, cleared 2026-09-18: a LightGBM model with 195 inputs. No study below names
+  # a version. Two describe another model; for the other three, "earlier" is inferred from dates.
   - product: Epic Deterioration Index
     submission_numbers: [K260008]
     title: Implementation of an AI-Triggered Rapid Response - Association with Mortality
     pmid: 42932707
     year: 2026
     question: use_changes_outcome
-    version_match: not_stated
+    version_match: earlier
     version_basis: >-
-      The abstract names no version. The data end in August 2024; version 2 was cleared in
-      September 2026.
+      Inferred from dates: the data end in August 2024, and version 2 was cleared in September 2026.
+      The abstract names no version.
     design: before_after
     design_detail: Staggered introduction at 11 hospitals in one health system, 2022-2024
     sample_size: 23132
@@ -123,7 +127,9 @@ studies:
       (difference -4.5 points, 95% CI -5.6 to -3.5)
     limits: >-
       Not randomised. The score was tied to automatic rapid response alerts, so the two effects
-      cannot be separated. 46.6% of later encounters sent an alert.
+      cannot be separated. 46.6% of later encounters sent an alert. A secondary summary (2 Minute
+      Medicine) says the score was modified to leave out the Glasgow Coma Scale; the full paper was
+      not read.
     interests: Not stated in the PubMed record.
     checked_against: abstract
     review: unreviewed
@@ -136,16 +142,18 @@ studies:
     pmid: 38526472
     year: 2024
     question: use_changes_outcome
-    version_match: not_stated
+    version_match: earlier
     version_basis: >-
-      The paper names no version. The data end in November 2022; version 2 was cleared in
-      September 2026.
+      The paper describes another model: ordinal logistic regression with 31 inputs. FDA's Summary
+      for K260008 describes a LightGBM model with 195 inputs. The paper names no version.
     design: regression_discontinuity
     design_detail: Patients just above and just below the alert score, 4 units of one hospital
     sample_size: 963
     sample_unit: patients near the alert score, of 9,938 admitted
     outcome: Escalation of care (rapid response call, intensive care transfer or cardiac arrest)
-    result: 10.4 percentage points lower at the alert score (95% CI -20.1 to -0.8; P = .03)
+    result: >-
+      10.4 percentage points lower at the alert score (95% CI -20.1 to -0.8; P = .03). In-hospital
+      mortality: 0.4 points lower (95% CI -6.4 to 5.6; P = .88).
     limits: >-
       No significant reduction in in-hospital mortality was found. The result holds only for patients
       near the alert score, and the interval reached zero when a wider range was used. One hospital.
@@ -161,10 +169,10 @@ studies:
     pmid: 40865929
     year: 2025
     question: use_changes_outcome
-    version_match: not_stated
+    version_match: earlier
     version_basis: >-
-      The abstract names no version. It was published in August 2025; version 2 was cleared in
-      September 2026.
+      The paper describes another model: a proprietary ordinal regression model. FDA's Summary for
+      K260008 describes a LightGBM model with 195 inputs. The paper names no version.
     design: before_after
     design_detail: One 30-bed intermediate care unit, 111 days before and after
     sample_size: 301
@@ -177,7 +185,7 @@ studies:
       A small pilot in one unit with passive icons, not pop-up alerts. Too small to show a difference
       in deaths.
     interests: None declared. AHRQ funding.
-    checked_against: abstract
+    checked_against: full_text
     review: unreviewed
 
   - product: Epic Deterioration Index
@@ -186,10 +194,11 @@ studies:
     pmid: 39405061
     year: 2024
     question: predicts_outcome
-    version_match: not_stated
+    version_match: earlier
     version_basis: >-
-      The paper names no version and says the score had not been vetted by FDA. The data end in
-      November 2023; version 2 was cleared in September 2026.
+      Inferred from dates: the data end in November 2023, and version 2 was cleared in September
+      2026. The paper names no version. It says the score "has not been formally vetted", without
+      naming FDA there.
     design: cohort
     design_detail: Retrospective comparison of six scores at seven Yale New Haven hospitals, 2019-2023
     sample_size: 362926
@@ -211,19 +220,19 @@ studies:
     pmid: 41917292
     year: 2026
     question: predicts_outcome
-    version_match: not_stated
+    version_match: earlier
     version_basis: >-
-      The review names no version for the index studies. Its search ended in August 2025; version 2
-      was cleared in September 2026.
+      Inferred from dates: the search ended in August 2025, and version 2 was cleared in September
+      2026. The review names no version for the index studies.
     design: systematic_review
     design_detail: Seven external validations of the index, pooled with a random-effects model
     sample_size: 542983
-    sample_unit: patients in the seven index studies
+    sample_unit: encounters in the seven index studies (the abstract calls them patients)
     outcome: Clinical deterioration, defined differently in each study
-    result: Pooled AUROC 0.79 (95% CI 0.76 to 0.80)
+    result: Pooled AUROC 0.79 (95% CI 0.77 to 0.80 in the Results; the abstract gives 0.76 to 0.80)
     limits: >-
-      Results differed widely between sites (I2 of at least 93%), so the average may not hold at any
-      one of them. Two thirds of its patients come from the Yale comparison, PMID 39405061, which has its
+      Results differed widely between sites (I2 97.2%), so the average may not hold at any one of
+      them. Two thirds of its encounters come from the Yale comparison, PMID 39405061, which has its
       own entry here.
     interests: No conflict declared. NIH funding.
     checked_against: full_text
@@ -239,9 +248,11 @@ studies:
     year: 2025
     question: use_changes_outcome
     version_match: not_stated
-    version_basis: The abstract names no version or platform.
+    version_basis: The paper names the HemoSphere platform but no version.
     design: randomised_trial
-    design_detail: 28 hospitals, 2022-2024, intention to treat, against usual care
+    design_detail: >-
+      28 hospitals, 2022-2024, against usual care. 958 patients were randomised and 41 excluded,
+      leaving 917 in the intention-to-treat analysis.
     sample_size: 917
     sample_unit: patients (459 guided by the index, 458 usual care)
     outcome: Moderate-to-severe acute kidney injury within 7 days of surgery
@@ -250,8 +261,13 @@ studies:
       30-day mortality 1.1% vs 0.9%; risk ratio 1.35 (95% CI 0.36 to 5.10).
     limits: >-
       Few deaths (5 and 4), so it cannot settle mortality. Usual care varied between hospitals.
-    interests: Not stated in the PubMed record.
-    checked_against: abstract
+      20.7% of the index group were monitored with a finger cuff, while FDA's Summary for K183646
+      describes an arterial line. Blood pressure during surgery and adherence to the protocol were
+      not recorded.
+    interests: >-
+      Several authors report personal fees from Edwards, the manufacturer. The paper says Edwards
+      had no role in the study.
+    checked_against: full_text
     review: unreviewed
 
   - product: Hypotension Prediction Index
@@ -332,12 +348,16 @@ studies:
     sample_unit: patients
     outcome: Heart attack, cardiovascular death, death from any cause, and revascularisation
     result: >-
-      Values of 0.5 or less: adjusted hazard ratio 2.92 for cardiovascular death (P = 0.02) and 1.49 for
-      death from any cause (P = 0.045). Adding FFR-CT raised the C index by 0.012 to 0.783. The abstract
-      gives no intervals for these.
+      Against values above 0.80, adjusted hazard ratios for values of 0.50 or less: cardiovascular
+      death 2.92 (95% CI 1.19 to 7.19; P = 0.02); death from any cause 1.43 (95% CI 0.91 to 2.27; P
+      = 0.12). For values of 0.51 to 0.70: cardiovascular death 2.24 (95% CI 0.98 to 5.13; P =
+      0.06); death from any cause 1.49 (95% CI 1.01 to 2.20; P = 0.045). Adding FFR-CT raised the C
+      index for heart attack or cardiovascular death by 0.012 to 0.783.
     limits: >-
-      Doctors saw the results, which likely changed treatment. Smoking, family history and plaque burden
-      were not available. It did not test the plaque analysis.
+      Only 74 cardiovascular deaths. The abstract ties the 1.49 for death from any cause to values
+      of 0.5 or less; Table 2 and the Results give it for 0.51 to 0.70, as here. Doctors saw the
+      results, which likely changed treatment. Smoking, family history and plaque burden were not
+      available. It did not test the plaque analysis.
     interests: >-
       HeartFlow ran the FFR-CT analyses; the paper says it did not fund the study or analyse the data. Two
       authors are its employees and one has share options.
@@ -381,8 +401,8 @@ studies:
     question: predicts_outcome
     version_match: not_stated
     version_basis: >-
-      The abstract names no version. FDA's Summaries for K202280 and K242338 say the algorithms did not
-      change from the submission before.
+      The paper names Cleerly Labs but no version. FDA's Summaries for K202280 and K242338 say the
+      algorithms did not change from the submission before.
     design: cohort
     design_detail: International registry of patients with symptoms, 3-year follow-up
     sample_size: 1916
@@ -391,13 +411,15 @@ studies:
       Death, heart attack, stroke, heart failure, late revascularisation or hospital stay for unstable
       angina, combined
     result: >-
-      AUC 0.81 with the AI measures vs 0.79 with the usual CAD-RADS reading (P < 0.001). The abstract
-      gives no intervals.
+      AUC 0.81 (95% CI 0.76 to 0.86) with the AI measures added to the usual CAD-RADS reading, vs
+      0.79 (95% CI 0.74 to 0.84) with CAD-RADS alone (P < 0.001)
     limits: >-
-      A small gain on few events: 87 combined, of which 27 were death or heart attack. The abstract does
-      not name the software; the sponsor is Cleerly.
+      A small gain on few events: 87 combined, of which 27 were death or heart attack. The AI
+      analysis was done afterwards and clinicians did not see its result, so the study does not show
+      what using it would change.
     interests: >-
-      Sponsored by Cleerly. Authors include members of its advisory board, a consultant and a
-      shareholder.
-    checked_against: abstract
+      Sponsored by Cleerly. Two authors are affiliated with Cleerly, two are on its advisory board,
+      one is a consultant and one holds equity. Two report its research grants, one of them also an
+      advisory board member.
+    checked_against: full_text
     review: unreviewed

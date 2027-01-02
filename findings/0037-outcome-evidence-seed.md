@@ -11,28 +11,39 @@ Central, and on a **copy** of the lakehouse. Design:
 
 | Product | Does using it change outcomes? | Does it predict them? |
 |---|---|---|
-| eCART | 1 before-and-after study: mortality 8.8% vs 13.9%, but it also fell in untreated patients. Earlier version | 2 studies, cleared version: AUROC 0.895 and 0.828 |
-| Epic Deterioration Index | 3 studies: lower mortality (odds ratio 0.82); fewer escalations but no significant fall in mortality; no difference in a small pilot | 1 study (AUROC 0.808, below NEWS) and 1 review (0.79) |
+| eCART | 1 before-and-after study: mortality 8.8% vs 13.9%, but it also fell in patients the score was not used for. Earlier version | 2 studies, cleared version: AUROC 0.895 and 0.828 |
+| Epic Deterioration Index | 3 studies: lower mortality (odds ratio 0.82); fewer escalations but no significant fall in mortality; no difference in a small pilot. All earlier versions | 1 study (AUROC 0.808, below NEWS) and 1 review (0.79) |
 | Hypotension Prediction Index | 1 randomised trial: no significant difference. 1 review: no convincing reduction | None |
-| HeartFlow FFR-CT | 1 randomised trial: fewer needless catheterisations; deaths and heart attacks not reduced | 1 study: low values go with more deaths |
+| HeartFlow FFR-CT | 1 randomised trial: fewer needless catheterisations; deaths and heart attacks not reduced | 1 study: the lowest values (0.50 or less) go with more cardiovascular deaths |
 | Rothman Index | None | 1 study: AUROC 0.828, level with NEWS |
-| Cleerly Labs | None | 1 study: AUC 0.81 vs 0.79 for the usual reading |
+| Cleerly Labs | None | 1 study: AUC 0.81 with the AI measures added to the usual reading, 0.79 without |
 
 **No study here shows that the cleared version of a device lowers mortality.** The two that report lower
-mortality are not randomised. One tested an earlier version, and the other names none.
+mortality are not randomised. Both tested an earlier version; for the Epic study that is inferred from dates.
 
 ## Worth checking when you review
 
-- **Six entries were checked against the abstract only**, because the full text is not open: `35452010`,
-  `42932707`, `40865929`, `39746186`, `41949621` and `41324522`. Two of these do not show funding.
+- **Three entries were checked against the abstract only**, because the full text is not open: `35452010`,
+  `42932707` and `41949621`. `42932707` does not show funding.
+- **Nine entries were corrected on 2027-01-01** from the maintainer's list, and checked again. Two papers
+  refused automated download, so parts of them rest on the maintainer's reading:
+  - `39746186` (Las Palmas repository): the 958 randomised and 41 excluded, the 20.7% with a finger cuff, and
+    the HemoSphere platform. Passages in search results agree with the rest.
+  - `40865929` (`PMC12390366`): passages in search results confirm the ordinal model. The results match the
+    abstract.
+- **HeartFlow's abstract and Table 2 disagree** (`42770221`). The abstract ties the hazard ratio of 1.49 for
+  death from any cause to values of 0.5 or less. Table 2 and the Results give it for 0.51 to 0.70; at 0.50 or
+  less it is 1.43 (0.91 to 2.27), which is not significant. The entry follows Table 2.
 - **Cleerly:** the study is attached to `K190868`, `K202280` and `K242338`. FDA's Summaries say the
   algorithms did not change between them. `K261210` is left out: it is a separate module, cleared after the
   study was published.
-- **Epic:** no study names a version, so all five read `not_stated`.
+- **Epic:** all five read `earlier`, though no study names a version. `38526472` and `40865929` describe an
+  ordinal regression model, while FDA's Summary for `K260008` describes a LightGBM model with 195 inputs. For
+  `42932707`, `39405061` and `41917292`, `earlier` is inferred from dates.
 - **HeartFlow:** `earlier` is inferred from dates. Neither study tested the plaque analysis, which is why
   the two devices are in the mart.
 - **The Epic review overlaps the Yale comparison** (`39405061`), which supplies 362,926 of its 542,983
-  patients. Reviews are counted apart for this reason.
+  encounters. Reviews are counted apart for this reason.
 - **The Hypotension Prediction Index review cannot include the large trial:** it has 978 patients in all, and
   the trial has 917.
 - `39405061` has a published correction, to an author's name only.
