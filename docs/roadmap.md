@@ -173,6 +173,12 @@ source document and page.
 
 ---
 
+## Issue 6 — devices that change critical illness diagnosis
+
+**Status:** plan approved 2027-01-02, not built. A second curated list, beside the mortality mart,
+of devices that could change whether, when or at what stage a critical illness condition is diagnosed. Plan:
+[handoff](handoffs/issue-6-critical-illness.md).
+
 ## Definition of Done (every issue)
 
 - **TDD**: failing test first. Fixtures are **real** where a live source exists (record

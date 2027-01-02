@@ -358,6 +358,10 @@ findings/                        what was actually verified, and what was not
     "leads" means `gold_device_leads` only; (f) a run-log table so pairs with zero leads
     (and A→B→A→B) are recognised as done (ADR 0017 limitations).
 13. Phase 5 per the development plan (Databricks dry run).
+14. **Issue 6 — devices that change critical illness diagnosis.** Plan approved 2027-01-02, nothing built yet
+    ([handoff](docs/handoffs/issue-6-critical-illness.md),
+    [finding 0039](findings/0039-critical-illness-candidates.md)). The maintainer made the five
+    decisions in its section 9. **Next:** steps 1 and 2. Step 3, the first curation batch, waits for the maintainer.
 
 ---
 
