@@ -4,8 +4,11 @@
 Central, and on a **copy** of the lakehouse. Design:
 [ADR 0031](../docs/adr/0031-curated-outcome-evidence.md).
 
-**All 14 entries are unreviewed**, so the mart reads `none recorded` for all 52 devices. They come from
-12 papers and cover 9 devices.
+**13 of the 14 entries are confirmed**, by Jonathan Crawford on 2027-01-01. The Epic 11-hospital study
+(`42932707`) stays unreviewed: its full paper has not been read, and a published summary says the score was
+modified locally. The entries come from 12 papers and cover 10 devices.
+
+On a copy, `build-mart` then reads `recorded` for 10 devices and `none recorded` for 42.
 
 ## What the studies say
 
@@ -53,7 +56,7 @@ mortality are not randomised. Both tested an earlier version; for the Epic study
 
 - `build-mart` writes 52 rows, and every earlier column is unchanged. The 95 leads are identical and `monitor`
   appended nothing. `inspect` exits 0.
-- **Trial with every entry confirmed:** 9 devices read `recorded`. A wrong device number is listed as a
+- **Trial with every entry confirmed:** 10 devices read `recorded`. A wrong device number is listed as a
   warning. Going back to the real file restores the first result.
 - `build-safety` gives the same counts, and all 121 decided recall links carry their source.
 

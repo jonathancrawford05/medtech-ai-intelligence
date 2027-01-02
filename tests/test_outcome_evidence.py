@@ -182,7 +182,7 @@ class TestLoad:
 
 
 class TestTheRepoFile:
-    """The seed: 12 papers, drafted by an agent and waiting for the maintainer."""
+    """The seed: 12 papers, drafted by an agent and reviewed by the maintainer."""
 
     @pytest.fixture(scope="class")
     def rows(self):
@@ -200,6 +200,11 @@ class TestTheRepoFile:
         """K260008 is version 2, cleared 2026-09-18; the studies are older."""
         epic = [r for r in rows if r.submission_number == "K260008"]
         assert epic and all(r.version_match != "same" for r in epic)
+
+    def test_the_unread_epic_study_stays_out_of_the_counts(self, rows):
+        """The maintainer confirmed the rest and held this one: its paper is unread."""
+        waiting = {(r.submission_number, r.pmid) for r in rows if r.review == "unreviewed"}
+        assert waiting == {("K260008", "42932707")}
 
     def test_the_ecart_trial_says_untreated_patients_improved_too(self, rows):
         (trial,) = [r for r in rows if r.pmid == "35452010"]

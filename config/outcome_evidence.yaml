@@ -53,7 +53,9 @@ studies:
       from Philips Healthcare. Two, including that author, received funding from EarlySense and have
       a patent pending on risk algorithms. NIH funding.
     checked_against: abstract
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   - product: eCART
     submission_numbers: [K233253]
@@ -75,7 +77,9 @@ studies:
     interests: >-
       One author holds equity in AgileMD and two hold the eCART patent, with royalties. NIH funding.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   - product: eCART
     submission_numbers: [K233253]
@@ -102,7 +106,9 @@ studies:
       Two authors are inventors on the patent and receive royalties; one is employed by AgileMD and
       holds equity in it. NIH and BARDA funding.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   # ---- Epic Deterioration Index ----------------------------------------------------------
   # K260008 is version 2, cleared 2026-09-18: a LightGBM model with 195 inputs. No study below names
@@ -159,7 +165,9 @@ studies:
       near the alert score, and the interval reached zero when a wider range was used. One hospital.
     interests: One author reports grants from Google and Omada Health outside the work.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   - product: Epic Deterioration Index
     submission_numbers: [K260008]
@@ -186,7 +194,9 @@ studies:
       in deaths.
     interests: None declared. AHRQ funding.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   - product: Epic Deterioration Index
     submission_numbers: [K260008]
@@ -210,7 +220,9 @@ studies:
     limits: One health system. Clinicians could see this score, which may have changed the outcomes.
     interests: Two authors hold the patent on eCART, a competing score. NIH funding.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   - product: Epic Deterioration Index
     submission_numbers: [K260008]
@@ -236,7 +248,9 @@ studies:
       own entry here.
     interests: No conflict declared. NIH funding.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   # ---- Hypotension Prediction Index --------------------------------------------------------
   - product: Hypotension Prediction Index
@@ -268,7 +282,9 @@ studies:
       Several authors report personal fees from Edwards, the manufacturer. The paper says Edwards
       had no role in the study.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   - product: Hypotension Prediction Index
     submission_numbers: [K183646]
@@ -296,7 +312,9 @@ studies:
       One author is on the manufacturer's (Edwards) proctor staff; four received its funds for
       teaching.
     checked_against: abstract
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   # ---- HeartFlow -----------------------------------------------------------------------------
   - product: HeartFlow FFR-CT
@@ -328,7 +346,9 @@ studies:
       unknown; 323 patients had a successful FFR-CT. It did not test the plaque analysis.
     interests: Sponsored by HeartFlow. Several authors are its employees or received its grants.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   - product: HeartFlow FFR-CT
     submission_numbers: [K213857, K250902]
@@ -362,7 +382,9 @@ studies:
       HeartFlow ran the FFR-CT analyses; the paper says it did not fund the study or analyse the data. Two
       authors are its employees and one has share options.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   # ---- Rothman Index ---------------------------------------------------------------------------
   - product: Rothman Index
@@ -386,7 +408,9 @@ studies:
     limits: One health system. Clinicians could see this score, which may have changed the outcomes.
     interests: Two authors hold the patent on eCART, a competing score. NIH funding.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
 
   # ---- Cleerly -----------------------------------------------------------------------------------
   # Three of the four Cleerly submissions. K261210 (Cleerly Plaque 1.0) is a separate module, cleared
@@ -422,4 +446,6 @@ studies:
       one is a consultant and one holds equity. Two report its research grants, one of them also an
       advisory board member.
     checked_against: full_text
-    review: unreviewed
+    review: confirmed
+    reviewer: Jonathan Crawford
+    reviewed_on: 2027-01-01
