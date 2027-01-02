@@ -34,7 +34,7 @@ Two published sets, both read for this plan:
 
 | Condition | What the definition turns on | Excluded, and so worth watching | Device types that touch it |
 |---|---|---|---|
-| Cancer | Histology, invasion, stage and grade | In situ. Prostate: ABI below Gleason 7 or cT2b; CLHIA below T2 or Gleason 7. Thyroid below T2 | Mammography, lung nodule, prostate MRI, colonoscopy, skin, digital pathology |
+| Cancer | Histology, invasion, stage and grade | In situ. Prostate: ABI below both Gleason 7 and cT2b; CLHIA below both T2 and Gleason 7. Thyroid below T2 | Mammography, lung nodule, prostate MRI, colonoscopy, skin, digital pathology |
 | Heart attack | Symptoms, a biomarker rise, and new ECG or imaging changes. ABI sets troponin levels (T over 200 ng/L, I over 500 ng/L) | Angina; myocardial injury without infarction | ECG analysis |
 | Stroke | Brain tissue death with a lasting deficit. CLHIA: over 30 days, confirmed by imaging | TIA | CT and MRI triage, perfusion |
 | Coronary bypass | Having the surgery. ABI: through the breastbone | Angioplasty, under CLHIA's bypass definition; it has a separate one | FFR-CT, plaque analysis |
