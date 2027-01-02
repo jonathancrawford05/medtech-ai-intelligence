@@ -169,6 +169,16 @@ class Settings(BaseSettings):
         return self.config_dir / "outcome_evidence.yaml"
 
     @property
+    def critical_illness_definitions_path(self) -> Path:
+        """What each critical illness definition turns on (ADR 0033)."""
+        return self.config_dir / "critical_illness_definitions.yaml"
+
+    @property
+    def critical_illness_seed_path(self) -> Path:
+        """The hand-curated critical illness judgements (ADR 0033)."""
+        return self.config_dir / "critical_illness_seed.yaml"
+
+    @property
     def is_catalog_mode(self) -> bool:
         return self.storage_mode is StorageMode.CATALOG
 
