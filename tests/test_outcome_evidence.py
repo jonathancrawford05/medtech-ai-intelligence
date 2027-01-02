@@ -202,9 +202,9 @@ class TestTheRepoFile:
         assert epic and all(r.version_match != "same" for r in epic)
 
     def test_the_unread_epic_study_stays_out_of_the_counts(self, rows):
-        """The maintainer confirmed the rest and held this one: its paper is unread."""
+        """Held until its full paper shows whether the score was modified locally (finding 0037)."""
         waiting = {(r.submission_number, r.pmid) for r in rows if r.review == "unreviewed"}
-        assert waiting == {("K260008", "42932707")}
+        assert ("K260008", "42932707") in waiting  # other drafts may wait too (ADR 0031)
 
     def test_the_ecart_trial_says_untreated_patients_improved_too(self, rows):
         (trial,) = [r for r in rows if r.pmid == "35452010"]
