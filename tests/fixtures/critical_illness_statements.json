@@ -1,0 +1,480 @@
+[
+ {
+  "submission_number": "K181704",
+  "device_name": "Transpara",
+  "applicant_resolved": "ScreenPoint Medical",
+  "decision_date": "2018-11-21",
+  "product_code": "QDQ",
+  "intended_use_text": "The ScreenPoint TransparaTM system is intended for use as a concurrent reading aid for physicians interpreting screening mammograms, to identify regions suspicious for breast cancer and assess their likelihood of malignancy. Output of the device includes marks placed on suspicious soft tissue lesions and suspicious calcifications; region-based scores, displayed upon the physician's query, indicating the likelihood that cancer is present in specific regions; and an overall score indicating the likelihood that cancer is present on the mammogram. Patient management decisions should not be made solely on the basis of analysis by TransparaTM.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181704.pdf"
+ },
+ {
+  "submission_number": "K211678",
+  "device_name": "Lunit INSIGHT MMG",
+  "applicant_resolved": "Lunit",
+  "decision_date": "2021-11-17",
+  "product_code": "QDQ",
+  "intended_use_text": "Lunit INSIGHT MMG is a radiological Computer-Assisted Detection and Diagnosis (CADe/x) software device based on an artificial intelligence algorithm intended to aid in the detection, localization, and characterization of suspicious areas for breast cancer on mammograms from compatible FFDM systems. As an adjunctive tool, the device is intended to be viewed by interpreting physicians after completing their initial read. It is not intended as a replacement for a complete physician's review or their clinical judgement that takes into account other relevant information from the image or patient history. Lunit INSIGHT MMG uses screening mammograms of the female population.",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211678.pdf"
+ },
+ {
+  "submission_number": "K213686",
+  "device_name": "SKOUT Software",
+  "applicant_resolved": "Iterative Scopes",
+  "decision_date": "2022-08-12",
+  "product_code": "QNP",
+  "intended_use_text": "Indications for Use The SKOUTTM system is a software device designed to detect potential colorectal polyps in real time during colonoscopy examinations. It is indicated as a computer-aided detection tool providing colorectal polyps location information to assist qualified and trained gastroenterologists in identifying potential colorectal polyps during colonoscopy examinations in adult patients undergoing colorectal cancer screening or surveillance. The SKOUTTM system is only intended to assist the gastroenterologist in identifying suspected colorectal polyps and the gastroenterologist is responsible for reviewing SKOUTTM suspected polyp areas and confirming the presence or absence of a polyp based on their own medical judgment. SKOUTTM is not intended to replace a full patient evaluation, nor is it intended to be relied upon to make a primary interpretation of endoscopic procedures, medical diagnosis, or recommendations of treatment/course of action for patients. SKOUTTM is indicated for white light colonoscopy only.",
+  "intended_use_pages": [
+   5
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213686.pdf"
+ },
+ {
+  "submission_number": "K211951",
+  "device_name": "GI Genius",
+  "applicant_resolved": "Cosmo Artificial Intelligence - AI",
+  "decision_date": "2021-07-23",
+  "product_code": "QNP",
+  "intended_use_text": "The GI Genius System is a computer-assisted reading tool designed to aid endoscopists in detecting colonic mucosal lesions (such as polyps and adenomas) in real time during standard white-light endoscopy examinations of patients undergoing screening and surveillance endoscopic mucosal evaluations. The GI Genius computer-assisted detection device is limited for use with standard white-light endoscopy imaging only. This device is not intended to replace clinical decision making.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211951.pdf"
+ },
+ {
+  "submission_number": "K161201",
+  "device_name": "ClearRead CT",
+  "applicant_resolved": "RIVERAIN TECHNOLOGIES",
+  "decision_date": "2016-09-09",
+  "product_code": "OEB",
+  "intended_use_text": "ClearRead CTTM is comprised of computer assisted reading tools designed to aid the radiologist in the detection of pulmonary nodules during review of CT examinations of the chest on an asymptomatic population. The ClearRead CT requires both lungs be in the field of view. ClearRead CT provides adjunctive information and is not intended to be used without the original CT series.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K161201.pdf"
+ },
+ {
+  "submission_number": "K202300",
+  "device_name": "Optellum Virtual Nodule Clinic, Optellum software, Optellum platform",
+  "applicant_resolved": "Optellum",
+  "decision_date": "2021-03-05",
+  "product_code": "POK",
+  "intended_use_text": "This section describes Virtual Nodule Clinic's intended use, including a general description of the diseases or conditions that the device will diagnose and of the patient population for which the device is intended. It also compares VNC's intended use to that of the predicate device. 5.6.1 Indications for Use statement Virtual Nodule Clinic (VNC) is a software device used in the tracking, assessment and characterization of incidentally detected pulmonary nodules. VNC includes a computer-aided diagnosis (CADx) function, available only to pulmonologists and radiologists. This automatically analyzes user-selected regions of interest (ROI) within lung CT data to provide volumetric and computer analysis based on morphological characteristics. Using only imaging features extracted from the CT image data, an artificial intelligence algorithm calculates a single value, the LCP-CNN score, which is displayed to the user. The LCP-CNN score is analyzed relative to LCP-CNN scores generated on a database of cases with known ground-truth using a histogram display format. The LCP-CNN score may be useful in the characterization of pulmonary nodules during image interpretation and may be used as one input to clinical decision making when following published clinical guidelines. VNC's LCP-CNN score is indicated for the evaluation of incidentally detected solid and semi-solid pulmonary nodules of diameter 5-30mm in patients aged 35 years or above. In cases where multiple abnormalities are present, VNC's LCP-CNN score can be used to assess each abnormality independently. Note that LCP-CNN is not indicated for lung cancer screening nor is it indicated for nodules of pure ground glass opacity. In addition, high contrast CT images were not used in clinical validation (as measured as >300HU median attenuation in the aortic arch) and the validation data also excluded CT images with only calcified nodules (since these are typically considered to be benign), with implants, motion artifacts, missing slices, or cases with greater than 5 nodules. Finally, the validation data excluded patients with history of cancer of less than 5 years to avoid the presence of metastatic lesions.",
+  "intended_use_pages": [
+   8
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202300.pdf"
+ },
+ {
+  "submission_number": "K241770",
+  "device_name": "Prostate MR AI (VA10A)",
+  "applicant_resolved": "Siemens Healthineers",
+  "decision_date": "2025-03-05",
+  "product_code": "QDQ",
+  "intended_use_text": "Prostate MR AI is a plug-in Radiological Computer Assisted Detection and Diagnosis Software device intended to be used • with a separate hosting application • as a concurrent reading aid to assist radiologists in the interpretation of a prostate MRI examination acquired according to the PI-RADS standard • in adult men (40 years and older) with suspected cancer in treatment naïve prostate glands The plug-in software analyzes non-contrast T2 weighted (T2W) and diffusion weighted image (DWI) series to segment the prostate gland and to provide an automatic detection and segmentation of regions suspicious for cancer. For each suspicious region detected, the algorithm moreover provides a lesion Score, by way of PI-RADS interpretation suggestion. Outputs of the device should be interpreted consistently with ACR recommendations using all available MR data (e.g., dynamic contrast enhanced images [if available]). Patient management decisions should not be made solely based on analysis by the Prostate MR AI algorithm.",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241770.pdf"
+ },
+ {
+  "submission_number": "K241232",
+  "device_name": "Galen Second Read",
+  "applicant_resolved": "Ibex Medical Analytics",
+  "decision_date": "2025-01-24",
+  "product_code": "QPN",
+  "intended_use_text": "GalenTM Second ReadTM is a software only device intended to analyze scanned histopathology whole slide images (WSIs) from prostate core needle biopsies (PCNB) prepared from hematoxylin & eosin (H&E) stained formalin-fixed paraffin embedded (FFPE) tissue. The device is intended to identify cases initially diagnosed as benign for further review by a pathologist. If GalenTM Second ReadTM detects tissue morphology suspicious for prostate adenocarcinoma (AdC), it provides case- and slide-level alerts (flags) which includes a heatmap of tissue areas in the WSI that is likely to contain cancer. GalenTM Second ReadTM is intended to be used with slide images digitized with Philips Ultra Fast Scanner and visualized using the GalenTM Second ReadTM user interface. GalenTM Second ReadTM outputs are not intended to be used on a standalone basis for diagnosis, to rule out prostatic AdC or to preclude pathological assessment of WSIs according to the standard of care.",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241232.pdf"
+ },
+ {
+  "submission_number": "K221624",
+  "device_name": "Avenda Health AI Prostate Cancer Planning Software",
+  "applicant_resolved": "Avenda Health",
+  "decision_date": "2022-11-22",
+  "product_code": "POK",
+  "intended_use_text": "The Avenda Health AI Prostate Cancer Planning Software is an artificial intelligence (AI)-based decision support software, indicated as an adjunct to the review of magnetic resonance (MR) prostate images and biopsy findings in the prostate oncological workflow. The Avenda Health AI Prostate Cancer Planning Software is designed to support the prostate oncological workflow by helping the user with the segmentation of MR image features, including the prostate; in the evaluation, quantification, and documentation of lesions; and in pre-planning for diagnostic and interventional procedures such as biopsy and/or soft tissue ablation. The device is intended to be used by physicians trained in the oncological workflow in a clinical setting for planning and guidance for clinical, interventional, diagnostic, and/or treatment procedures of the prostate. The Avenda Health AI Prostate Cancer Planning Software's lesion characterization functions are intended for use on patients with a pathology-confirmed Gleason Grade Group (GGG) ≥ 2 lesion and for whom corresponding biopsy coordinate information have been uploaded. These functions are indicated for the evaluation of the extent of known disease. Extent of known disease refers to the boundary of a pathology confirmed lesion of GGG ≥ 2 for a particular patient. Specifically, using prostate MR images, biopsy, pathology, and clinical data, the device creates and displays a cancer map that assigns a probability to each voxel within the prostate, indicating its probability for containing clinically significant prostate cancer (csPCa, defined as GGG ≥ 2 ). A user selects a threshold for the cancer map to create a boundary of the lesion. The lesion boundary is assigned an Encapsulation Confidence Score indicating the confidence that all csPCa is encapsulated within the boundary. The Encapsulation Confidence Score is from a lookup table generated by a database of cases with known ground-truth. When interpreted by a trained physician, this information may be useful in supporting lesion characterization and subsequent patient management. The Avenda Health AI Prostate Planning Software may also be used as a medical image application, for the viewing, manipulation, 3D-visualization, and comparison of MR prostate images. The images can be viewed in a number of output formats including volume rendering. It enables visualization of information that would otherwise have to be visually compared disjointedly.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221624.pdf"
+ },
+ {
+  "submission_number": "K190442",
+  "device_name": "Koios DS for Breast",
+  "applicant_resolved": "Koios Medical",
+  "decision_date": "2019-07-03",
+  "product_code": "POK",
+  "intended_use_text": "Koios Decision Support (DS) for Breast is a software application designed to assist trained interpreting physicians in analyzing the breast ultrasound images of patients with soft tissue breast lesions who are being referred for further diagnostic ultrasound examination. Koios DS for Breast is a machine learning-based decision support system, indicated as an adjunct to diagnostic ultrasound for breast cancer. Koios DS for Breast automatically classifies user-selected region(s) of interest (ROIs) containing a breast lesion into four BI-RADS-aligned categories (Benign, Probably Benign, Suspicious, Probably Malignant), and displays a continuous graphical confidence level indicator of where the lesion falls across all categories. Koios DS for Breast also automatically classifies lesion shape and orientation according to BI-RADS descriptors. The software requires a user to select up to two ROIs, from up to two orthogonal views, that represent a single lesion to be selected and processed. When utilized by an interpreting physician who has completed the prescribed training, this device provides information that may be useful in rendering an accurate diagnosis. Patient management decisions should not be made solely on the results of the Koios DS for Breast analysis. This device is intended to help trained interpreting physicians improve their overall accuracy as well as reduce inter- and intra-operator variability. Koios DS for Breast may also be used as an image viewer of multi-modality digital images, including ultrasound and mammography. The software includes tools that allow users to adjust, measure and document images, and output into a structured report. Limitations: Koios DS for Breast is not to be used on sites of post-surgical excision, or images with doppler, elastography, or other overlays present in them. Koios DS for Breast is not intended for the primary interpretation of digital mammography images. Koios DS for Breast is not intended for use on mobile devices.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf19/K190442.pdf"
+ },
+ {
+  "submission_number": "K203517",
+  "device_name": "Saige-Q",
+  "applicant_resolved": "DeepHealth",
+  "decision_date": "2021-04-16",
+  "product_code": "QFM",
+  "intended_use_text": "Indications for Use Saige-Q is a software workflow tool designed to aid radiologists in prioritizing exams within the standard-of-care image worklist for compatible full-field digital mammography (FFDM) and digital breast tomosynthesis (DBT) screening mammograms. Saige-Q uses an artificial intelligence algorithm to generate a code for a given mammogram, indicative of the software's suspicion that the mammogram contains at least one suspicious finding. Saige-Q makes the assigned codes available to a PACS/EPR/RIS/workstation for worklist prioritization or triage. Saige-Q is intended for passive notification only and does not provide any diagnostic information beyond triage and prioritization. Thus, it is not intended to replace the review of images or be used on a stand-alone basis for clinical decision-making. The decision to use Saige-Q codes and how to use those codes is ultimately up to the interpreting radiologist. The interpreting radiologist is responsible for reviewing each exam on a diagnostic viewer and evaluating each patient according to the current standard of care.",
+  "intended_use_pages": [
+   5
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf20/K203517.pdf"
+ },
+ {
+  "submission_number": "K183285",
+  "device_name": "cmTriage",
+  "applicant_resolved": "CureMetrix",
+  "decision_date": "2019-03-08",
+  "product_code": "QFM",
+  "intended_use_text": "Indications for Use cmTriage is a passive notification for prioritization-only, parallel-workflow software tool used by radiologists to prioritize specific patients within the standard-of-care image worklist for 2D FFDM screening mammograms. cmTriage uses an artificial intelligence algorithm to analyze 2D FFDM screening mammograms and flags those that are suggestive of the presence of at least one suspicious finding at the exam level. These flags are viewed by the radiologist via their Picture Archiving and Communication System (PACS) worklist. The decision to use cmTriage codes and how to use cmTriage codes is ultimately up to the radiologist. cmTriage does not send a proactive alert directly to the radiologist. Radiologists are responsible for reviewing each exam on a diagnostic viewer according to the current standard of care. cmTriage is limited to the categorization of exams, does not provide any diagnostic information beyond triage and prioritization, does not remove images from the radiologist's worklist, and should not be used in lieu of full patient evaluation, or relied upon to make or confirm diagnosis. cmTriage is for prescription use only.",
+  "intended_use_pages": [
+   5
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183285.pdf"
+ },
+ {
+  "submission_number": "K260714",
+  "device_name": "MammoScreen® (5)",
+  "applicant_resolved": "Therapixel",
+  "decision_date": "2026-06-26",
+  "product_code": "QDQ",
+  "intended_use_text": "MammoScreen® 4 is a concurrent reading and reporting aid for physicians interpreting screening mammograms. It is intended for use with compatible full-field digital mammography and digital breast tomosynthesis systems. The device can also use compatible prior examinations in the analysis. Output of the device includes graphical marks of findings as soft-tissue lesions or calcifications on mammograms along with their level of suspicion scores. The lesion type is characterized as mass/asymmetry, distortion, or calcifications for each detected finding. The level of suspicion score is expressed at the finding level, for each breast, and overall for the mammogram. MammoScreen® 5 is a concurrent reading and reporting aid for physicians interpreting screening mammograms. It is intended for use with compatible full-field digital mammography and digital breast tomosynthesis systems. The device can also use compatible prior examinations in the analysis. Output of the device includes graphical marks of findings as soft-tissue lesions or calcifications on mammograms along with their level of suspicion scores. The lesion type is characterized as mass/asymmetry, distortion, or calcifications for each detected finding. The level of suspicion score is expressed at the finding level, for each breast, and overall for the mammogram. Identical\n\n2",
+  "intended_use_pages": [
+   8,
+   9
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260714.pdf"
+ },
+ {
+  "submission_number": "K193658",
+  "device_name": "Viz ICH",
+  "applicant_resolved": "Viz.ai",
+  "decision_date": "2020-03-18",
+  "product_code": "QAS",
+  "intended_use_text": "Viz ICH is a notification-only, parallel workflow tool for use by hospital networks and trained clinicians to identify and communicate images of specific patients to a specialist, independent of standard of care workflow. Viz ICH uses an artificial intelligence algorithm to analyze images for findings suggestive of a prespecified clinical condition and to notify an appropriate medical specialist of these findings in parallel to standard of care image interpretation. Identification of suspected findings is not for diagnostic use beyond notification. Specifically, the device analyzes non-contrast CT images of the brain acquired in the acute setting, and sends notifications to a neurovascular or neurosurgical specialist that a suspected intracranial hemorrhage has been identified and recommends review of those images. Images can be previewed through a mobile application. Images that are previewed through the mobile application may be compressed and are for informational purposes only and not intended for diagnostic use beyond notification. Notified clinicians are responsible for viewing non-compressed images on a diagnostic viewer and engaging in appropriate patient evaluation and relevant discussion with a treating physician before making care-related decisions or requests. Viz ICH is limited to analysis of imaging data and should not be used in-lieu of full patient evaluation or relied upon to make or confirm diagnosis. Viz ICH is contraindicated for analyzing non-contrast CT scans that are acquired on scanners from manufacturers other than General Electric (GE) or its subsidiaries (i.e. GE Healthcare). This contraindication applies to NCCT scans that conform to all applicable Patient Inclusion Criteria, are of adequate technical image quality, and would otherwise be expected to be analyzed by the device for a suspected ICH.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf19/K193658.pdf"
+ },
+ {
+  "submission_number": "K223042",
+  "device_name": "Viz LVO ContaCT",
+  "applicant_resolved": "Viz.ai",
+  "decision_date": "2022-10-21",
+  "product_code": "QAS",
+  "intended_use_text": "Viz LVO is a notification-only, parallel workflow tool for use by hospital networks and trained clinicians to identify and communicate images of specific patients to a specialist, independent of standard of care workflow. Viz LVO uses an artificial intelligence algorithm to analyze images for findings suggestive of a pre-specified clinical condition and to notify an appropriate medical specialist of these findings in parallel to standard of care image interpretation. Identification of suspected findings is not for diagnostic use beyond notification. Specifically, the device analyzes CT angiogram images of the brain acquired in the acute setting, and sends notifications to a neurovascular specialist that a suspected large vessel occlusion has been identified and recommends review of those images. Images can be previewed through a mobile application. Viz LVO is intended to analyze terminal ICA and MCA-M1 vessels for LVOs. Images that are previewed through the mobile application are compressed and are for informational purposes only and not intended for diagnostic use beyond notification. Notified clinicians are responsible for viewing non-compressed images on a diagnostic viewer and engaging in appropriate patient evaluation and relevant discussion with a treating physician before making care-related decisions or requests. Viz LVO is limited to analysis of imaging data and should not be used in-lieu of full patient evaluation or relied upon to make or confirm diagnosis.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223042.pdf"
+ },
+ {
+  "submission_number": "K200941",
+  "device_name": "Rapid LVO",
+  "applicant_resolved": "iSchemaView",
+  "decision_date": "2020-07-09",
+  "product_code": "QAS",
+  "intended_use_text": "Rapid LVO is a radiological computer aided triage and notification software indicated for use in the analysis of CTA head images. The device is intended to assist hospital networks and trained radiologists in workflow triage by flagging and communication of suspected positive Large Vessel Occlusion (LVO) findings in head CTA images. Rapid LVO uses a software algorithm to analyze images and highlight cases with suspected LVO on a server or standalone desktop application in parallel to the ongoing standard of care image interpretation. The user is presented with notifications for cases with suspected LVO findings. Notifications include compressed preview images, that are meant for informational purposes only and not intended for diagnostic use beyond notification. The device does not alter the original medical image and is not intended to be used as a diagnostic device. The results of Rapid LVO are intended to be used in conjunction with other patient information and based on professional judgment, to assist with triage /prioritization of medical images. Notified clinicians are responsible for viewing full images per the standard of care. Contraindications/Exclusions/Cautions: • Rapid LVO is one input to physician diagnosis for patients undergoing screening for acute ischemic stroke. • Excessive patient motion may lead to artifacts that make the scan technically inadequate. • Identification of suspected findings is not for diagnostic use beyond notification. Images that are previewed through email and the mobile application are compressed and are for informational purposes only and not intended for diagnostic use beyond notification. • Notified clinicians are responsible for viewing non-compressed images on a diagnostic viewer and engaging in appropriate patient evaluation and relevant discussion with a treating physician before making care-related decisions or requests.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200941.pdf"
+ },
+ {
+  "submission_number": "K200760",
+  "device_name": "Rapid ASPECTS",
+  "applicant_resolved": "iSchemaView",
+  "decision_date": "2020-06-26",
+  "product_code": "POK",
+  "intended_use_text": "Rapid ASPECTS is a computer-aided diagnosis (CADx) software device used to assist the clinician in the assessment and characterization of brain tissue abnormalities using CT image data. The Software automatically registers images and segments and analyzes ASPECTS Regions of lnterest (ROIs). Rapid ASPECTS extracts image data for the ROI(s) to provide analysis and computer analytics based on morphological characteristics. The imaging features are then synthesized by an artificial intelligence algorithm into a single ASPECT (Alberta Stroke Program Early CT) Score. Rapid ASPECTS is indicated for evaluation of patients presenting for diagnostic imaging workup with known MCA or ICA occlusion, for evaluation of extent of disease. Extent of disease refers to the number of ASPECTS regions affected which is reflected in the total score. This device provides information that may be useful in the characterization of early ischemic brain tissue injury during image interpretation (within 6 hours). Rapid ASPECTS provides a comparative analysis to the ASPECTS standard of care radiologist assessment using the ASPECTS atlas definitions and atlas display including highlighted ROIs and numerical scoring. Limitations: 1. Rapid ASPECTS is not intended for primary interpretation of CT images, it is used to assist physician evaluation. 2. Rapid ASPECTS has been validated in patients with known MCA or ICA Occlusion prior to ASPECT scoring. 3. Use of the Rapid ASPECTS Module in clinical settings other than early brain ischemia (within 6 hours) caused by known ICA or MCA occlusions has not been tested. 4. Rapid ASPECTS has been validated and is intended to be used on GE Lightspeed VCT Scanners.",
+  "intended_use_pages": [
+   6
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200760.pdf"
+ },
+ {
+  "submission_number": "K182130",
+  "device_name": "iSchemaView RAPID",
+  "applicant_resolved": "iSchemaView",
+  "decision_date": "2018-12-27",
+  "product_code": "LLZ",
+  "intended_use_text": "iSchemaView's RAPID is an image processing software package to be used by trained professionals, including but not limited to physicians and medical technicians. The software runs on a standard off-the-shelf computer or a virtual platform, such as VMware, and can be used to perform image viewing, processing and analysis of images. Data and images are acquired through DICOM compliant imaging devices. The iSchemaView RAPID provides both viewing and analysis capabilities for functional and dynamic imaging datasets acquired with CT Perfusion (CT-P), CT Angiography (CTA), and MRI including a Diffusion Weighted MRI (DWI) Module and a Dynamic Analysis Module (dynamic contrast-enhanced imaging data for MRI and CT). The DWI Module is used to visualize local water diffusion properties from the analysis of diffusion - weighted MRI data. The Dynamic Analysis Module is used for visualization and analysis of dynamic imaging data, showing properties of changes in contrast over time. This functionality includes calculation of parameters related to tissue flow (perfusion) and tissue blood volume. RAPID CT-Perfusion and RAPID MR-Perfusion can be used by physicians to aid in the selection of acute stroke patients (with known occlusion of the intracranial internal carotid artery or proximal middle cerebral artery) for endovascular thrombectomy. Instructions for use of contrast agents for this indication can be found in Appendix A of the User's Manual. Additional information for safe and effective drug use is available in product- specific iodinated CT and gadolinium-based MR contrast drug labeling. In addition to the RAPID imaging criteria, patients must meet the clinical requirements for thrombectomy, as assessed by the physician, and have none of the following contraindications or exclusions.",
+  "intended_use_pages": [
+   6
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182130.pdf"
+ },
+ {
+  "submission_number": "K180161",
+  "device_name": "Viz CTP",
+  "applicant_resolved": "Viz.ai",
+  "decision_date": "2018-04-20",
+  "product_code": "LLZ",
+  "intended_use_text": "Viz CTP is an image processing software package to be used by trained professionals, including but not limited to physicians and medical technicians. The software runs on a standard \"off-the-shelf\" computer or a virtual platform, such as VMware, and can be used to perform image processing, analysis, and communication of computed tomography (CT) perfusion scans of the brain. Data and images are acquired through DICOM-compliant imaging devices. Viz CTP provides both analysis and communication capabilities for dynamic imaging datasets that are acquired with CT Perfusion imaging protocols. Analysis includes calculation of parameters related to tissue flow (perfusion) and tissue blood volume. Results of image processing which include CT perfusion parameter maps generated from a raw CTP scan are exported in the standard DICOM format and may be viewed on existing radiological imaging viewers.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180161.pdf"
+ },
+ {
+  "submission_number": "K213857",
+  "device_name": "HeartFlow Analysis",
+  "applicant_resolved": "HeartFlow",
+  "decision_date": "2022-10-14",
+  "product_code": "PJA",
+  "intended_use_text": "The HeartFlow Analysis is an AI-based medical device software for the clinical quantitative and qualitative analysis of previously acquired Computed Tomography DICOM data for patients with suspected coronary artery disease. It provides anatomic data, plaque identification and characterization, as well as the calculations of FFRCT, a coronary physiological simulation, computed from simulated pressure, velocity and blood flow information obtained from a 3D computer model generated from static coronary CT images. The HeartFlow Analysis is intended to support the risk assessment and functional evaluation of coronary artery disease. The HeartFlow Analysis is provided to support qualified clinicians to aid in the evaluation and risk assessment of coronary artery disease. The HeartFlow Analysis is intended to be used by qualified clinicians in conjunction with the patient's clinical history, symptoms, and other diagnostic tests, as well as the clinician's professional judgment. 6",
+  "intended_use_pages": [
+   5
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213857.pdf"
+ },
+ {
+  "submission_number": "K190868",
+  "device_name": "Cleerly Labs",
+  "applicant_resolved": "Cleerly",
+  "decision_date": "2019-11-05",
+  "product_code": "LLZ",
+  "intended_use_text": "Cleerly Labs is a web-based software application that is intended to be used by trained medical professionals as an interactive tool for viewing and analyzing cardiac computed tomography (CT) data for determining the presence and extent of coronary plaques and stenosis in patients who underwent Coronary Computed Tomography Angiography (CCTA) for evaluation of CAD or suspected CAD. This software post processes CT images obtained using any Computed Tomography (CT) scanner. The software provides tools for the measurement and visualization of coronary arteries. The software is not intended to replace the skill and judgment of a qualified medical practitioner and should only be used by people who have been appropriately trained in the software's functions, capabilities and limitations. Users should be aware that certain views make use of interpolated data. This is data that is created by the software based on the original data set. Interpolated data may give the appearance of healthy tissue in situations where pathology that is near or smaller than the scanning resolution may be present.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf19/K190868.pdf"
+ },
+ {
+  "submission_number": "K231335",
+  "device_name": "Cleerly ISCHEMIA",
+  "applicant_resolved": "Cleerly",
+  "decision_date": "2023-09-08",
+  "product_code": "QXZ",
+  "intended_use_text": "Cleerly ISCHEMIA analysis software is an automated machine learning- based decision support tool, indicated as a diagnostic aid for patients undergoing CT analysis using Cleerly Labs software. When utilized by an interpreting healthcare provider, this software tool provides information that may be useful in detecting likely ischemia associated with coronary artery disease. Patient management decisions should not be made solely on the results of the Cleerly ISCHEMIA analysis.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231335.pdf"
+ },
+ {
+  "submission_number": "K192442",
+  "device_name": "FFRangio",
+  "applicant_resolved": "CathWorks",
+  "decision_date": "2019-12-09",
+  "product_code": "QEK",
+  "intended_use_text": "CathWorks FFRangioTM is a software device for the clinical quantitative and qualitative analysis of previously acquired angiography DICOM data for patients with coronary artery disease. It provides FFRangioTM, a mathematically derived quantity, computed from simulated blood flow information obtained from a 3D computer model, generated from coronary angiography images. FFRangioTM analysis is intended to support the functional evaluation of coronary artery disease. The results of this analysis are provided as a supportive aid for qualified clinicians in the evaluation and assessment of coronary arteries physiology. The results of CathWorks FFRangioTM are intended to be used by qualified clinicians in conjunction with the patient's clinical history, symptoms, and other diagnostic tests, as well as the clinician's professional evaluation.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192442.pdf"
+ },
+ {
+  "submission_number": "K242240",
+  "device_name": "CaRi-Plaque",
+  "applicant_resolved": "Caristo Diagnostics",
+  "decision_date": "2025-02-20",
+  "product_code": "LLZ",
+  "intended_use_text": "CaRi-Plaque is intended to provide an optimized non-invasive application to analyze coronary anatomy and pathology and aid in determining treatment paths from a set of Computed Tomography (CT) Angiographic images. CaRi-Plaque is a web-based image processing application. It is a non-invasive diagnostic reading software intended for use as an interactive tool for viewing and analyzing cardiac CT data for determining the presence and extent of coronary plaques and luminal stenoses. CaRi-Plaque is intended for use by internal operators who have been appropriately trained in the software's functions, capabilities and limitations. Users should be aware that certain views make use of interpolated data. This is data that is created by the software based on the original data set. Interpolated data may give the appearance of healthy tissue in situations where pathology may be present that is near or smaller than the scanning resolution. The analysis results produced by the software and provided to the Healthcare Professional are not intended to replace the skill and judgment of a qualified medical practitioner. The analysis results should be reviewed with other clinical information which may include but is not limited to: The patient's original CT images, clinical history, symptoms, clinical risk factors, results of other diagnostic tests, and the clinical judgement of appropriately qualified Healthcare Professionals.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242240.pdf"
+ },
+ {
+  "submission_number": "K241245",
+  "device_name": "EchoSolv AS",
+  "applicant_resolved": "Echo IQ",
+  "decision_date": "2024-10-04",
+  "product_code": "POK",
+  "intended_use_text": "EchoSolv AS is a machine learning (ML) and artificial intelligence (AI) -based decision support software indicated for use as an adjunct to echocardiography for assessment of severe aortic stenosis (AS). When utilized by an interpreting physician, this device provides information to facilitate rendering an accurate diagnosis of AS. Patient management decisions should not be made solely on the results of the EchoSolv AS analysis. EchoSolv AS includes both the algorithm based AS phenotype analysis, and the application of recognized Aortic Stenosis clinical practice guidelines. Limitations: EchoSolv AS is not intended for patients under the age of 18 years or those who have previously undergone aortic valve replacement surgery. 6.",
+  "intended_use_pages": [
+   6
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241245.pdf"
+ },
+ {
+  "submission_number": "K243229",
+  "device_name": "Bunkerhill AVC",
+  "applicant_resolved": "BunkerHill Health",
+  "decision_date": "2025-01-27",
+  "product_code": "JAK",
+  "intended_use_text": "Form Approved: 0MB No. 0910-0120 Expiration Date: 07/31/2026 See PRA Statement below. I DEPARTMENT OF HEAL TH AND HUMAN SERVICES =============== Submission Number (if known) I K243229 Device Name I Bunkerhill AVC Indications for Use (Describe) Bunkerhill AVG is a software device intended for use in detecting presence and estimating quantity of aortic valve calcification for adult patients aged 40 years and above. The device automatically analyzes non-gated, non-contrast chest computed tomography (CT) images collected during clinical care and outputs the region of interest (intended for informational purposes only) and quantification of detected calcium . The output of the subject device is made available to the physician on-demand as part of his or her standard workflow . The device-generated quantification can be viewed in the patient report at the discretion of the physician, and the physician also has the option of viewing the device-generated calcium region of interest in a diagnostic image viewer. The subject device output in no way replaces the original patient report or the original non-gated, non-contrast CT scan; both are still available to be viewed and used at the discretion of the physician . The device is intended to provide information to the physician to provide assistance during review of the patient's case. Results of the subject device are not intended to be used on a stand-alone basis and are solely intended to aid and provide information to the physician . In all cases, further action taken on a patient should only come at the recommendation of the physician after further reviewing the patient's results. Type of Use (Select one or both, as applicable) IZ] Prescription Use (Part 21 CFR 801 Subpart D) D Over-The-Counter Use (21 CFR 801 Subpart C) CONTINUE ON A SEPARATE PAGE IF NEEDED. This section applies only to requirements of the Paperwork Reduction Act of 1995. *DO NOT SEND YOUR COMPLETED FORM TO THE PRA STAFF EMAIL ADDRESS BELOW.* The burden time for this collection of information is estimated to average 79 hours per response , including the time to review instructions, search existing data sources, gather and maintain the data needed and complete and review the collection of information . Send comments regarding this burden estimate or any other aspect of this information collection, including suggestions for reducing this burden, to: Department of Health and Human Services Food and Drug Administration Office of Chief Information",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243229.pdf"
+ },
+ {
+  "submission_number": "K261535",
+  "device_name": "Hi-D Imaging 4TAVR",
+  "applicant_resolved": "Hi-D Imaging",
+  "decision_date": "2026-07-20",
+  "product_code": "QIH",
+  "intended_use_text": "[807.92(a)(5)] Hi-D Imaging 4TAVR is a software as a medical device (SaMD) intended to support trained healthcare professionals (cardiologists, radiologists, clinical specialists) with the assessment of the cardiovascular anatomy and visualization and measurement of structures of the heart and vessels, including the aortic valve and femoral arteries, and with pre -procedural planning and sizing for transcatheter aortic valve replacement (TAVR) procedures by providing: - Automatic segmentation of the full heart and vessels; - 3D and 2D rendering of DICOM images; - Automatic centerline detection; - Automatic detection of the LVOT (left ventricular outflow tract), aortic, sinus, sinotubular junction (STJ), ascending aorta and descending aorta planes; - Automatic detection of abdominal aorta, left and right common iliac, left and right external iliac, left and right femoral artery planes; - Automatic multiplanar reconstruction (MPR) based on the centerline; - Measurement and visualization tools; - Manual measurement option for the user; - Automatic S-curve extraction; - Automatic report generation;\n\nHi-D Imaging AG Hi-D Imaging 4TAVR Special 510(k) Premarket Notification 510(k) Summary Page 3 of 7 Hi-D Imaging 4TAVR software is indicated for patients with tricuspid aortic stenosis who are eligible for TAVR operations and without any prior aortic valve implants.",
+  "intended_use_pages": [
+   6,
+   7
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261535.pdf"
+ },
+ {
+  "submission_number": "K254297",
+  "device_name": "Tempus ECG-MR",
+  "applicant_resolved": "Tempus AI",
+  "decision_date": "2026-09-25",
+  "product_code": "SBQ",
+  "intended_use_text": "Tempus ECG-MR is software intended to analyze resting, non-ambulatory 12-lead ECG recordings and detect signs associated with having moderate or severe mitral regurgitation (MR). It is for use on clinical diagnostic ECG recordings collected at a healthcare facility from patients: • 65 years of age or older • At risk of cardiovascular disease. Such cardiovascular risk factors include, but are not limited to, history of coronary artery disease, hypertension, obesity, or diabetes; or other signs or symptoms of heart disease, such as dyspnea, chest pain, or lower extremity edema. • Without prior mitral valve intervention • Without prior diagnosis of moderate or severe mitral regurgitation Tempus ECG-MR only analyzes ECG data and provides a binary output for interpretation. Tempus ECG-MR is not intended to be a stand-alone diagnostic tool for cardiac conditions, should not be used for serial patient monitoring, and should not be used on ECGs with paced rhythms. Results should be interpreted in conjunction with other diagnostic information, including the patient's original ECG recordings and other tests, as well as the patient's symptoms and clinical history.",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K254297.pdf"
+ },
+ {
+  "submission_number": "K223443",
+  "device_name": "Viz AAA",
+  "applicant_resolved": "Viz.ai",
+  "decision_date": "2023-03-17",
+  "product_code": "QFM",
+  "intended_use_text": "Viz AAA is a radiological computer-assisted triage and notification software device for analysis of CTA images of the abdomen. The device is intended to assist hospital networks and vascular or endovascular specialists in workflow triage by flagging and prioritizing studies with suspected abdominal aortic aneurysms during routine patient care. Viz AAA uses an artificial intelligence algorithm to analyze images and highlight studies with suspected abdominal aortic aneurysms in a standalone application for study list prioritization or triage in parallel to ongoing standard of care. The device generates compressed preview images that are meant for informational purposes only and not intended for diagnostic use. The device does not alter the original medical image and is not intended to be used as a diagnostic device. Analyzed images are available for review through the standalone application. When viewed through the standalone application the images are for informational purposes only and not for diagnostic use. The results of Viz AAA, in conjunction with other clinical information and professional judgment, are to be used to assist with triage/prioritization of medical images. Vascular or endovascular specialists who read the original medical images are responsible for the diagnostic decision. Viz AAA is limited to analysis of imaging data and should not be used in- lieu of full patient evaluation or relied upon to make or confirm diagnosis. Viz AAA is limited to detecting aneurysms at least 3 cm in diameter. Viz AAA is intended to identify infra-renal, fusiform abdominal aortic aneurysms.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223443.pdf"
+ },
+ {
+  "submission_number": "K213353",
+  "device_name": "Aorta-CAD",
+  "applicant_resolved": "Imagen Technologies",
+  "decision_date": "2022-09-20",
+  "product_code": "MYN",
+  "intended_use_text": "Aorta-CAD is a computer-assisted detection (CADe) software device that analyzes chest radiograph studies for suspicious regions of interest (ROIs). The device uses a deep learning algorithm to identify ROIs and produces boxes around the ROIs. The boxes are labeled with one of the following radiographic findings: Aortic calcification or Dilated aorta. Aorta-CAD is intended for use as a concurrent reading aid for physicians looking for ROIs with radiographic findings suggestive of Aortic Atherosclerosis or Aortic Ectasia. It does not replace the role of the physician or of other diagnostic testing in the standard of care. Aorta-CAD is indicated for adults only.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213353.pdf"
+ },
+ {
+  "submission_number": "K222329",
+  "device_name": "BriefCase",
+  "applicant_resolved": "Aidoc",
+  "decision_date": "2022-09-28",
+  "product_code": "QAS",
+  "intended_use_text": "BriefCase is a radiological computer-aided triage and notification software indicated for use in the analysis of CT exams with contrast (CTA and CT with contrast) that include the chest in adults or transitional adolescents aged 18 and older. The device is intended to assist hospital networks and appropriately trained medical specialists in workflow triage by flagging and communicating suspected positive cases of aortic dissection (AD) pathology. BriefCase uses an artificial intelligence algorithm to analyze images and highlight cases with detected findings on a standalone application in parallel to the ongoing standard of care image interpretation. The user is presented with notifications for cases with suspected findings. Notifications include compressed preview images that are meant for informational purposes only and not intended for diagnostic use beyond notification. The device does not alter the original medical image and is not intended to be used as a diagnostic device. The results of BriefCase are intended to be used in conjunction with other patient information and based on the user's professional judgment, to assist with triage/prioritization of medical images. Notified clinicians are responsible for viewing full images per the standard of care.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222329.pdf"
+ },
+ {
+  "submission_number": "K251987",
+  "device_name": "Rapid Aortic Measurements",
+  "applicant_resolved": "iSchemaView",
+  "decision_date": "2025-09-23",
+  "product_code": "QIH",
+  "intended_use_text": "Rapid Aortic Measurements (AM) is an image analysis and measurement device to evaluate aortic and iliac arteries in contrast enhanced and non-contrast CT imaging datasets acquired of the chest, abdomen, and/ or pelvis. The module segments the aorta, iliacs, and major branching vessels and provides 2D and 3D visualizations of the segmented vessels. Outputs of the device include: Centerline measurements of the aorta and iliacs, Aortic Zone Measurements (Maximum Oblique Diameter), Fixed Measurements of the aorta and left and right iliacs, 3D Volume Renderings, Rotations, Curved Planar Reformations (CPRs) of the isolated left and right iliacs, aortic oblique Multiplanar Reconstructions (MPRs), and Longitudinal Tracking visualizations. Rapid Aortic Measurements is an aid to physician decision making. Its results are not intended to be used on a stand-alone basis for clinical decision-making or otherwise preclude clinical assessment. Rapid Aortic Measurements is indicated for adults. Precautions/Exclusions: o Series containing excessive patient motion or metal implants may impact module output quality. o The AM module will not process series that meet the following module exclusion criteria: * Series acquired w/cone-beam CT scanners (c-arm CT) * Series that are non-axial or axial oblique greater than 5 degrees * Series containing improperly ordered or missing slices where the gap is larger than 3 times the median inter-slice distance (e.g., as a result of manual correction by an imaging technician) * Series with less than 3cm of target anatomical zones (e.g. aorta or right/left iliac artery) * NCCT, CECT, CTA, or CTPA datasets with: 1) in-plane X and Y FOV < 160mm 2) Z FOV (cranio-caudal transverse anatomical coverage) < 144 mm. 3) in-plane pixel spacing (X & Y resolution) < 0.3 mm or > 1.0 mm. 4) inter-slice distance of < 0.3 mm or > 3 mm. 5) slice thickness > 3 mm. 6) data acquired at x-ray tube voltage < 70kVp or > 150kVp, including single energy, dual energy, or virtual monochromatic datasets",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251987.pdf"
+ },
+ {
+  "submission_number": "K180432",
+  "device_name": "AI-ECG Platform",
+  "applicant_resolved": "Shenzhen Carewell Electronics",
+  "decision_date": "2018-11-19",
+  "product_code": "DQK",
+  "intended_use_text": "The AI-ECG Platform is designed to assist physicians in measuring and interpreting 12-lead resting ECG, and the interpretation by the analysis program may then be confirmed, edited, or deleted by the physician. The program is intended for use by qualified healthcare professionals in hospitals and other healthcare facilities for the assessment of common cardiac abnormalities, including arrhythmias, myocardial infarction, ventricular hypertrophy, and abnormal ST-T changes. The AI-ECG Platform interpretation results are not intended to be the sole means of diagnosis for any abnormal ECG. They are offered to physicians and clinicians on an advisory basis only in conjunction with the physician's knowledge of ECG. The AI-ECG Platform is qualified for use in the general adult population ranging from healthy subjects to patients with cardiac and/or non-cardiac abnormalities. The AI-ECG Platform is used with compatible resting ECG devices which can export ECG recordings in Carewell ECG, HL7 aECG, DICOM ECG, SCP ECG, or MFER ECG data format. The AI-ECG Platform is not to be used for: patient monitoring, on ECG signals collected using non-standard leads, ECG signals not collected using electrodes with conductive paste/gel/fluid.",
+  "intended_use_pages": [
+   3
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180432.pdf"
+ },
+ {
+  "submission_number": "K251167",
+  "device_name": "uDR Aurora CX",
+  "applicant_resolved": "United Imaging",
+  "decision_date": "2025-09-19",
+  "product_code": "KPR",
+  "intended_use_text": "uDR Aurora CX is intended to acquire X-ray images of the human body by a qualified technician, examples include acquiring two-dimensional X-ray images of the skull, spinal column, chest, abdomen, extremities, limbs and trunk. The visualization of such anatomical structures provide visual evidence to radiologists and clinicians in making diagnostic decisions. This device is not intended for mammography.",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251167.pdf"
+ },
+ {
+  "submission_number": "K253091",
+  "device_name": "ART-Plan+ (v3.1.0)",
+  "applicant_resolved": "TheraPanacea",
+  "decision_date": "2025-12-23",
+  "product_code": "MUJ",
+  "intended_use_text": "ART-Plan+'s indicated target population is cancer patients for whom radiotherapy treatment has been prescribed. In this population, any patient for whom relevant modality imaging data is available. ART-Plan+'s includes several modules: SmartPlan which allows automatic generation of radiotherapy treatment plan that the users import into their own Treatment Planning System (TPS) for the dose calculation, review and approval. This module is available for supported prescriptions for prostate only. Annotate which allows automatic generation of contours for organs at risk, lymph nodes and tumors, based on medical practices, on medical images such as CT and MR images AdaptBox which allows generation of synthetic-CT from CBCT images, dose computation on CT images for external beam irradiation with photon beams and assisted CBCT-based off-line adaptation decision-making for the following anatomies Head & Neck Breast / Thorax Pelvis (male) ART-Plan+ is not intended to be used for patients less than 18 years of age. The indicated users are trained medical professionals including, but not limited to, radiotherapists, radiation oncologists, medical physicists, dosimetrists, and medical professionals involved in the radiation therapy process. The indicated use environments include, but are not limited to, hospitals, clinics and any health facility offering radiation therapy.",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253091.pdf"
+ },
+ {
+  "submission_number": "K250635",
+  "device_name": "FEops HEARTguide Simulation Application",
+  "applicant_resolved": "Feops",
+  "decision_date": "2025-11-25",
+  "product_code": "QQI",
+  "intended_use_text": "FEops HEARTguideTM Simulation Application is indicated for patient-specific simulation of transcatheter left atrial appendage occlusion (LAAO) device implantation during procedural planning. The software performs computer simulation to predict implant frame deformation to support the evaluation for LAAO device size and placement. FEops HEARTguideTM Simulation Application is intended to be used by qualified clinicians in conjunction with the simulated device instructions for use, the patient's clinical history, symptoms, and other preprocedural evaluations, as well as the clinician's professional judgment. FEops HEARTguideTM Simulation Application is not intended to replace the simulated device instructions for use for final LAAO device selection and placement.",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250635.pdf"
+ },
+ {
+  "submission_number": "K250652",
+  "device_name": "ECG-AI Low Ejection Fraction (LEF) 12-Lead algorithm (1010)",
+  "applicant_resolved": "Anumana",
+  "decision_date": "2025-07-28",
+  "product_code": "QYE",
+  "intended_use_text": "The ECG-Al LEF 12-Lead algorithm is software intended to aid in earlier detection of Left Ventricular Ejection Fraction (L VEF) less than or equal to 40% in adults at risk for heart failure. This population includes, but is not limited to: • patients with cardiomyopathies • patients who are post-myocardial infarction • patients with aortic stenosis • patients with chronic atrial fibrillation • patients receiving pharmaceutical therapies that are cardiotoxic, and • postpartum women. The ECG-Al LEF 12-Lead algorithm is not intended to be a stand-alone diagnostic device for cardiac conditions, should not be used for monitoring of patients, and should not be used on ECGs with a paced rhythm. A positive result may suggest the need for further clinical evaluation in order to establish a diagnosis of Left Ventricular Ejection Fraction (LVEF) less than or equal to 40%. Additionally, if the patient is at high risk for the cardiac condition, a negative result should not rule out further non-invasive evaluation. The ECG-Al LEF 12-Lead Aloorithm should be applied iointlv with clinician iudqment.",
+  "intended_use_pages": [
+   4
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250652.pdf"
+ },
+ {
+  "submission_number": "K251417",
+  "device_name": "ReVISION 2",
+  "applicant_resolved": "Argus Cognitive",
+  "decision_date": "2026-09-09",
+  "product_code": "QIH",
+  "intended_use_text": "ReVISION 2 is a clinical software package designed for review, quantification, and reporting of right ventricle (RV) structures and function based on 3D echocardiography-derived digital medical data. ReVISION 2 is not intended to be used for reading of mammography images. Indications for Use: Indications for use of ReVISION 2 are quantification and reporting of right ventricle (RV) structures and function of patients (adults only) with suspected disease to support the physician in the diagnosis. Intended Use Population: Adults (greater than 21 years of age). ReVISION 2 is not intended for use in pediatric populations or individuals under the age of 21. ReVISION 2's indications for use are a subset of the primary predicate's (TomTec-Arena TTA2) indications, which cover cardiovascular, fetal, and abdominal structures and function; ReVISION 2 addresses only RV structures and function. This narrower scope does not raise new questions of safety or effectiveness, as detailed under Comparison of Technological Characteristics [807.92(a)(6)] below.",
+  "intended_use_pages": [
+   7
+  ],
+  "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251417.pdf"
+ },
+ {
+  "submission_number": "DEN200055",
+  "device_name": "GI Genius",
+  "applicant_resolved": "Cosmo Artificial Intelligence - AI",
+  "decision_date": "2021-04-09",
+  "product_code": "QNP",
+  "intended_use_text": null,
+  "intended_use_pages": null,
+  "source_url": null
+ },
+ {
+  "submission_number": "DEN230008",
+  "device_name": "DermaSensor",
+  "applicant_resolved": "DermaSensor",
+  "decision_date": "2024-01-12",
+  "product_code": "QZS",
+  "intended_use_text": null,
+  "intended_use_pages": null,
+  "source_url": null
+ }
+]

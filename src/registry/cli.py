@@ -270,6 +270,74 @@ def curation_candidates(
         typer.echo(f"Wrote {len(report.candidates)} candidate(s) to {csv_path}")
 
 
+@app.command("ci-candidates")
+def ci_candidates(
+    condition: Annotated[
+        str | None, typer.Option(help="Only this condition, e.g. cancer or heart_attack.")
+    ] = None,
+    csv_path: Annotated[
+        Path | None, typer.Option("--csv", help="Also write the candidates to this CSV file.")
+    ] = None,
+    limit: Annotated[int, typer.Option(help="To print for each condition (the CSV has all).")] = 20,
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """Devices to read for the critical illness list, by condition, with the sentence that
+    matched. Candidates only: nothing is judged, and no table is written."""
+    _setup_logging(verbose)
+    from registry.mart import critical_illness_candidates as cc
+    from registry.schemas import CI_CONDITIONS
+    from registry.spark_session import get_spark
+    from registry.transform import critical_illness
+
+    settings = get_settings()
+    if condition is not None and condition not in CI_CONDITIONS:
+        typer.echo(f"No condition {condition}. Use one of: {', '.join(CI_CONDITIONS)}", err=True)
+        raise typer.Exit(code=1)
+    try:
+        definitions = critical_illness.load_definitions(settings)
+        report = cc.build(get_spark(settings), settings)
+    except ValueError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+
+    shown = [c for c in report.candidates if condition in (None, c.condition)]
+    for name in [condition] if condition else CI_CONDITIONS:
+        found = [c for c in shown if c.condition == name]
+        coded = sum(c.matched_by == "product_code" for c in found)
+        typer.echo(f"\n{name}: {len(found)} candidate(s), {coded} by product code")
+        for source, definition in definitions[name].items():
+            typer.echo(f"  {source.upper()} p{definition.pages}: {definition.turns_on}")
+        for c in found[:limit]:
+            when = f"{c.decision_date:%Y-%m-%d}" if c.decision_date else "----------"
+            typer.echo(
+                f"  {c.submission_number:<10} {when}  {c.product_code or '---'}  "
+                f"[{', '.join(c.terms[:4]) or 'product code only'}]  {c.device_name[:50]}"
+            )
+            typer.echo(f"      {(c.sentence or 'No sentence to show. Read the document.')[:200]}")
+        if len(found) > limit:
+            typer.echo(f"  ... {len(found) - limit} more (use --limit, or --csv for all)")
+        aside = sum(pair[0] == name for pair in report.set_aside)
+        ruled_out = sum(pair[0] == name for pair in report.ruled_out)
+        typer.echo(
+            f"  Not listed: {aside} set aside by product code (treatment or general imaging), "
+            f"{ruled_out} that use a term only to rule it out"
+        )
+    typer.echo(
+        f"\n{report.judged} device and condition pair(s) already in the seed are left out.\n"
+        f"{len(report.no_statement)} more device(s) have no statement to search, and no product code to go by:"
+    )
+    for d in report.no_statement[:limit]:
+        typer.echo(
+            f"  {d['submission_number']:<10} {d['product_code'] or '---'}  {d['device_name'][:60]}"
+        )
+    if len(report.no_statement) > limit:
+        typer.echo(f"  ... {len(report.no_statement) - limit} more (use --limit)")
+    typer.echo("Not judged, and not listed, do not mean not relevant.")
+    if csv_path is not None:
+        cc.write_csv(shown, csv_path)
+        typer.echo(f"Wrote {len(shown)} candidate(s) to {csv_path}")
+
+
 @app.command("extract-evidence")
 def extract_evidence(
     only: Annotated[
