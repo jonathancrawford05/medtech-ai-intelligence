@@ -31,7 +31,7 @@ from pyspark.sql import functions as F
 
 from registry import tables
 from registry.config.settings import Settings, get_settings
-from registry.mart import leads, mortality_relevant
+from registry.mart import leads, mortality_relevant, safety_alerts
 from registry.schemas import LEAD_CATEGORIES, NONE_RECORDED
 from registry.transform import outcome_evidence, safety_links, taxonomy
 
@@ -715,6 +715,25 @@ def _safety_section(report: Report, spark: SparkSession, settings: Settings) -> 
         report.say(line)
 
 
+def _alerts_section(report: Report, spark: SparkSession, settings: Settings) -> None:
+    """The alerts of the newest day that had any, and how many there are in all."""
+    if not tables.table_exists(spark, settings, safety_alerts.TABLE):
+        report.say()
+        report.say("No gold_safety_alerts table yet. Run: uv run registry safety-alerts")
+        return
+    report.rule("SAFETY ALERTS  gold_safety_alerts")
+    rows = tables.read_table(spark, settings, safety_alerts.TABLE).collect()
+    alerts = [r for r in rows if r.change != "baseline"]
+    report.say(
+        f"  {len(alerts):,} alert(s) recorded; {len(rows) - len(alerts):,} baseline record(s)"
+    )
+    if alerts:
+        day = max(r.detected_at for r in alerts).date()
+        report.say(f"  the newest, recorded on {day}:")
+        for line in safety_alerts.alert_lines(r for r in alerts if r.detected_at.date() == day):
+            report.say(line)
+
+
 def _curated_sections(report: Report, spark: SparkSession, settings: Settings) -> None:
     """Enrichment, the Summary fetch, then the gold mart -- each needs enrichment."""
     if not tables.table_exists(spark, settings, "silver_device_enrichment"):
@@ -795,6 +814,7 @@ def build_report(spark: SparkSession, settings: Settings | None = None) -> Repor
     _silver_section(report, tables.read_table(spark, settings, "silver_devices"), settings)
     _curated_sections(report, spark, settings)
     _safety_section(report, spark, settings)
+    _alerts_section(report, spark, settings)
 
     # Leads are diffed from silver snapshots, not from enrichment or the mart, so
     # the section follows silver regardless of how far the curated chain got.

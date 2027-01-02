@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Weekly local run:
-#   ingest -> silver -> enrich -> documents -> silver -> mart -> monitor -> safety -> inspect.
+#   ingest -> silver -> enrich -> documents -> silver -> mart -> monitor -> safety -> alerts -> inspect.
 # Silver is built twice on purpose: `enrich-openfda` reads its device list from silver,
 # so new devices must land there first; the second build joins what was enriched.
 # The document steps must finish before `monitor`: it records each snapshot pair only
@@ -38,6 +38,7 @@ else
 fi
 run uv run registry fetch-safety -v
 run uv run registry build-safety -v
+run uv run registry safety-alerts -v
 run uv run registry inspect
 
 echo "Done. Log: $log"

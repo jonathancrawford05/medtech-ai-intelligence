@@ -679,6 +679,29 @@ def build_safety(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None
         )
 
 
+@app.command("safety-alerts")
+def safety_alerts(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
+    """Record new recalls and adverse events on the mart's devices (ADR 0032). Offline.
+
+    Appends to `gold_safety_alerts`, once for each record, so running it again is safe.
+    Run it after `build-safety`.
+    """
+    _setup_logging(verbose)
+    from registry.mart import safety_alerts as alerts
+    from registry.spark_session import get_spark
+
+    settings = get_settings()
+    try:
+        found = alerts.run(get_spark(settings), settings)
+    except ValueError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    new = sum(r.change != "baseline" for r in found)
+    typer.echo(f"Recorded {new} safety alert(s) in {settings.table_ref(alerts.TABLE)}")
+    for line in alerts.alert_lines(found):
+        typer.echo(line)
+
+
 @app.command("review-safety")
 def review_safety(
     device: Annotated[
