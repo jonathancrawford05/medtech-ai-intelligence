@@ -5,8 +5,10 @@ Central, and on a **copy** of the lakehouse. Design:
 [ADR 0031](../docs/adr/0031-curated-outcome-evidence.md).
 
 **13 of the 14 entries are confirmed**, by Jonathan Crawford on 2027-01-01. The Epic 11-hospital study
-(`42932707`) stays unreviewed: its full paper has not been read, and a published summary says the score was
-modified locally. The entries come from 12 papers and cover 10 devices.
+(`42932707`) stays unreviewed. What sets it apart is that a published summary says the score was modified
+locally, which only the full paper can settle: the study may not describe the score as Epic supplies it.
+Having read only the abstract is not the reason by itself. `35452010` and `41949621` were also checked
+against the abstract only, and the maintainer confirmed both. The entries come from 12 papers and cover 10 devices.
 
 On a copy, `build-mart` then reads `recorded` for 10 devices and `none recorded` for 42.
 
