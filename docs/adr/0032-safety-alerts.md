@@ -29,6 +29,8 @@ report, on a device already in `gold_mortality_relevant`. It has no snapshot pai
   newly confirmed device, from flooding the alerts with old reports.
 - A late first run still finds what came between two pulls.
 - A record that disappears and returns is not recorded again. Nor is a class that goes missing.
+- A link accepted in the same run as its class changes gets both rows. A class is compared with the last
+  **known** one, so a class that is missing for a while and returns unchanged is not a change.
 
 ## Decision 3 — links waiting for review are included, and say so
 

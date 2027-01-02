@@ -71,16 +71,19 @@ def first_sightings(
     return checked, seen
 
 
-def _change(current: dict[str, Any], last: Any | None, *, baseline: bool) -> str | None:
-    """What is worth recording about this link, given its last recorded row."""
+def _changes(
+    current: dict[str, Any], last: Any | None, known_class: str | None, *, baseline: bool
+) -> list[str]:
+    """What is worth recording about this link, given its last row and last known class."""
     if last is None:
-        return "baseline" if baseline else "new"
+        return ["baseline" if baseline else "new"]
+    changes = []
     if last.link_status == "needs_review" and current["link_status"] == "accepted":
-        return "link_accepted"
+        changes.append("link_accepted")
     # A class that goes missing is a gap in the enforcement file, not news.
-    if current["recall_class"] not in (None, last.recall_class):
-        return "recall_class_changed"
-    return None
+    if current["recall_class"] not in (None, known_class):
+        changes.append("recall_class_changed")
+    return changes
 
 
 def _facts(row: DeviceRecallRecord | DeviceEventRecord) -> dict[str, Any]:
@@ -122,8 +125,12 @@ def build(
 ) -> list[SafetyAlertRecord]:
     """The rows to append. ``devices`` is the mart: submission number to name and company."""
     last: dict[Key, Any] = {}
+    known_class: dict[Key, str] = {}  # kept when a later row has none
     for row in sorted(recorded, key=lambda r: r.detected_at):
-        last[(row.submission_number, row.kind, row.record)] = row
+        key = (row.submission_number, row.kind, row.record)
+        last[key] = row
+        if row.recall_class:
+            known_class[key] = row.recall_class
     checked, seen = first_sightings(pulls, devices)
 
     found = []
@@ -133,14 +140,14 @@ def build(
             continue
         key = (submission, facts["kind"], facts["record"])
         first_seen = seen[key]
-        previous = last.get(key)
-        change = _change(
-            facts, previous, baseline=first_seen == checked[(submission, facts["kind"])]
+        changes = _changes(
+            facts,
+            last.get(key),
+            known_class.get(key),
+            baseline=first_seen == checked[(submission, facts["kind"])],
         )
-        if change is None:
-            continue
         name, company = devices[submission]
-        found.append(
+        found.extend(
             SafetyAlertRecord(
                 **facts,
                 detected_at=now,
@@ -148,8 +155,9 @@ def build(
                 change=change,
                 device_name=name,
                 company=company,
-                previous_recall_class=previous.recall_class if previous else None,
+                previous_recall_class=known_class.get(key),
             )
+            for change in changes
         )
     return found
 

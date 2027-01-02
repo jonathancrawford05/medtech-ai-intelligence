@@ -196,6 +196,49 @@ class TestBuild:
         pulls += _week([recalled], WEEK2, recalls=recall)
         assert _alerts(pulls, [recalled], recorded, at=WEEK2) == []
 
+    def _accepted_while(self, bodies, recalled, *classes):
+        """A waiting recall, accepted in the second week, and its class in each week."""
+        recall = [r for r in bodies["recall"] if r["product_res_number"] == RECALLED]
+        pulls, recorded, weeks = [], [], []
+        for number, recall_class in enumerate(classes):
+            at = WEEK1 + number * dt.timedelta(days=7)
+            classed = [{"recall_number": RECALLED, "classification": f"Class {recall_class}"}]
+            pulls += _week(
+                [recalled], at, recalls=recall, enforcement=classed if recall_class else []
+            )
+            built = links.build(pulls, [recalled], links.load_company_lookup(Settings()), now=at)
+            status = "accepted" if number else "needs_review"
+            rows = alerts.build(
+                [r.model_copy(update={"link_status": status}) for r in built.recalls],
+                [],
+                pulls,
+                {recalled.submission_number: (recalled.device_name, None)},
+                recorded,
+                now=at,
+            )
+            recorded += rows
+            weeks.append(
+                [(r.change, r.link_status, r.previous_recall_class, r.recall_class) for r in rows]
+            )
+        return weeks
+
+    def test_a_link_accepted_as_its_class_changes_records_both(self, bodies, recalled):
+        waiting, accepted, after = self._accepted_while(bodies, recalled, "II", "I", "I")
+        assert waiting == [("baseline", "needs_review", None, "II")]
+        assert accepted == [
+            ("link_accepted", "accepted", "II", "I"),
+            ("recall_class_changed", "accepted", "II", "I"),
+        ]
+        assert after == []
+
+    def test_a_class_missing_when_its_link_is_accepted_is_not_forgotten(self, bodies, recalled):
+        """The same class coming back is not a change. A different one is, from the last known."""
+        _, accepted, same = self._accepted_while(bodies, recalled, "II", None, "II")
+        assert accepted == [("link_accepted", "accepted", "II", None)]
+        assert same == []
+        _, _, different = self._accepted_while(bodies, recalled, "II", None, "I")
+        assert different == [("recall_class_changed", "accepted", "II", "I")]
+
     def test_a_number_added_to_an_old_recall_is_new_for_that_device(self, bodies, recalled):
         (after,) = [r for r in bodies["recall"] if r["product_res_number"] == RECALLED]
         before = {**after, "k_numbers": ["K999999"], "pma_numbers": []}
@@ -236,6 +279,29 @@ class TestLines:
         assert len(kinds) == 37
         assert kinds == sorted(kinds, reverse=True)
         assert sum(kinds) == 5
+
+    def test_deaths_and_class_i_recalls_come_first(self, bodies):
+        row = self._rows(bodies)[0]
+        kinds = [
+            ("event", "Malfunction", None),
+            ("recall", None, "III"),
+            ("event", "Injury", None),
+            ("recall", None, "II"),
+            ("event", "Death", None),
+            ("recall", None, "I"),
+        ]
+        rows = [
+            row.model_copy(
+                update={"kind": kind, "record": str(n), "event_type": event, "recall_class": class_}
+            )
+            for n, (kind, event, class_) in enumerate(kinds)
+        ]
+        order = [
+            int(line.split("\n")[1].split()[1]) for line in alerts.alert_lines(rows) if "\n" in line
+        ]
+        assert set(order[:2]) == {4, 5}
+        assert set(order[2:4]) == {2, 3}
+        assert set(order[4:]) == {0, 1}
 
     def test_says_what_a_report_is_and_is_not(self, bodies):
         assert "allegation" in "\n".join(alerts.alert_lines(self._rows(bodies)))
