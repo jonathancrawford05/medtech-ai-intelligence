@@ -87,6 +87,7 @@ class TestFieldParity:
             schemas.BronzeLlmResponseRecord,
             schemas.LlmEvidenceRecord,
             schemas.DevicePerformanceRecord,
+            schemas.CriticalIllnessRecord,
             schemas.OutcomeEvidenceRecord,
         ],
     )

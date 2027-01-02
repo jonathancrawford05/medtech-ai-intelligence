@@ -1,0 +1,26 @@
+version: 1
+# Which devices could change whether, when or at what stage a critical illness is diagnosed (ADR 0033).
+#
+# One entry for each device, condition and mechanism. An agent may draft one, marked
+# `review: unreviewed`. Only the maintainer confirms it:
+#     review: confirmed
+#     reviewer: <name>
+#     reviewed_on: 2027-01-31
+#
+# condition       cancer | heart_attack | stroke | coronary_bypass | heart_valve | aorta
+#                 What each one turns on is in critical_illness_definitions.yaml.
+# relevant        true   needs ci_mechanism, used_in and definition_part
+#                 false  has none of those three, and notes must say why
+# ci_mechanism    finds_disease      finds the condition in people not known to have it
+#                 supplies_evidence  gives evidence the definition asks for
+#                 sets_severity      affects the stage or grade that decides cover
+#                 steers_treatment   affects whether a covered operation happens
+#                 finds_precursor    finds an earlier stage that is not covered
+# used_in         screening | symptomatic | diagnosed | inpatient
+# definition_part what in the definition the device touches, in a few words
+# evidence_quote  copied word for word from the FDA document at source_url
+#
+# A device that matters in two ways for one condition has two entries.
+# An expected effect on claims is not recorded: no FDA document supports one.
+# A device with no entry has not been judged. That never means "not relevant".
+judgements: []

@@ -140,6 +140,19 @@ OutcomeCheckedAgainst = t.Literal["full_text", "abstract"]
 OutcomeReview = t.Literal["unreviewed", "confirmed"]
 NONE_RECORDED = "none recorded"  # never "no effect"
 
+# Critical illness (ADR 0033). What each condition's definitions turn on is in
+# `config/critical_illness_definitions.yaml`.
+CiCondition = t.Literal[
+    "cancer", "heart_attack", "stroke", "coronary_bypass", "heart_valve", "aorta"
+]
+CI_CONDITIONS: tuple[str, ...] = t.get_args(CiCondition)
+CiSource = t.Literal["abi", "clhia"]
+CiMechanism = t.Literal[
+    "finds_disease", "supplies_evidence", "sets_severity", "steers_treatment", "finds_precursor"
+]
+CiUsedIn = t.Literal["screening", "symptomatic", "diagnosed", "inpatient"]
+CiReview = t.Literal["unreviewed", "confirmed"]
+
 LEAD_CATEGORIES = (
     "new_submission",
     "cardiometabolic",
@@ -594,6 +607,49 @@ class OutcomeSummary(BaseModel):
     outcome_studies_use_changes: int
     outcome_use_strongest_design: str  # an OutcomeDesign, or "none recorded"
     outcome_reviews: int  # systematic reviews, in neither count above
+
+
+class CriticalIllnessRecord(BaseModel):
+    """One judgement on one device and condition (`silver_critical_illness_evidence`; ADR 0033).
+
+    A device has a row for each condition and mechanism, so count distinct
+    ``submission_number``. A device with no row has not been judged: never "not relevant".
+    """
+
+    submission_number: str  # FK to DeviceRecord
+    condition: CiCondition
+    relevant: bool
+    ci_mechanism: CiMechanism | None = None  # None only when not relevant
+    used_in: CiUsedIn | None = None
+    definition_part: str | None = None
+    evidence_quote: str
+    source_url: str
+    notes: str | None = None
+    review: CiReview
+    reviewer: str | None = None
+    reviewed_on: dt.date | None = None
+
+    @model_validator(mode="after")
+    def _says_how_or_why_not(self) -> CriticalIllnessRecord:
+        how = (self.ci_mechanism, self.used_in, self.definition_part)
+        if self.relevant and None in how:
+            raise ValueError("a relevant entry needs ci_mechanism, used_in and definition_part")
+        if not self.relevant and how != (None, None, None):
+            raise ValueError(
+                "an entry that is not relevant has no ci_mechanism, used_in or definition_part"
+            )
+        if not self.relevant and self.notes is None:
+            raise ValueError("an entry that is not relevant needs notes that say why")
+        return self
+
+    @model_validator(mode="after")
+    def _confirmation_names_its_reviewer(self) -> CriticalIllnessRecord:
+        signed = (self.reviewer is not None, self.reviewed_on is not None)
+        if self.review == "confirmed" and signed != (True, True):
+            raise ValueError("a confirmed entry needs a reviewer and a reviewed_on date")
+        if self.review == "unreviewed" and signed != (False, False):
+            raise ValueError("an unreviewed entry has no reviewer or reviewed_on date")
+        return self
 
 
 class CompanyRecord(BaseModel):
@@ -1132,6 +1188,7 @@ TABLE_MODELS: dict[str, type[BaseModel]] = {
     "silver_devices": DeviceRecord,
     "silver_evidence": EvidenceRecord,
     "silver_outcome_evidence": OutcomeEvidenceRecord,
+    "silver_critical_illness_evidence": CriticalIllnessRecord,
     "silver_document_extraction": DocumentExtractionRecord,
     "silver_predicate_dates": PredicateDateRecord,
     "silver_intended_use": IntendedUseRecord,

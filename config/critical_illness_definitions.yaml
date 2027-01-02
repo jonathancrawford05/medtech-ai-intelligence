@@ -1,0 +1,159 @@
+version: 1
+# What a critical illness claim turns on, by condition and published definition (ADR 0033).
+#
+# A short paraphrase for a reader, never the wording: both guides are other organisations' texts.
+# Read the page named in an entry before relying on it. An insurer's own policy may differ,
+# and may be wider.
+#
+# source  abi    Association of British Insurers, Guide to Minimum Standards for Critical Illness
+#                Cover, 16 September 2022, updated April 2023
+#                https://www.abi.org.uk/media-hub/news-post/updates-to-the-abis-guide-to-minimum-standards-for-critical-illness-cover
+#         clhia  Canadian Life and Health Insurance Association, Critical Illness Benchmark
+#                Definitions, December 2024
+#                https://www.clhia.ca/Consumers/Consumer-Guides/Critical-Illness-Benchmark-Definitions
+#
+# Every condition needs an entry from both sources.
+definitions:
+  # ---- Cancer ---------------------------------------------------------------------------
+  - condition: cancer
+    source: abi
+    version: April 2023
+    pages: 8-9
+    turns_on: A malignant tumour that invades tissue, confirmed by histology
+    not_covered:
+      - Cancer in situ, pre-malignant, borderline or low malignant potential
+      - Prostate below Gleason 7, unless cT2b or above, or pT2 after removal of the prostate
+      - Thyroid below T2
+      - Urothelial below T1
+      - Skin cancers other than melanoma, and melanoma confined to the epidermis
+      - Neuroendocrine tumours below WHO Grade 2, unless spread to lymph nodes or further
+      - Gastrointestinal stromal tumours at low risk of progression, unless spread
+
+  - condition: cancer
+    source: clhia
+    version: December 2024
+    pages: "5"
+    turns_on: Malignant cells that invade tissue, confirmed by a histopathology report
+    not_covered:
+      - Cancer in situ, Tis or Ta, and borderline or uncertain tumours
+      - Prostate below both T2 and Gleason 7
+      - Thyroid below T2, unless spread
+      - Melanoma of 1.0 mm or less, not ulcerated and not spread
+      - Other skin cancers that have not spread
+      - Chronic lymphocytic leukaemia at Rai stage 0
+      - Gastrointestinal stromal and neuroendocrine tumours at stage 1
+      - Most pituitary neuroendocrine tumours
+      - Any cancer diagnosed, or with signs, in the first 90 days of the policy
+
+  # ---- Heart attack ---------------------------------------------------------------------
+  - condition: heart_attack
+    source: abi
+    version: April 2023
+    pages: "10"
+    turns_on: >-
+      Symptoms, new ECG or imaging changes, and a troponin rise to a set level (T over 200 ng/L,
+      I over 500 ng/L), all three
+    not_covered:
+      - Angina without a heart attack
+      - Myocardial injury without a heart attack
+
+  - condition: heart_attack
+    source: clhia
+    version: December 2024
+    pages: "7"
+    turns_on: >-
+      Symptoms and a rise and fall of cardiac biomarkers to a diagnostic level, with new ECG or
+      imaging changes, or new Q waves after a procedure inside an artery
+    not_covered:
+      - ECG changes that suggest an earlier heart attack
+      - Other acute coronary syndromes, angina and unstable angina among them
+      - Raised biomarkers or symptoms with another cause
+
+  # ---- Stroke ---------------------------------------------------------------------------
+  - condition: stroke
+    source: abi
+    version: April 2023
+    pages: "10"
+    turns_on: >-
+      Death of brain tissue from poor blood supply or a bleed, with a permanent neurological
+      deficit and continuing symptoms
+    not_covered:
+      - Transient ischaemic attack
+      - Injury to brain tissue or blood vessels
+      - Death of the optic nerve or retina
+
+  - condition: stroke
+    source: clhia
+    version: December 2024
+    pages: "10"
+    turns_on: >-
+      Death of brain tissue from poor blood supply or a bleed, with new symptoms and deficits that
+      imaging supports and that last more than 30 days
+    not_covered:
+      - Transient ischaemic attack
+      - Injury to the brain's blood vessels
+      - Disorders of the blood vessels of the inner ear
+      - Death of the optic nerve or retina, unless that eye loses all sight
+
+  # ---- Coronary bypass ------------------------------------------------------------------
+  - condition: coronary_bypass
+    source: abi
+    version: April 2023
+    pages: "12"
+    turns_on: Bypass graft surgery through the breastbone for a narrowed or blocked coronary artery
+    not_covered:
+      - Any operation that does not divide the breastbone
+
+  - condition: coronary_bypass
+    source: clhia
+    version: December 2024
+    pages: "6"
+    turns_on: Heart surgery with bypass grafts for a narrowed or blocked coronary artery
+    not_covered:
+      - Angioplasty, which has a definition of its own
+      - Catheter and other procedures inside an artery
+      - Treatment without surgery
+
+  # ---- Heart valve ----------------------------------------------------------------------
+  - condition: heart_valve
+    source: abi
+    version: April 2023
+    pages: "13"
+    turns_on: Surgery through the breastbone to replace or repair a heart valve
+    not_covered:
+      - Any operation that does not divide the breastbone
+
+  - condition: heart_valve
+    source: clhia
+    version: December 2024
+    pages: "7"
+    turns_on: Surgery to replace or repair a heart valve
+    not_covered:
+      - Catheter and other procedures inside an artery
+      - Treatment without surgery
+
+  # ---- Aorta ----------------------------------------------------------------------------
+  - condition: aorta
+    source: abi
+    version: April 2023
+    pages: 11-12
+    turns_on: >-
+      Surgery that removes a diseased part of the thoracic or abdominal aorta and replaces it with a
+      graft
+    not_covered:
+      - Stents and endovascular repair
+      - Surgery after an injury to the aorta
+      - Branches of the aorta
+
+  - condition: aorta
+    source: clhia
+    version: December 2024
+    pages: "4"
+    turns_on: >-
+      Surgery that removes a diseased part of the thoracic or abdominal aorta and replaces it with a
+      graft
+    not_covered:
+      - Catheter and other procedures inside an artery
+      - Heart valve replacement
+      - Treatment without surgery
+      - Branches of the aorta
