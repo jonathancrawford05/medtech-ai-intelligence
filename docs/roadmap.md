@@ -175,7 +175,7 @@ source document and page.
 
 ## Issue 6 — devices that change critical illness diagnosis
 
-**Status:** planned, waiting for the maintainer's decisions. A second curated list, beside the mortality mart,
+**Status:** plan approved 2027-01-02, not built. A second curated list, beside the mortality mart,
 of devices that could change whether, when or at what stage a critical illness condition is diagnosed. Plan:
 [handoff](handoffs/issue-6-critical-illness.md).
 

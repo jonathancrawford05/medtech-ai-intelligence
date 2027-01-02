@@ -1,7 +1,7 @@
 # Handoff — Issue 6: devices that change critical illness diagnosis
 
 **For:** a developer, or a fresh Claude Code session, on a machine with JDK 17 and Python 3.11.
-**Status:** plan for the maintainer's approval, 2027-01-02. Nothing here is built.
+**Status:** approved by the maintainer, 2027-01-02. Steps 1 and 2 may start. Step 3 waits for the maintainer.
 
 **Goal:** a second curated list beside the mortality mart. It names the FDA-authorised AI devices that could
 change **whether, when or at what stage** a critical illness (CI) condition is diagnosed, so that a life insurer
@@ -175,9 +175,9 @@ stage? It needs its own value, and an ADR.
 - "Not judged" must never read as "not relevant".
 - Review follows `docs/pr-review-routine.md`. Findings and ADRs take the next free number.
 
-## 9. Decisions for the maintainer
+## 9. Decisions, made by the maintainer on 2027-01-02
 
-| Question | Recommendation |
+| Question | Decision |
 |---|---|
 | Which definitions first? | Both UK and Canada. They are public and current, and where they differ is useful |
 | Which conditions first? | Cancer, heart attack and stroke. Then coronary, valve and aorta |
@@ -185,7 +185,7 @@ stage? It needs its own value, and an ADR.
 | Are polyp and other precursor tools in scope? | Yes, as `finds_precursor`, shown apart |
 | Look beyond the FDA's AI list? | Decide after step 4 |
 
-Once these are answered, steps 1 and 2 can start at once.
+All five follow the plan's recommendations.
 
 [abi]: https://www.abi.org.uk/media-hub/news-post/updates-to-the-abis-guide-to-minimum-standards-for-critical-illness-cover
 [abi-pdf]: https://keystone-cms-production-amfyhhecavg8gneq.northeurope-01.azurewebsites.net/blob/keystoneproduction/publicFile/2026/02/abi-guide-minimum-standards-critical-illness-cover-april2023-cmm1zwsaa001hg9n41i599m19.pdf
