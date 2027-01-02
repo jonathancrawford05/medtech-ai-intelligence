@@ -28,7 +28,8 @@ of its definition the device touches.
 
 Two published sets, both read for this plan:
 
-- **UK:** [ABI Guide to Minimum Standards for Critical Illness Cover][abi], 16 September 2022, updated April 2023.
+- **UK:** [ABI Guide to Minimum Standards for Critical Illness Cover][abi], 16 September 2022, updated April 2023
+  ([copy read for this plan][abi-pdf]; that address may not last).
 - **Canada:** [CLHIA Critical Illness Benchmark Definitions][clhia], December 2024: 26 conditions, voluntary.
 
 | Condition | What the definition turns on | Excluded, and so worth watching | Device types that touch it |
@@ -50,7 +51,8 @@ organisations' texts. Individual insurers' policies differ, and may be wider.
 
 ## 3. How a device can matter
 
-Each judgement picks one `ci_mechanism`:
+Each judgement has one `ci_mechanism`. A device that matters in two ways for one condition gets two
+judgements: in the MASAI example, `finds_disease` for invasive cancer and `finds_precursor` for cancer in situ.
 
 | Value | Meaning | Example to test it on |
 |---|---|---|
@@ -69,7 +71,7 @@ FDA document supports. Record the mechanism, and let the reader judge.
 ## 4. How many devices
 
 A rough keyword search of the stored intended-use statements, run on the live tables on 2027-01-02 without changing
-them. 1,604 of 1,709 devices have a statement. **These are candidates, not relevant devices**, and the
+them. The terms are in [finding 0039](../../findings/0039-critical-illness-candidates.md). 1,604 of 1,709 devices have a statement. **These are candidates, not relevant devices**, and the
 groups overlap.
 
 | Condition terms | Devices mentioning them | Of these, decided in 2024 to 2026 |
@@ -106,7 +108,7 @@ judgement is the only gate.
 | Piece | Follows | Note |
 |---|---|---|
 | `config/critical_illness_definitions.yaml` | `outcome_evidence.yaml` | One entry per condition and source: version, page, what it turns on, exclusions |
-| `config/critical_illness_seed.yaml` | `mortality_seed.yaml` | One entry per **device and condition**, with a quote from the FDA document |
+| `config/critical_illness_seed.yaml` | `mortality_seed.yaml` | One entry per **device, condition and mechanism**, with a quote from the FDA document |
 | `silver_critical_illness_evidence` | `silver_outcome_evidence` | Every judgement, confirmed or not |
 | `gold_critical_illness_relevant` | `gold_mortality_relevant` | Confirmed rows only |
 | `signal_critical_illness` on the leads | `signal_pccp` (ADR 0020) | Tags a movement, never makes one |
@@ -125,8 +127,9 @@ Each seed entry holds: `submission_number`, `condition`, `ci_mechanism`, `used_i
 Each is usable alone. Write the tests first. Rehearse on a copy of the lakehouse.
 
 1. **Definitions and schema.** The definitions file, the seed loader, the Pydantic models and the ADR.
-   *Done when* an unknown condition or mechanism, a duplicate device and condition, or a confirmed entry with no
-   reviewer is refused, and schema parity passes.
+   *Done when* an unknown condition or mechanism, a repeated device, condition and mechanism, or a confirmed
+   entry with no reviewer is refused; two mechanisms for one device and condition are both kept; and schema
+   parity passes.
 2. **Candidates report.** `registry ci-candidates`, like `curation-candidates`: by condition, matched on product code
    first and then on terms, with the sentence that matched. Writes nothing.
    *Done when* it finds every device of a hand-picked list of at least 20, and its false matches are counted
@@ -134,13 +137,21 @@ Each is usable alone. Write the tests first. Rehearse on a copy of the lakehouse
 3. **First curation batch.** Cancer, heart attack and stroke, newest first: about 40 devices, refusals included.
    *Done when* the maintainer has answered each one and the close calls are recorded in a finding.
 4. **The mart.** `build-ci-mart`, an `inspect` section and a weekly step after `build-mart`.
-   *Done when* an unconfirmed entry never reaches gold, and an empty mart still has its columns.
-5. **Monitoring.** The lead signal, and the safety scope.
+   *Done when* an unconfirmed entry never reaches gold, an empty mart still has its columns, and device totals
+   count distinct submission numbers, never rows.
+5. **Monitoring.** The lead signal, and the safety scope. **Needs the safety alerts merged first** (see below).
    *Done when* existing leads are byte-identical, filling the signal creates no lead, and alerts cover both marts.
 
-For step 5, `fetch-safety` and `safety-alerts` read only `gold_mortality_relevant` today. Widening them adds one
-openFDA search per device. A newly added device's old reports become its baseline (ADR 0032), so they will
-not flood the alerts.
+**Before step 5:** the `safety-alerts` command and its decision record are on branch `feat/safety-alerts`, not on
+`main` as this is written. They record each new recall or report once, for the devices in
+`gold_mortality_relevant`. What a device's first check finds is stored as a baseline, not an alert. If that work
+is not merged, step 5 has to include it.
+
+Step 5 then widens two things to both marts:
+
+- **`fetch-safety`, for adverse events only.** They are fetched only for the mart's devices, one openFDA search
+  each. Recalls already cover every device in `silver_devices`.
+- **`safety-alerts`**, which reads the mart for its list of devices.
 
 Recording outcome studies for these devices comes later. `outcome_evidence.yaml` has questions about patient
 outcomes. Here the question is diagnostic: does using the tool change how many cases are found, and at what
@@ -176,5 +187,6 @@ stage? It needs its own value, and an ADR.
 
 Once these are answered, steps 1 and 2 can start at once.
 
-[abi]: https://keystone-cms-production-amfyhhecavg8gneq.northeurope-01.azurewebsites.net/blob/keystoneproduction/publicFile/2026/02/abi-guide-minimum-standards-critical-illness-cover-april2023-cmm1zwsaa001hg9n41i599m19.pdf
+[abi]: https://www.abi.org.uk/media-hub/news-post/updates-to-the-abis-guide-to-minimum-standards-for-critical-illness-cover
+[abi-pdf]: https://keystone-cms-production-amfyhhecavg8gneq.northeurope-01.azurewebsites.net/blob/keystoneproduction/publicFile/2026/02/abi-guide-minimum-standards-critical-illness-cover-april2023-cmm1zwsaa001hg9n41i599m19.pdf
 [clhia]: https://www.clhia.ca/Consumers/Consumer-Guides/Critical-Illness-Benchmark-Definitions
