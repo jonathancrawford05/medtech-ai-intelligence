@@ -95,6 +95,9 @@ It also loads `config/outcome_evidence.yaml`, hand-curated studies on whether a 
 score predicts outcomes or its use changes them, and counts the confirmed ones in the
 mart (ADR 0031). `none recorded` never means "no effect".
 
+`registry safety-alerts` records each new recall or adverse event on a mart device once, in
+`gold_safety_alerts` (ADR 0032). Run it after `fetch-safety` and `build-safety`.
+
 `enrich-openfda` is deliberately **not** part of `build-silver` (ADR 0013): rebuilding
 silver stays offline, deterministic and free, and re-fetching is a deliberate act. It
 writes `silver_device_enrichment`, which `build-silver` then left-joins to fill

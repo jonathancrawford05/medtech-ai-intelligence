@@ -28,6 +28,7 @@ EXPECTED_STEPS = [
     "monitor",  # before the safety steps, so an openFDA outage cannot cost a week's leads
     "fetch-safety",  # reads the confirmed devices from the mart
     "build-safety",
+    "safety-alerts",  # compares the links just built with what is already recorded
     "inspect",
 ]
 

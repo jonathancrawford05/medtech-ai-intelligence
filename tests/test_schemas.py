@@ -88,6 +88,7 @@ class TestFieldParity:
             schemas.LlmEvidenceRecord,
             schemas.DevicePerformanceRecord,
             schemas.OutcomeEvidenceRecord,
+            schemas.SafetyAlertRecord,
         ],
     )
     def test_every_model_field_appears_in_the_struct(self, model):

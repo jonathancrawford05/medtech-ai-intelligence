@@ -117,6 +117,8 @@ SafetyLinkMethod = t.Literal[
 # "rejected" is only ever a person's decision (ADR 0030); the rule never says it.
 SafetyLinkStatus = t.Literal["accepted", "needs_review", "rejected"]
 RecallClass = t.Literal["I", "II", "III"]
+# Why a row is in `gold_safety_alerts` (ADR 0032).
+SafetyAlertChange = t.Literal["baseline", "new", "link_accepted", "recall_class_changed"]
 # "none_found" says only that the search found nothing. It never means "safe".
 SafetyStatus = t.Literal[
     "not_checked", "none_found", "rejected_only", "needs_review_only", "linked"
@@ -1123,6 +1125,36 @@ class LeadRecord(BaseModel):
         return v
 
 
+class SafetyAlertRecord(BaseModel):
+    """One change to the recalls or reports of a mart device (`gold_safety_alerts`; ADR 0032).
+
+    Append-only, and facts as they stood at ``detected_at``. ``baseline`` rows were already
+    there when the device was first checked: recorded so they never read as new.
+    """
+
+    detected_at: dt.datetime
+    first_seen_at: dt.datetime  # the earliest pull that held this record for this device
+    change: SafetyAlertChange
+
+    submission_number: str  # FK to DeviceRecord
+    device_name: str
+    company: str | None = None
+
+    kind: t.Literal["recall", "event"]
+    record: str  # recall number, or the event's report key
+    record_date: dt.date | None = None  # recall begun, or report received
+    recall_class: RecallClass | None = None  # None = not published yet, or an event
+    previous_recall_class: RecallClass | None = None
+    event_type: str | None = None  # as reported; None for a recall
+    description: str | None = None
+    # A rejected link is never an alert.
+    link_status: t.Literal["accepted", "needs_review"]
+    predates_clearance: bool | None = None
+
+    source_last_updated: dt.date | None = None
+    source_snapshot_id: str
+
+
 # Convenience: logical table name -> model, so callers do not hardcode schemas.
 TABLE_MODELS: dict[str, type[BaseModel]] = {
     "bronze_fda_ai_list": BronzeFdaAiListRecord,
@@ -1142,4 +1174,5 @@ TABLE_MODELS: dict[str, type[BaseModel]] = {
     "silver_device_safety": DeviceSafetyRecord,
     "silver_companies": CompanyRecord,
     "gold_device_leads": LeadRecord,
+    "gold_safety_alerts": SafetyAlertRecord,
 }

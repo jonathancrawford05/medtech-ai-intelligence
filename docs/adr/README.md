@@ -37,6 +37,7 @@ the way it is instead of re-litigating it or, worse, silently undoing it.
 | [0029](0029-a-product-code-alone-is-not-agreement.md) | A product code alone does not confirm a safety link: the maker or brand must agree; company names are added to the alias file only with a primary source | Accepted |
 | [0030](0030-decisions-on-links-waiting-for-review.md) | A person's decision on a recall or event link lives in a curated file, names its records and source, and always wins over the rule; rejected links are kept and counted apart | Accepted; Decisions 2 and 4 amended by [0031](0031-curated-outcome-evidence.md) |
 | [0031](0031-curated-outcome-evidence.md) | Outcome studies are curated by hand, say whether they test prediction or use, and count in the mart only once a person confirms them; counts and the strongest design, never a score | Accepted |
+| [0032](0032-safety-alerts.md) | New recalls and reports on mart devices are recorded once in the append-only `gold_safety_alerts`; what the first check of a device found is the baseline, never an alert | Accepted |
 
 ## Writing a new one
 
