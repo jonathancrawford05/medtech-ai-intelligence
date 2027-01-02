@@ -30,7 +30,8 @@ from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
 from registry.config.settings import Settings, get_settings
-from registry.schemas import EvidenceRecord, spark_schema_for
+from registry.schemas import NONE_RECORDED, EvidenceRecord, OutcomeSummary, spark_schema_for
+from registry.transform import outcome_evidence
 from registry.transform.mortality_seed import EVIDENCE_TABLE
 
 logger = logging.getLogger(__name__)
@@ -66,8 +67,23 @@ _COLUMNS = [
     "sensitivity",
     "specificity",
     "performance_run_id",
+    # Curated outcome studies (ADR 0031): counts of confirmed entries, never a score.
+    # "none recorded" is not "no effect". The studies are on `silver_outcome_evidence`.
+    "outcome_evidence",
+    "outcome_studies_predicts",
+    "outcome_studies_use_changes",
+    "outcome_use_strongest_design",
+    "outcome_reviews",
     "source_url",
 ]
+
+_NO_OUTCOMES = {
+    "outcome_evidence": NONE_RECORDED,
+    "outcome_studies_predicts": 0,
+    "outcome_studies_use_changes": 0,
+    "outcome_use_strongest_design": NONE_RECORDED,
+    "outcome_reviews": 0,
+}
 
 
 def qualifying_frame(spark, settings: Settings | None = None) -> DataFrame:
@@ -93,6 +109,14 @@ def qualifying_frame(spark, settings: Settings | None = None) -> DataFrame:
     else:
         evidence = tables.read_table(spark, settings, EVIDENCE_TABLE)
 
+    outcomes = spark.createDataFrame(
+        [
+            s.model_dump()
+            for s in outcome_evidence.summarise(outcome_evidence.read(spark, settings))
+        ],
+        spark_schema_for(OutcomeSummary),
+    )
+
     return (
         devices.join(evidence, "submission_number", "inner")
         # `isNotNull() & isTrue()` rather than `== True`: None must not qualify,
@@ -107,6 +131,8 @@ def qualifying_frame(spark, settings: Settings | None = None) -> DataFrame:
             "keyword_disagrees",
             ~F.col("mortality_keyword_flag"),
         )
+        .join(outcomes, "submission_number", "left")
+        .fillna(_NO_OUTCOMES)
         .select(*_COLUMNS)
         .orderBy(F.col("decision_date").desc(), F.col("submission_number"))
     )
@@ -128,8 +154,16 @@ def run(spark, settings: Settings | None = None) -> int:
 
     settings = settings or get_settings()
     df = qualifying_frame(spark, settings)
-    written = df.count()
-
     tables.write_table(df, settings, MART_TABLE, mode="overwrite", merge_schema=True)
+    # Counted from what was written: counting `df` would work out the joins again.
+    written = tables.read_table(spark, settings, MART_TABLE).count()
     logger.info("Wrote %d row(s) to %s", written, MART_TABLE)
     return written
+
+
+def written_devices(spark, settings: Settings | None = None) -> set[str]:
+    """The devices in the mart as last written, without working it out again."""
+    from registry import tables
+
+    mart = tables.read_table(spark, settings, MART_TABLE)
+    return {row["submission_number"] for row in mart.select("submission_number").collect()}

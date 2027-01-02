@@ -1,7 +1,8 @@
 # 0036 — Deciding the 120 PMA links
 
 **Checked 2027-01-01** in a cloud session, against FDA's public data (openFDA and FDA's recall
-pages). The maintainer decided all 120 the same day. **Not yet run on a lakehouse.** Design:
+pages). The maintainer decided all 120 the same day. **Run on the live lakehouse
+2027-01-01**, after PR #39 merged: see below. Design:
 [ADR 0030](../docs/adr/0030-decisions-on-links-waiting-for-review.md). Follows
 [finding 0035](0035-recording-link-decisions.md).
 
@@ -39,16 +40,16 @@ CRT-D and software recalls were the close calls.
   counts match finding 0035.
 - 96 records were read for their product and number.
 
+- **The live `build-safety` run of 2027-01-01 applied all 120.** No decision matched no link, and no link
+  waits. 120 devices now have a recall (from 117), with 348 recalls (from 323) and 174 actions (from 167).
+  `P140011/S008` and `P000041` read `rejected_only`. The 74 accepted reports and the 95 leads are unchanged.
+
 ## Assumed
 
-- **The 120 record numbers are the 120 that wait in the lakehouse.** Only the counts were compared.
-  `build-safety` warns about any decision that matches no link.
 - **24 rejected `P980016` recalls of 2023 were checked by product family only**, through openFDA's
   search, not by exact model. Their entry says so.
 - **S939 covers the Crome ICDs by name.** openFDA cuts the trade name off after "Crome MRI I", so its
   Crome models could not be read. Seven accepted recalls rest on this.
-- **Expected after `build-safety`:** 120 devices with a recall (from 117), 348 recalls (from 323), no
-  link waiting, and `P140011/S008` and `P000041` reading `rejected_only`.
 
 ## How to re-check
 

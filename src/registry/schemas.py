@@ -126,6 +126,20 @@ SafetyStatus = t.Literal[
 # pass populated `has_pccp`). Foundation-model clearances are deliberately absent:
 # no current source populates them (see `registry.mart.leads.DEFERRED_CATEGORIES`),
 # and a category nothing can fill would read as "none found", not "not measured".
+# Does the score predict an outcome, or does using the device change one? (ADR 0031)
+OutcomeQuestion = t.Literal["predicts_outcome", "use_changes_outcome"]
+# Was the version studied the one cleared under this submission number?
+OutcomeVersionMatch = t.Literal["same", "earlier", "not_stated"]
+# Strongest first, for whether use changes outcomes. A review pools other studies, so it is
+# counted apart and never ranked.
+OutcomeDesign = t.Literal[
+    "randomised_trial", "regression_discontinuity", "before_after", "cohort", "systematic_review"
+]
+OUTCOME_DESIGNS: tuple[str, ...] = t.get_args(OutcomeDesign)
+OutcomeCheckedAgainst = t.Literal["full_text", "abstract"]
+OutcomeReview = t.Literal["unreviewed", "confirmed"]
+NONE_RECORDED = "none recorded"  # never "no effect"
+
 LEAD_CATEGORIES = (
     "new_submission",
     "cardiometabolic",
@@ -527,6 +541,61 @@ class EvidenceRecord(BaseModel):
         return self
 
 
+class OutcomeEvidenceRecord(BaseModel):
+    """One curated study of one device (`silver_outcome_evidence`; ADR 0031).
+
+    ``result`` is as the paper states it, with its interval, whichever way it went.
+    A study of several devices has one row for each, so count distinct ``study_key``.
+    """
+
+    submission_number: str  # FK to DeviceRecord
+    study_key: str  # the trial registration where there is one, else the PubMed ID
+    product: str
+    title: str
+    pmid: str | None = None
+    nct: str | None = None
+    source_url: str
+    year: int
+    question: OutcomeQuestion
+    version_match: OutcomeVersionMatch
+    version_basis: str
+    design: OutcomeDesign
+    design_detail: str
+    sample_size: int
+    sample_unit: str
+    outcome: str
+    result: str
+    limits: str
+    interests: str  # funding, or an author's interest in the product
+    checked_against: OutcomeCheckedAgainst
+    review: OutcomeReview
+    reviewer: str | None = None
+    reviewed_on: dt.date | None = None
+
+    @model_validator(mode="after")
+    def _confirmation_names_its_reviewer(self) -> OutcomeEvidenceRecord:
+        signed = (self.reviewer is not None, self.reviewed_on is not None)
+        if self.review == "confirmed" and signed != (True, True):
+            raise ValueError("a confirmed entry needs a reviewer and a reviewed_on date")
+        if self.review == "unreviewed" and signed != (False, False):
+            raise ValueError("an unreviewed entry has no reviewer or reviewed_on date")
+        return self
+
+
+class OutcomeSummary(BaseModel):
+    """The mart's outcome columns for one device (ADR 0031): confirmed entries only.
+
+    The strongest design says how a question was tested, never what the answer was.
+    """
+
+    submission_number: str
+    outcome_evidence: str  # "recorded" or "none recorded"
+    outcome_studies_predicts: int
+    outcome_studies_use_changes: int
+    outcome_use_strongest_design: str  # an OutcomeDesign, or "none recorded"
+    outcome_reviews: int  # systematic reviews, in neither count above
+
+
 class CompanyRecord(BaseModel):
     """A resolved applicant/parent company."""
 
@@ -872,6 +941,7 @@ class _SafetyLinkFields(BaseModel):
     # Set when a person decided the link (config/safety_link_decisions.yaml, ADR 0030).
     link_decided_on: dt.date | None = None
     link_decision_reason: str | None = None
+    link_decision_source: str | None = None  # where a reader can check the decision
 
     @model_validator(mode="after")
     def _the_rule_has_limits(self) -> _SafetyLinkFields:
@@ -1061,6 +1131,7 @@ TABLE_MODELS: dict[str, type[BaseModel]] = {
     "bronze_openfda_safety": BronzeOpenFdaSafetyRecord,
     "silver_devices": DeviceRecord,
     "silver_evidence": EvidenceRecord,
+    "silver_outcome_evidence": OutcomeEvidenceRecord,
     "silver_document_extraction": DocumentExtractionRecord,
     "silver_predicate_dates": PredicateDateRecord,
     "silver_intended_use": IntendedUseRecord,

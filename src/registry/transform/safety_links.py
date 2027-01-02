@@ -176,6 +176,7 @@ def _link_fields(submission: str, record: str, found: Link, decisions: Decisions
             "link_status": "accepted" if made.decision == "accept" else "rejected",
             "link_decided_on": made.decided_on,
             "link_decision_reason": made.reason,
+            "link_decision_source": made.source,
         }
     return fields
 
