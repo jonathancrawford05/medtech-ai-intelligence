@@ -604,7 +604,7 @@ def build_mart(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
     typer.echo(f"Wrote {written} row(s) to {settings.table_ref(mortality_relevant.MART_TABLE)}")
     if curated and not written:
         typer.echo("Note: judgements exist but none are confirmed True.")
-    devices = {r["submission_number"] for r in mortality_relevant.build(spark, settings)}
+    devices = mortality_relevant.written_devices(spark, settings)
     for submission, study in outcome_evidence.unmatched(studies, devices):
         typer.echo(
             f"  WARNING  the outcome study {submission} / {study} matches no device in the "

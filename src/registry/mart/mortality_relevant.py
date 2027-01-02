@@ -154,8 +154,16 @@ def run(spark, settings: Settings | None = None) -> int:
 
     settings = settings or get_settings()
     df = qualifying_frame(spark, settings)
-    written = df.count()
-
     tables.write_table(df, settings, MART_TABLE, mode="overwrite", merge_schema=True)
+    # Counted from what was written: counting `df` would work out the joins again.
+    written = tables.read_table(spark, settings, MART_TABLE).count()
     logger.info("Wrote %d row(s) to %s", written, MART_TABLE)
     return written
+
+
+def written_devices(spark, settings: Settings | None = None) -> set[str]:
+    """The devices in the mart as last written, without working it out again."""
+    from registry import tables
+
+    mart = tables.read_table(spark, settings, MART_TABLE)
+    return {row["submission_number"] for row in mart.select("submission_number").collect()}

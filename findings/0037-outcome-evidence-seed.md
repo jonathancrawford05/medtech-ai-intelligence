@@ -25,8 +25,9 @@ mortality are not randomised. Both tested an earlier version; for the Epic study
 
 - **Three entries were checked against the abstract only**, because the full text is not open: `35452010`,
   `42932707` and `41949621`. `42932707` does not show funding.
-- **Nine entries were corrected on 2027-01-01** from the maintainer's list, and checked again. Two papers
-  refused automated download, so parts of them rest on the maintainer's reading:
+- **Nine entries were corrected on 2027-01-01** at the maintainer's request, and checked again. Two papers
+  refused automated download in that check, so parts of them rest on an earlier reading. Claude read both in
+  full text in a separate session; the maintainer did not:
   - `39746186` (Las Palmas repository): the 958 randomised and 41 excluded, the 20.7% with a finger cuff, and
     the HemoSphere platform. Passages in search results agree with the rest.
   - `40865929` (`PMC12390366`): passages in search results confirm the ordinal model. The results match the

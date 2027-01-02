@@ -351,6 +351,27 @@ class TestBuildMart:
         assert result.exit_code == 0, result.output
         assert "K999999 / PMID39746186 matches no device in the mart" in result.output
 
+    def test_the_device_join_is_worked_out_once(self, invoke, spark, monkeypatch):
+        """Counted as Spark runs it: each pass over the frame adds its rows again."""
+        passes = spark.sparkContext.accumulator(0)
+        original = mortality_relevant.qualifying_frame
+
+        def counted(*args):
+            frame = original(*args)
+
+            def tally(rows):
+                for row in rows:
+                    passes.add(1)
+                    yield row
+
+            return spark.createDataFrame(frame.rdd.mapPartitions(tally), frame.schema)
+
+        monkeypatch.setattr(mortality_relevant, "qualifying_frame", counted)
+        result = invoke(ENTRY)
+        assert result.exit_code == 0, result.output
+        assert "Wrote 1 row(s)" in result.output
+        assert passes.value == 1
+
     def test_a_bad_file_stops_before_anything_is_written(self, invoke, spark, lakehouse):
         result = invoke(ENTRY.replace("question:", "questoin:"))
         assert result.exit_code == 1
